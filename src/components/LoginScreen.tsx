@@ -3,12 +3,31 @@ import { Eye, EyeOff, GraduationCap, Lock, Quote as QuoteIcon, User, BookOpen, U
 import { LOGIN_QUOTES } from './WelcomeBanner';
 
 // School photos for the login page.
-// Put pictures (jpg, png or webp) in the folder  src/assets/login/  and they appear here automatically,
-// changing by themselves. No code change is needed. Name them 01.jpg, 02.jpg ... to control the order.
-// @ts-ignore (import.meta.glob is provided by Vite)
-const PHOTO_MODULES = import.meta.glob('../assets/login/*.{jpg,jpeg,png,webp,JPG,JPEG,PNG,WEBP}', { eager: true, query: '?url', import: 'default' }) as unknown as Record<string, string>;
-const PHOTOS: string[] = Object.keys(PHOTO_MODULES).sort().map(key => PHOTO_MODULES[key]);
+// Put pictures named 01.jpg, 02.jpg, 03.jpg ... (up to 12) in the folder  public/login/  .
+// They are loaded when the page opens (not packed inside the app), they appear here automatically
+// and change by themselves. No code change is needed.
+const PHOTO_MAX = 12;
 const PHOTO_SECONDS = 5;
+const photoUrl = (n: number) => `${(import.meta as any).env?.BASE_URL || '/'}login/${String(n).padStart(2, '0')}.jpg`;
+
+// Finds which of the numbered pictures exist (a missing picture simply stops the search).
+function usePhotos(): string[] {
+  const [photos, setPhotos] = useState<string[]>([]);
+  useEffect(() => {
+    let cancelled = false;
+    const found: string[] = [];
+    const tryNext = (n: number) => {
+      if (cancelled || n > PHOTO_MAX) { if (!cancelled) setPhotos(found.slice()); return; }
+      const img = new Image();
+      img.onload = () => { found.push(photoUrl(n)); if (found.length === 1 && !cancelled) setPhotos(found.slice()); tryNext(n + 1); };
+      img.onerror = () => { if (!cancelled) setPhotos(found.slice()); };
+      img.src = photoUrl(n);
+    };
+    tryNext(1);
+    return () => { cancelled = true; };
+  }, []);
+  return photos;
+}
 
 function shuffled<T>(items: T[]): T[] {
   const copy = items.slice();
@@ -19,7 +38,8 @@ function shuffled<T>(items: T[]): T[] {
   return copy;
 }
 
-function PhotoShow() {
+function PhotoShow({ photos }: { photos: string[] }) {
+  const PHOTOS = photos;
   const [index, setIndex] = useState(0);
   const [previous, setPrevious] = useState<number | null>(null);
 
@@ -33,7 +53,7 @@ function PhotoShow() {
       });
     }, PHOTO_SECONDS * 1000);
     return () => clearInterval(timer);
-  }, []);
+  }, [PHOTOS.length]);
 
   // Load the next picture in advance so the change is smooth.
   useEffect(() => {
@@ -119,6 +139,7 @@ function HeroArt() {
 export function LoginScreen(props: LoginScreenProps) {
   const { schoolLogo, schoolName, districtName, mode, username, password, error, loading, showRecovery, recoveryCode } = props;
   const [showPassword, setShowPassword] = useState(false);
+  const PHOTOS = usePhotos();
   const [order] = useState(() => shuffled(LOGIN_QUOTES));
   const [quoteIndex, setQuoteIndex] = useState(0);
   const [fading, setFading] = useState(false);
@@ -149,7 +170,7 @@ export function LoginScreen(props: LoginScreenProps) {
               <p className="login-hero__district">{districtName}</p>
             </div>
           </div>
-          {PHOTOS.length > 0 ? <PhotoShow /> : <HeroArt />}
+          {PHOTOS.length > 0 ? <PhotoShow photos={PHOTOS} /> : <HeroArt />}
           <div className={`login-quote ${fading ? 'is-fading' : ''} ${quote.text.length > 140 ? 'is-long' : ''}`}>
             <QuoteIcon size={22} className="login-quote__mark" aria-hidden="true" />
             <p className="login-quote__text">{quote.text}</p>
@@ -160,7 +181,7 @@ export function LoginScreen(props: LoginScreenProps) {
       </aside>
 
       <main className="login-panel">
-        {PHOTOS.length > 0 && <div className="login-mobile-show"><PhotoShow /></div>}
+        {PHOTOS.length > 0 && <div className="login-mobile-show"><PhotoShow photos={PHOTOS} /></div>}
         <div className="login-card">
           <div className="login-card__mobile-brand">
             <div className="login-logo-ring login-logo-ring--small">
