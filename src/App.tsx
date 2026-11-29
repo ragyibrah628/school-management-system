@@ -32,7 +32,7 @@ import { LoginScreen } from './components/LoginScreen';
 import { WelcomeBanner } from './components/WelcomeBanner';
 import { Gender, TeacherMetaMap, defaultTitle, formalTitleFor, nameCount, properName, readTeacherMeta, saveTeacherMeta, TITLES_KEY } from './utils/teacherTitle';
 import './theme.css';
-import { PromotionPlan, remainingNames, withBaseForms, baseOf, displayClass, canonicalClass } from './utils/promotion';
+import { PromotionPlan, remainingNames, withBaseForms, baseOf, displayClass, canonicalClass, sortClasses } from './utils/promotion';
 import * as cloud from './lib/cloud';
 import { getDistrictLogo, letterheadOpen, letterheadClose } from './utils/letterhead';
 import { TT_PRINT_CSS, TT_FIT_SCRIPT } from './utils/timetablePrint';
@@ -428,6 +428,8 @@ function AppInner() {
   const [newStudentGender, setNewStudentGender] = useState<'female' | 'male' | ''>('');
   const [studentRegistrationError, setStudentRegistrationError] = useState('');
   const [editingStudentId, setEditingStudentId] = useState('');
+  const [openStudentIds, setOpenStudentIds] = useState<Record<string, boolean>>({});
+  const [studentSearch, setStudentSearch] = useState('');
   const [editStudentName, setEditStudentName] = useState('');
   const [editStudentGender, setEditStudentGender] = useState<'female' | 'male' | ''>('');
   const [editStudentSubjects, setEditStudentSubjects] = useState<string[]>([]);
@@ -1691,8 +1693,38 @@ function AppInner() {
   const [newClassName, setNewClassName] = useState('');
 
   // Find which class this teacher is class teacher of
-  const myClassRaw = user ? Object.entries(classTeachers).find(([_, tid]) => tid === user.id)?.[0] : null;
-  const myClass = myClassRaw ? canonicalClass(myClassRaw, schoolClasses) : null;
+  // A teacher can be class teacher of one class or of several classes (e.g. Form IA, Form IB and Form III).
+  const classTeacherClasses: string[] = user
+    ? sortClasses(Array.from(new Set(Object.entries(classTeachers).filter(([_, tid]) => tid === user.id).map(([cls]) => canonicalClass(cls, schoolClasses)))))
+    : [];
+  const myClass = classTeacherClasses.length === 1 ? classTeacherClasses[0] : null;
+  const myClassesLabel = classTeacherClasses.map(c => displayClass(c)).join(', ');
+  // With several classes the teacher must say which class a page is for, every time the page is opened.
+  const [pickedClass, setPickedClass] = useState<{ students: string; behavior: string }>({ students: '', behavior: '' });
+  const classFor = (page: 'students' | 'behavior'): string | null =>
+    classTeacherClasses.length === 1 ? classTeacherClasses[0] : (classTeacherClasses.includes(pickedClass[page]) ? pickedClass[page] : null);
+  const classPicker = (page: 'students' | 'behavior') => (
+    <div className="bg-white p-6 rounded-2xl border">
+      <h2 className="font-bold text-lg mb-1">{page === 'students' ? 'Register Students' : 'Student Behavior Assessment'}</h2>
+      <p className="text-sm text-slate-600 mb-4">You are class teacher of {classTeacherClasses.length} classes. {page === 'students' ? 'Which class do you want to register a student in?' : 'Which class do you want to assess?'}</p>
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        {classTeacherClasses.map(c => (
+          <button key={c} type="button" onClick={() => setPickedClass(prev => ({ ...prev, [page]: c }))} className="border-2 rounded-xl px-4 py-3 text-left hover:border-indigo-500 hover:bg-indigo-50">
+            <span className="block font-bold text-slate-900">{displayClass(c)}</span>
+            <span className="block text-xs text-slate-500">{(students[c] || []).length} students</span>
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+  const classSwitcher = (page: 'students' | 'behavior') => classTeacherClasses.length > 1 ? (
+    <div className="flex items-center gap-2 mb-3 text-sm">
+      <span className="text-xs font-semibold text-slate-600">Class:</span>
+      <select value={pickedClass[page]} onChange={e => setPickedClass(prev => ({ ...prev, [page]: e.target.value }))} className="border px-2 py-1.5 rounded-lg text-sm bg-white">
+        {classTeacherClasses.map(c => <option key={c} value={c}>{displayClass(c)}</option>)}
+      </select>
+    </div>
+  ) : null;
   // Admin: an assignment saved as "Form 4" while the class list says "Form IV" is renamed to the list's name.
   useEffect(() => {
     if (user?.role !== 'admin' || schoolClasses.length === 0) return;
@@ -1715,6 +1747,8 @@ function AppInner() {
   const [showRecovery, setShowRecovery] = useState(false);
   const [recoveryCode, setRecoveryCode] = useState('');
   const [activeMenu, setActiveMenu] = useState('dashboard');
+  // class teachers with several classes are asked again which class a page is for whenever they open it
+  useEffect(() => { setPickedClass({ students: '', behavior: '' }); }, [activeMenu]);
   const [sidebarOpen, setSidebarOpen] = useState(true);
   const activeMenuRef = useRef(activeMenu);
   useEffect(() => { activeMenuRef.current = activeMenu; }, [activeMenu]);
@@ -1908,8 +1942,8 @@ function AppInner() {
     { id: 'my_timetable', label: 'My Timetable', icon: CalendarDays },
     { id: 'lesson_plan', label: 'Lesson Plan', icon: NotebookPen },
     { id: 'logbook', label: 'Log Book', icon: BookOpen },
-    ...(myClass ? [{ id: 'students', label: `Register Students (${displayClass(myClass)})`, icon: UserRoundPlus }] : []),
-    ...(myClass ? [{ id: 'behavior', label: 'Behavior Assessment', icon: ClipboardCheck }] : []),
+    ...(classTeacherClasses.length > 0 ? [{ id: 'students', label: myClass ? `Register Students (${displayClass(myClass)})` : 'Register Students', icon: UserRoundPlus }] : []),
+    ...(classTeacherClasses.length > 0 ? [{ id: 'behavior', label: 'Behavior Assessment', icon: ClipboardCheck }] : []),
     { id: 'exams', label: 'Exams & Scores', icon: ChartNoAxesCombined },
     { id: 'duty', label: 'Duty Report', icon: ClipboardList },
     { id: 'settings', label: 'My Account', icon: Settings },
@@ -2204,7 +2238,7 @@ function AppInner() {
           <div className="bg-white p-6 rounded-2xl border">
             <h2 className="font-bold text-lg mb-3">Teachers ({teachers.length})</h2>
             {teachers.length === 0 ? <p className="text-sm text-slate-500">No teachers yet.</p> : teachers.map((t: any) => {
-              const assignedClass = Object.entries(classTeachers).find(([_, tid]) => tid === t.id)?.[0];
+              const assignedClass = sortClasses(Object.entries(classTeachers).filter(([_, tid]) => tid === t.id).map(([cls]) => cls)).map(c => displayClass(c)).join(', ');
               const isEditing = editingTeacherId === t.id;
               return (
                 <div key={t.id} className="border-b py-3">
@@ -2214,7 +2248,7 @@ function AppInner() {
                       <p className="text-xs text-slate-500">
                         Formal title: {teacherMeta[t.id]?.title ? <strong>{teacherMeta[t.id]?.title}</strong> : <span className="text-amber-700 font-semibold">not set (press Edit and choose Male or Female)</span>}
                       </p>
-                      <p className="text-xs text-slate-500">Username: {t.username}{assignedClass ? ` | Class Teacher: ${displayClass(assignedClass)}` : ''}</p>
+                      <p className="text-xs text-slate-500">Username: {t.username}{assignedClass ? ` | Class Teacher: ${assignedClass}` : ''}</p>
                       <p className="text-xs text-slate-500">Subjects: {uniqueSubjectNames(t.subjects || []).join(', ')||'None'}</p>
                     </div>
                     <div className="flex gap-2">
@@ -2284,7 +2318,7 @@ function AppInner() {
           {activeMenu === 'class_teachers' && (
           <div className="bg-white p-6 rounded-2xl border">
             <h2 className="font-bold text-lg mb-2">Assign Class Teachers</h2>
-            <p className="text-xs text-slate-500 mb-4">Select a teacher for each class. Only class teachers can register students.</p>
+            <p className="text-xs text-slate-500 mb-4">Select a teacher for each class. Only class teachers can register students. One teacher can be class teacher of several classes (for example Form IA, Form IB and Form III); then the teacher chooses the class each time.</p>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
               {CLASSES.map(cls => (
                 <div key={cls} className="flex items-center gap-3 border rounded-xl p-3">
@@ -3043,7 +3077,7 @@ function AppInner() {
               <Menu size={20} />
             </button>
             <span className="text-sm font-bold">{teacherMenus.find(m => m.id === activeMenu)?.label || 'Teacher Panel'}</span>
-            <span className="text-xs text-slate-400">{user?.name}{myClass ? ` — Class Teacher: ${displayClass(myClass)}` : ''}</span>
+            <span className="text-xs text-slate-400">{user?.name}{classTeacherClasses.length > 0 ? ` — Class Teacher: ${myClassesLabel}` : ''}</span>
           </div>
           <div className="flex items-center gap-2">
             <button onClick={() => setShowChangePassword(!showChangePassword)} className="px-2 py-1.5 bg-slate-100 text-slate-700 rounded-lg text-xs font-semibold">🔑</button>
@@ -3267,8 +3301,12 @@ function AppInner() {
           </>)}
 
           {/* Student Registration (only for class teachers) */}
-          {activeMenu === 'students' && myClass && (
+          {activeMenu === 'students' && classTeacherClasses.length > 0 && (() => {
+            const myClass = classFor('students');
+            if (!myClass) return classPicker('students');
+            return (
             <div className="bg-white p-6 rounded-2xl border">
+                {classSwitcher('students')}
                 <div className="flex items-center justify-between mb-2">
                   <h2 className="font-bold text-lg">Register Students — {displayClass(myClass)}</h2>
                   {studentSaveStatus && <span role="status" className={`text-xs font-medium ${studentSaveStatus === 'Saved' ? 'text-emerald-700' : studentSaveStatus.startsWith('Not saved') ? 'text-red-600' : 'text-amber-600'}`}>{studentSaveStatus}</span>}
@@ -3313,22 +3351,30 @@ function AppInner() {
               </div>
               <div>
                 <h3 className="font-bold text-sm mb-2">Students in {displayClass(myClass)} ({(students[myClass] || []).length})</h3>
+                {(students[myClass] || []).length > 8 && (
+                  <input value={studentSearch} onChange={e => setStudentSearch(e.target.value)} placeholder="Search student name..." className="w-full border px-3 py-2 rounded-xl text-sm mb-2" />
+                )}
                 {(students[myClass] || []).length === 0 ? <p className="text-sm text-slate-500">No students registered yet.</p> :
-                  <div className="space-y-2">
-                    {(students[myClass] || []).map((s, i) => (
-                      <div key={s.id || i} className="border rounded-xl p-3">
-                        <div className="flex justify-between items-center mb-2">
-                          <div>
-                            <span className="font-semibold text-sm">{i + 1}. {s.name}</span>
-                            <span className={`ml-2 inline-flex rounded-full px-2 py-0.5 text-[10px] font-semibold ${s.gender ? 'bg-slate-100 text-slate-600' : 'bg-amber-100 text-amber-800'}`}>
+                  <div className="space-y-1.5">
+                    {(students[myClass] || []).map((s, i) => ({ s, i })).filter(({ s }) => !studentSearch.trim() || String(s.name).toLowerCase().includes(studentSearch.trim().toLowerCase())).map(({ s, i }) => {
+                      const sid = String(s.id || i);
+                      const showDetails = !!openStudentIds[sid] || editingStudentId === s.id;
+                      return (
+                      <div key={s.id || i} className="border rounded-xl px-3 py-2">
+                        <div className="flex justify-between items-center gap-2">
+                          <button type="button" onClick={() => setOpenStudentIds(prev => ({ ...prev, [sid]: !prev[sid] }))} aria-expanded={showDetails} className="flex-1 min-w-0 flex items-center gap-2 text-left">
+                            <span className={`text-slate-400 text-[10px] transition-transform ${showDetails ? 'rotate-90' : ''}`}>▶</span>
+                            <span className="font-semibold text-sm truncate">{i + 1}. {s.name}</span>
+                            <span className={`shrink-0 inline-flex rounded-full px-2 py-0.5 text-[10px] font-semibold ${s.gender ? 'bg-slate-100 text-slate-600' : 'bg-amber-100 text-amber-800'}`}>
                               {s.gender ? (s.gender === 'female' ? 'Female' : 'Male') : 'Gender not set'}
                             </span>
-                          </div>
-                          <div className="flex gap-1">
-                            <button onClick={() => beginStudentEdit(s)} className="text-indigo-600 text-xs font-bold hover:text-indigo-800">Edit</button>
+                          </button>
+                          <div className="flex gap-2 shrink-0">
+                            <button onClick={() => { setOpenStudentIds(prev => ({ ...prev, [sid]: true })); beginStudentEdit(s); }} className="text-indigo-600 text-xs font-bold hover:text-indigo-800">Edit</button>
                             <button onClick={() => { if (window.confirm(`Are you sure you want to remove ${s.name} from ${displayClass(myClass)}?`)) removeStudent(myClass, s); }} className="text-red-500 text-xs font-bold hover:text-red-700">✕</button>
                           </div>
                         </div>
+                        {showDetails && (<div className="mt-2">
                         {editingStudentId === s.id ? (
                           <div className="mt-3 space-y-3 rounded-lg bg-slate-50 p-3">
                             <label className="block text-xs font-semibold text-slate-600">
@@ -3392,17 +3438,24 @@ function AppInner() {
                             <p className="text-[10px] text-slate-400 mt-1">{s.subjects.length} subjects</p>
                           </>
                         )}
+                        </div>)}
                       </div>
-                    ))}
+                      );
+                    })}
                   </div>
                 }
               </div>
             </div>
-          )}
+            );
+          })()}
 
           {/* Behavior Assessment */}
-          {activeMenu === 'behavior' && myClass && (
+          {activeMenu === 'behavior' && classTeacherClasses.length > 0 && (() => {
+            const myClass = classFor('behavior');
+            if (!myClass) return classPicker('behavior');
+            return (
             <div className="bg-white p-6 rounded-2xl border">
+              {classSwitcher('behavior')}
               <h2 className="font-bold text-lg mb-2">📋 Student Behavior Assessment — {displayClass(myClass)}</h2>
               <p className="text-xs text-slate-500 mb-4">Assess each student's behavior. This appears on their report card.</p>
               {(students[myClass] || []).length === 0 ? <p className="text-sm text-slate-500">No students registered. Register students first.</p> :
@@ -3427,7 +3480,8 @@ function AppInner() {
               }
               <p className="text-xs text-emerald-600 mt-3 font-semibold">✅ Changes saved automatically</p>
             </div>
-          )}
+            );
+          })()}
 
           {/* Exams & Score Entry */}
           {activeMenu === 'exams' && (
@@ -3746,7 +3800,7 @@ function AppInner() {
               <h2 className="font-bold text-lg mb-4">My Account</h2>
               <p className="text-sm text-slate-600 mb-4">Name: <strong>{user?.name}</strong> | Username: <strong>{user?.username}</strong></p>
               <p className="text-sm text-slate-600 mb-4">Subjects: <strong>{(user?.subjects || []).join(', ') || 'None'}</strong></p>
-              {myClass && <p className="text-sm text-slate-600 mb-4">Class Teacher of: <strong>{displayClass(myClass)}</strong></p>}
+              {classTeacherClasses.length > 0 && <p className="text-sm text-slate-600 mb-4">Class Teacher of: <strong>{myClassesLabel}</strong></p>}
               <button onClick={() => setShowChangePassword(true)} className="bg-indigo-600 text-white px-4 py-2 rounded-xl text-sm font-semibold">🔑 Change Password</button>
             </div>
           )}
