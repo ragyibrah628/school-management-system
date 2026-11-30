@@ -581,10 +581,17 @@ function AppInner() {
     // 3. students move up; Form IV leave; new Form I are empty
     persistStudents(plan.next as typeof students);
     let savedToCloud = true;
-    // 4. behaviour stays with the students that remain; leavers' behaviour is removed
+    // 4. behaviour stays with the students that remain; leavers' behaviour is removed.
+    // Fetch the newest cloud copy first, keep a safety copy, and merge it with what is on screen so nothing is lost.
+    if (cloud.isCloudMode()) { try { await cloud.refreshAppDataKey('sms_behavior'); } catch (error) { console.error('Behavior refresh before promotion failed:', error); } }
+    let storedBehavior: Record<string, Record<string, string>> = {};
+    try { storedBehavior = JSON.parse(localStorage.getItem('sms_behavior') || '{}'); } catch { /* ignore */ }
+    const mergedBehavior: Record<string, Record<string, string>> = { ...storedBehavior };
+    Object.entries(behaviorData).forEach(([name, ratings]) => { mergedBehavior[name] = { ...(mergedBehavior[name] || {}), ...ratings }; });
+    try { localStorage.setItem('sms_behavior_before_promotion', JSON.stringify({ savedAt: new Date().toISOString(), data: mergedBehavior })); } catch { /* ignore */ }
     const keep = remainingNames(plan.next);
     const leavers = new Set(plan.graduates.flatMap(g => g.students.map(s => s.name)).filter(name => !keep.has(name)));
-    setBehaviorData(previous => Object.fromEntries(Object.entries(previous).filter(([name]) => !leavers.has(name))));
+    setBehaviorData(Object.fromEntries(Object.entries(mergedBehavior).filter(([name]) => !leavers.has(name))));
     // 5. registered counts follow their class
     void cloud.getRegisteredStudents().then(registered => {
       const nextRegistered: Record<string, { regB: number; regG: number }> = {};
@@ -2598,15 +2605,20 @@ function AppInner() {
 
               // Get all students and scores for these classes
               let allStudentRows: { student: string; cls: string; scores: Record<string, number | null>; total: number; avg: number; hasResults: boolean; rank?: number | '-'; rankedClassTotal?: number }[] = [];
-              const submittedByClass = new Map(classesToShow.map(cls => [
-                cls,
-                submittedSubjectsForClass(viewExamId, cls, filtered, examSubmissions)
-              ]));
+              const viewedExam = exams.find((e: any) => e.id === viewExamId);
+              // Exams written before a yearly promotion: every subject that has marks counts as submitted
+              const submittedByClass = new Map(classesToShow.map(cls => {
+                const base = submittedSubjectsForClass(viewExamId, cls, filtered, examSubmissions);
+                const extra = viewedExam?.rosterSnapshot
+                  ? [...new Set(filtered.filter((sc: any) => sc.class_name === cls).map((sc: any) => String(sc.subject)))]
+                  : [];
+                return [cls, [...new Set([...base, ...extra])]] as [string, string[]];
+              }));
               const allSubjects = [...new Set([...submittedByClass.values()].flat())].filter(s => !disabledSubjects.includes(s)).sort();
-              const selectedClassSubmittedSubjects = CLASSES.includes(viewClass)
-                ? submittedByClass.get(viewClass) || []
-                : [];
               const selectedExamData = exams.find((exam: any) => exam.id === viewExamId);
+              const sheetGroups = classesToShow
+                .map(cls => ({ cls, subjects: (submittedByClass.get(cls) || []).filter(sub => !disabledSubjects.includes(sub)).sort() }))
+                .filter(g => g.subjects.length > 0);
 
               classesToShow.forEach(cls => {
                 const studentNames = getStudentNames(cls, viewExamId);
@@ -2965,27 +2977,32 @@ function AppInner() {
                       <button onClick={printClassReportCards} disabled={!CLASSES.includes(viewClass)} title={!CLASSES.includes(viewClass) ? 'Chagua darasa moja kwanza' : 'Print report cards za darasa hili'} className="px-3 py-1.5 bg-emerald-700 text-white rounded-lg text-xs font-semibold disabled:opacity-40">Print Class Report Cards</button>
                     </div>
                   </div>
-                  {selectedExamData && selectedClassSubmittedSubjects.length > 0 && (
+                  {selectedExamData && sheetGroups.length > 0 && (
                     <section aria-label="Submitted subject score sheets" className="mb-3 rounded-xl border border-slate-200 bg-slate-50 p-3">
                       <p className="mb-2 text-xs font-semibold text-slate-600">Submitted subject score sheets</p>
-                      <div className="flex flex-wrap gap-2">
-                        <button
-                          onClick={() => printScoreSheets(selectedClassSubmittedSubjects.map(subject =>
-                            buildAdminScoreSheet(viewClass, subject, selectedExamData)
-                          ))}
-                          className="rounded-lg bg-indigo-700 px-3 py-2 text-xs font-semibold text-white hover:bg-indigo-800"
-                        >
-                          Print all subject score sheets
-                        </button>
-                        {selectedClassSubmittedSubjects.map(subject => (
-                          <button
-                            key={subject}
-                            aria-label={`Print ${subject} score sheet`}
-                            onClick={() => printScoreSheets([buildAdminScoreSheet(viewClass, subject, selectedExamData)])}
-                            className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-100"
-                          >
-                            🖨 {subject}
-                          </button>
+                      <div className="space-y-3">
+                        {sheetGroups.map(group => (
+                          <div key={group.cls}>
+                            {sheetGroups.length > 1 && <p className="mb-1 text-[11px] font-bold text-slate-500">{displayClass(group.cls)}</p>}
+                            <div className="flex flex-wrap gap-2">
+                              <button
+                                onClick={() => printScoreSheets(group.subjects.map(subject => buildAdminScoreSheet(group.cls, subject, selectedExamData)))}
+                                className="rounded-lg bg-indigo-700 px-3 py-2 text-xs font-semibold text-white hover:bg-indigo-800"
+                              >
+                                Print all subject score sheets{sheetGroups.length > 1 ? ` — ${displayClass(group.cls)}` : ''}
+                              </button>
+                              {group.subjects.map(subject => (
+                                <button
+                                  key={subject}
+                                  aria-label={`Print ${subject} score sheet`}
+                                  onClick={() => printScoreSheets([buildAdminScoreSheet(group.cls, subject, selectedExamData)])}
+                                  className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-100"
+                                >
+                                  🖨 {subject}
+                                </button>
+                              ))}
+                            </div>
+                          </div>
                         ))}
                       </div>
                     </section>
@@ -3485,7 +3502,34 @@ function AppInner() {
             <div className="bg-white p-6 rounded-2xl border">
               {classSwitcher('behavior')}
               <h2 className="font-bold text-lg mb-2">📋 Student Behavior Assessment — {displayClass(myClass)}</h2>
-              <p className="text-xs text-slate-500 mb-4">Assess each student's behavior. This appears on their report card.</p>
+              <p className="text-xs text-slate-500 mb-2">Assess each student's behavior. This appears on their report card.</p>
+              <div className="mb-4 flex flex-wrap items-center gap-2">
+                <label className="cursor-pointer rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-[11px] font-semibold text-slate-700 hover:bg-slate-50">
+                  ♻️ Restore behavior from backup file
+                  <input type="file" accept=".json,application/json" className="hidden" onChange={async e => {
+                    const file = e.target.files?.[0]; e.target.value = '';
+                    if (!file) return;
+                    try {
+                      const parsed = JSON.parse(await file.text());
+                      const source = parsed?.data?.sms_behavior ?? parsed?.sms_behavior ?? parsed?.data ?? parsed;
+                      if (!source || typeof source !== 'object') throw new Error('no behavior');
+                      const names = new Set(Object.values(students).flat().map((x: any) => x.name));
+                      let restored = 0;
+                      setBehaviorData(prev => {
+                        const next = { ...prev };
+                        Object.entries(source as Record<string, Record<string, string>>).forEach(([name, ratings]) => {
+                          if (!names.has(name) || !ratings || typeof ratings !== 'object') return;
+                          const merged = { ...(ratings as Record<string, string>), ...(next[name] || {}) };
+                          if (JSON.stringify(merged) !== JSON.stringify(next[name] || {})) { next[name] = merged; restored++; }
+                        });
+                        return next;
+                      });
+                      setTimeout(() => alert(restored > 0 ? `Behavior restored for ${restored} students.` : 'No behavior found in that file for the students currently registered.'), 50);
+                    } catch { alert('Could not read that file. Choose the backup (.json) file downloaded before promotion.'); }
+                  }} />
+                </label>
+                <span className="text-[10px] text-slate-400">Fills only what is empty; existing ratings are not overwritten.</span>
+              </div>
               {(students[myClass] || []).length === 0 ? <p className="text-sm text-slate-500">No students registered. Register students first.</p> :
                 <div className="space-y-2">
                   {[...(students[myClass] || [])].sort((a, b) => a.name.localeCompare(b.name)).map((s, i) => {
