@@ -429,6 +429,7 @@ function AppInner() {
   const [studentRegistrationError, setStudentRegistrationError] = useState('');
   const [editingStudentId, setEditingStudentId] = useState('');
   const [openStudentIds, setOpenStudentIds] = useState<Record<string, boolean>>({});
+  const [openBehaviorIds, setOpenBehaviorIds] = useState<Record<string, boolean>>({});
   const [studentSearch, setStudentSearch] = useState('');
   const [editStudentName, setEditStudentName] = useState('');
   const [editStudentGender, setEditStudentGender] = useState<'female' | 'male' | ''>('');
@@ -567,10 +568,12 @@ function AppInner() {
   const applyPromotion = async (plan: PromotionPlan): Promise<boolean> => {
     // 1. every existing exam keeps the class lists and the year it was written in
     const rosterSnapshot: Record<string, string[]> = {};
-    Object.entries(students).forEach(([cls, rows]) => { rosterSnapshot[cls] = rows.map(s => s.name); });
+    const rosterFull: Record<string, any[]> = {};
+    Object.entries(students).forEach(([cls, rows]) => { rosterSnapshot[cls] = rows.map(s => s.name); rosterFull[cls] = rows.map(s => ({ id: s.id, name: s.name, gender: s.gender, subjects: s.subjects })); });
     saveExams(exams.map((exam: any) => ({
       ...exam,
       rosterSnapshot: exam.rosterSnapshot || rosterSnapshot,
+      rosterFull: exam.rosterFull || (exam.rosterSnapshot ? undefined : rosterFull),
       academicYear: exam.academicYear || new Date(exam.createdAt || Date.now()).getFullYear()
     })));
     // 2. old class records are removed so the cloud merge cannot bring them back
@@ -708,11 +711,36 @@ function AppInner() {
 
   // Helper: get all student names in a class (sorted A-Z)
   // After a yearly promotion every older exam keeps the class list it had, so its results stay as they were.
+  // The students an exam belongs to. After a yearly promotion the current class list holds different students,
+  // so older exams use the saved class list, or (for exams saved before promotion was added) the students who have marks.
+  type RosterStudent = { id: string; name: string; subjects: string[]; phone?: string; gender?: 'female' | 'male'; updatedAt?: string; previousNames?: string[] };
+  const examRoster = (cls: string, exam: any): RosterStudent[] => {
+    const current: RosterStudent[] = students[cls] || [];
+    if (!exam) return current;
+    const full = exam.rosterFull?.[cls];
+    const snapshotNames: string[] | null = Array.isArray(exam.rosterSnapshot?.[cls]) ? exam.rosterSnapshot[cls] : null;
+    const rows = scores.filter((sc: any) => sc.exam_id === exam.id && sc.class_name === cls);
+    const subjectsOf = (name: string) => [...new Set(rows.filter((sc: any) => sc.student_name === name).map((sc: any) => String(sc.subject)))];
+    const genderOf = (name: string) => {
+      for (const list of Object.values(students)) { const f = (list as RosterStudent[]).find(x => x.name === name); if (f?.gender) return f.gender; }
+      return undefined;
+    };
+    const stub = (name: string, fallback?: RosterStudent): RosterStudent => ({
+      id: fallback?.id || `old-${exam.id}-${name}`, name,
+      gender: fallback?.gender || genderOf(name),
+      subjects: [...new Set([...(fallback?.subjects || []), ...subjectsOf(name)])]
+    });
+    if (Array.isArray(full)) return (full as RosterStudent[]).map(st => ({ ...st, subjects: [...new Set([...(st.subjects || []), ...subjectsOf(st.name)])] }));
+    const scoredNames = [...new Set(rows.map((sc: any) => String(sc.student_name)))];
+    if (snapshotNames) return snapshotNames.map(n => stub(n));
+    const currentNames = new Set(current.map(x => x.name));
+    const promotedAway = scoredNames.length > 0 && !scoredNames.some(n => currentNames.has(n));
+    if (promotedAway) return scoredNames.map(n => stub(n));
+    return [...current, ...scoredNames.filter(n => !currentNames.has(n)).map(n => stub(n))];
+  };
   const getStudentNames = (cls: string, examId?: string): string[] => {
     const exam = examId ? exams.find((e: any) => e.id === examId) : null;
-    const snapshot = exam?.rosterSnapshot?.[cls];
-    if (Array.isArray(snapshot)) return [...snapshot].sort((a, b) => a.localeCompare(b));
-    return (students[cls] || []).map(s => s.name).sort((a, b) => a.localeCompare(b));
+    return examRoster(cls, exam).map(x => x.name).sort((a, b) => a.localeCompare(b));
   };
 
   // ==================== EXAM SYSTEM ====================
@@ -1151,7 +1179,7 @@ function AppInner() {
 
   const printScoreSheet = () => {
     if (!selectedExam || !examScoreClass || !examScoreSubject) return;
-    const roster = sortStudentsForMarkEntry((students[examScoreClass] || [])
+    const roster = sortStudentsForMarkEntry(examRoster(examScoreClass, selectedExam)
       .filter(student => student.subjects.includes(examScoreSubject)));
     const savedRows = scores.filter((score: any) =>
       score.exam_id === selectedExam.id &&
@@ -1188,7 +1216,7 @@ function AppInner() {
     const practicalMode = [3, 4].includes(classLevel(className) || 0) &&
       isPracticalSubject(subject) &&
       practicalModeFromScores(savedRows) === true;
-    const roster = sortStudentsForMarkEntry((students[className] || [])
+    const roster = sortStudentsForMarkEntry(examRoster(className, exam)
       .filter(student => student.subjects.includes(subject)));
 
     return buildScoreSheetData({
@@ -3313,7 +3341,7 @@ function AppInner() {
                 </div>
                 <p className="text-xs text-slate-500 mb-4">Register students for this class. Student records remain here until you delete them.</p>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-3 mb-4">
-                <input placeholder="Student full name" value={newStudentName} onChange={e => setNewStudentName(e.target.value)} className="border px-3 py-2.5 rounded-xl" />
+                <input placeholder="Student full name" value={newStudentName} onChange={e => setNewStudentName(e.target.value.toLocaleUpperCase())} style={{ textTransform: 'uppercase' }} className="border px-3 py-2.5 rounded-xl" />
                 <div className="flex gap-2">
                   {(['female', 'male'] as const).map(gender => (
                     <button key={gender} type="button" aria-pressed={newStudentGender === gender} onClick={() => { setNewStudentGender(gender); setStudentRegistrationError(''); }} className={`flex-1 border rounded-xl px-3 py-2.5 text-sm font-medium ${newStudentGender === gender ? 'border-indigo-600 bg-indigo-50 text-indigo-700' : 'border-slate-200 text-slate-600'}`}>
@@ -3323,7 +3351,7 @@ function AppInner() {
                 </div>
                 <div className="md:col-span-2">
                   <button onClick={async () => {
-                  const name = newStudentName.trim().replace(/\s+/g, ' ');
+                  const name = newStudentName.trim().replace(/\s+/g, ' ').toLocaleUpperCase();
                   if (!name) { setStudentRegistrationError('Enter the student’s name.'); return; }
                   if (!newStudentGender) { setStudentRegistrationError('Select Female or Male.'); return; }
                   if ((students[myClass] || []).some(student => student.name.trim().replace(/\s+/g, ' ').toLocaleLowerCase() === name.toLocaleLowerCase())) {
@@ -3459,23 +3487,47 @@ function AppInner() {
               <h2 className="font-bold text-lg mb-2">📋 Student Behavior Assessment — {displayClass(myClass)}</h2>
               <p className="text-xs text-slate-500 mb-4">Assess each student's behavior. This appears on their report card.</p>
               {(students[myClass] || []).length === 0 ? <p className="text-sm text-slate-500">No students registered. Register students first.</p> :
-                <div className="space-y-3">
-                  {(students[myClass] || []).sort((a, b) => a.name.localeCompare(b.name)).map((s, i) => (
-                    <div key={i} className="border rounded-xl p-3">
-                      <p className="font-bold text-sm mb-2">{i + 1}. {s.name}</p>
-                      <div className="grid grid-cols-2 md:grid-cols-5 gap-1">
-                        {BEHAVIOR_CATEGORIES.map(cat => (
-                          <div key={cat}>
-                            <label className="text-[9px] text-slate-500 block">{cat}</label>
-                            <select value={behaviorData[s.name]?.[cat] || ''} onChange={e => setBehavior(s.name, cat, e.target.value)} className="w-full border px-1 py-1 rounded text-[10px]">
-                              <option value="">--</option>
-                              {BEHAVIOR_RATINGS.map(r => <option key={r} value={r}>{r}</option>)}
-                            </select>
+                <div className="space-y-2">
+                  {[...(students[myClass] || [])].sort((a, b) => a.name.localeCompare(b.name)).map((s, i) => {
+                    const done = BEHAVIOR_CATEGORIES.filter(cat => !!behaviorData[s.name]?.[cat]).length;
+                    const assessed = done === BEHAVIOR_CATEGORIES.length;
+                    const bid = myClass + '|' + s.name;
+                    const open = !!openBehaviorIds[bid];
+                    return (
+                    <div key={s.name + i} className="border rounded-xl overflow-hidden">
+                      <button type="button" onClick={() => setOpenBehaviorIds(prev => ({ ...prev, [bid]: !prev[bid] }))}
+                        className="w-full flex items-center justify-between gap-2 p-3 text-left hover:bg-slate-50">
+                        <span className="font-bold text-sm">{i + 1}. {s.name}</span>
+                        <span className="flex items-center gap-2 shrink-0">
+                          {!open && (assessed
+                            ? <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-green-100 text-green-700">Assessed</span>
+                            : <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-red-100 text-red-600">Not assessed{done > 0 ? ` (${done}/${BEHAVIOR_CATEGORIES.length})` : ''}</span>)}
+                          <span className="text-slate-400 text-xs">{open ? '▲' : '▼'}</span>
+                        </span>
+                      </button>
+                      {open && (
+                        <div className="p-3 pt-0 border-t bg-slate-50/50">
+                          <div className="flex items-center gap-2 py-2">
+                            {assessed
+                              ? <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-green-100 text-green-700">Assessed</span>
+                              : <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-red-100 text-red-600">Not assessed ({done}/{BEHAVIOR_CATEGORIES.length})</span>}
                           </div>
-                        ))}
-                      </div>
+                          <div className="grid grid-cols-2 md:grid-cols-5 gap-1">
+                            {BEHAVIOR_CATEGORIES.map(cat => (
+                              <div key={cat}>
+                                <label className="text-[9px] text-slate-500 block">{cat}</label>
+                                <select value={behaviorData[s.name]?.[cat] || ''} onChange={e => setBehavior(s.name, cat, e.target.value)} className="w-full border px-1 py-1 rounded text-[10px]">
+                                  <option value="">--</option>
+                                  {BEHAVIOR_RATINGS.map(r => <option key={r} value={r}>{r}</option>)}
+                                </select>
+                              </div>
+                            ))}
+                          </div>
+                        </div>
+                      )}
                     </div>
-                  ))}
+                    );
+                  })}
                 </div>
               }
               <p className="text-xs text-emerald-600 mt-3 font-semibold">✅ Changes saved automatically</p>
@@ -3629,7 +3681,7 @@ function AppInner() {
 
                 {/* Student score table */}
                 {examOpen && examScoreClass && examScoreSubject && (!practicalModeEligible || effectivePracticalMode !== null) && (() => {
-                  const subjectStudents = sortStudentsForMarkEntry((students[examScoreClass] || [])
+                  const subjectStudents = sortStudentsForMarkEntry(examRoster(examScoreClass, selectedExam)
                     .filter(student => student.subjects.includes(examScoreSubject)));
                   return (
                   <div>
