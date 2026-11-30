@@ -768,7 +768,20 @@ function AppInner() {
     }
   };
 
-  const [newExam, setNewExam] = useState({ name: '', term: 'Term I', deadline: '' });
+  const [newExam, setNewExam] = useState({ name: '', term: 'Term I', deadline: '', academicYear: String(new Date().getFullYear()) });
+  // Exam labels: results show "Name Term Year"; report cards show "Name Muhula wa ..." in Swahili
+  const examYearOf = (ex: any): string => String(ex?.academicYear || ex?.academic_year || new Date(ex?.createdAt || Date.now()).getFullYear());
+  const termSwahili = (term: string): string => {
+    const t = String(term || '').trim().toLowerCase().replace(/\s+/g, ' ');
+    if (t === 'term i' || t === 'term 1') return 'Muhula wa Kwanza';
+    if (t === 'term ii' || t === 'term 2') return 'Muhula wa Pili';
+    return term;
+  };
+  const examLabel = (ex: any): string => `${ex?.name || ''} ${ex?.term || ''} ${examYearOf(ex)}`.replace(/\s+/g, ' ').trim();
+  const examCardTitle = (ex: any): string => `${ex?.name || ''} - ${termSwahili(ex?.term)} ${examYearOf(ex)}`.trim();
+  // Release status is per term AND year for exams created with a year; older exams keep the plain term key.
+  const releaseKeyOf = (ex: any): string => ex?.perYear ? `${ex.term} ${examYearOf(ex)}` : ex?.term;
+  const isReleasedEx = (ex: any): boolean => !!ex && released.includes(releaseKeyOf(ex));
   const [openExamIds, setOpenExamIds] = useState<Record<string, boolean>>({});
 
   const createExam = () => {
@@ -777,12 +790,14 @@ function AppInner() {
       id: 'ex-' + Date.now(),
       name: newExam.name,
       term: newExam.term,
+      academicYear: newExam.academicYear || String(new Date().getFullYear()),
+      perYear: true,
       deadline: newExam.deadline,
       extensions: {},
       createdAt: new Date().toISOString()
     };
     saveExams([...exams, newEx]);
-    setNewExam({ name: '', term: 'Term I', deadline: '' });
+    setNewExam({ name: '', term: 'Term I', deadline: '', academicYear: newExam.academicYear });
     alert('Exam created!');
   };
 
@@ -2465,10 +2480,13 @@ function AppInner() {
           <div className="bg-white p-6 rounded-2xl border">
             <h2 className="font-bold text-lg mb-2">Exam Management</h2>
             <p className="text-xs text-slate-500 mb-4">Create exams with deadlines. Teachers will see these exams and enter scores before the deadline.</p>
-            <div className="grid grid-cols-1 md:grid-cols-4 gap-3 mb-4">
+            <div className="grid grid-cols-1 md:grid-cols-5 gap-3 mb-4">
               <input placeholder="Exam name (e.g. Mid-Term Exam)" value={newExam.name} onChange={e => setNewExam({...newExam, name: e.target.value})} className="border px-3 py-2.5 rounded-xl" />
               <select value={newExam.term} onChange={e => setNewExam({...newExam, term: e.target.value})} className="border px-3 py-2.5 rounded-xl">
                 {terms.map(t => <option key={t}>{t}</option>)}
+              </select>
+              <select value={newExam.academicYear} onChange={e => setNewExam({...newExam, academicYear: e.target.value})} aria-label="Academic year" className="border px-3 py-2.5 rounded-xl">
+                {[new Date().getFullYear() - 1, new Date().getFullYear(), new Date().getFullYear() + 1].map(y => <option key={y} value={String(y)}>{y}</option>)}
               </select>
               <input type="datetime-local" value={newExam.deadline} onChange={e => setNewExam({...newExam, deadline: e.target.value})} className="border px-3 py-2.5 rounded-xl" />
               <button onClick={createExam} className="bg-indigo-600 text-white px-4 py-2.5 rounded-xl font-semibold">Create Exam</button>
@@ -2490,7 +2508,7 @@ function AppInner() {
                         <span className={`text-slate-400 text-xs transition-transform ${expanded ? 'rotate-90' : ''}`}>▶</span>
                         <span className="min-w-0">
                           <span className="block font-bold text-slate-900 truncate">{ex.name}</span>
-                          <span className="block text-xs text-slate-500">{ex.term} | Deadline: {formatExamDeadline(ex.deadline)}</span>
+                          <span className="block text-xs text-slate-500">{ex.term} {examYearOf(ex)} | Deadline: {formatExamDeadline(ex.deadline)}</span>
                         </span>
                       </button>
                       <span className={`hidden sm:inline text-xs font-semibold whitespace-nowrap ${isOpen ? 'text-emerald-600' : 'text-red-600'}`}>
@@ -2540,7 +2558,7 @@ function AppInner() {
                 <label className="text-xs font-semibold text-slate-500 uppercase mb-1 block">Select Exam</label>
                 <select value={viewExamId} onChange={e => { setViewExamId(e.target.value); setViewClass(''); }} className="w-full border px-3 py-2.5 rounded-xl">
                   <option value="">-- Select Exam --</option>
-                  {exams.map((ex: any) => <option key={ex.id} value={ex.id}>{ex.name} ({ex.term}{ex.academicYear ? ` ${ex.academicYear}` : ''})</option>)}
+                  {exams.map((ex: any) => <option key={ex.id} value={ex.id}>{examLabel(ex)}</option>)}
                 </select>
               </div>
               <div>
@@ -2571,16 +2589,16 @@ function AppInner() {
                   ))];
                   const canApprove = offeredSubjects.length > 0 && submittedSubjects.length >= offeredSubjects.length;
                   const subjectsRemaining = Math.max(0, offeredSubjects.length - submittedSubjects.length);
-                  const isReleased = released.includes(ex.term);
+                  const isReleased = isReleasedEx(ex);
 
                   return isReleased ? (
                     <div className="w-full text-center">
-                      <span className="text-xs bg-emerald-100 text-emerald-700 px-4 py-2.5 rounded-xl font-semibold w-full block">✅ {ex.term} Released</span>
+                      <span className="text-xs bg-emerald-100 text-emerald-700 px-4 py-2.5 rounded-xl font-semibold w-full block">✅ {ex.term} {examYearOf(ex)} Released</span>
                       <p className="text-[10px] text-slate-400 mt-1">{submittedSubjects.length}/{offeredSubjects.length} subjects submitted</p>
                     </div>
                   ) : (
                     <div className="w-full">
-                      <button onClick={() => { if (canApprove) releaseResults(ex.term); else alert(`Cannot approve! Only ${submittedSubjects.length}/${offeredSubjects.length} subjects submitted for this class selection.`); }} disabled={loading || !canApprove} className={`w-full px-4 py-2.5 rounded-xl font-semibold text-sm ${canApprove ? 'bg-emerald-600 text-white' : 'bg-slate-200 text-slate-500 cursor-not-allowed'}`}>
+                      <button onClick={() => { if (canApprove) releaseResults(releaseKeyOf(ex)); else alert(`Cannot approve! Only ${submittedSubjects.length}/${offeredSubjects.length} subjects submitted for this class selection.`); }} disabled={loading || !canApprove} className={`w-full px-4 py-2.5 rounded-xl font-semibold text-sm ${canApprove ? 'bg-emerald-600 text-white' : 'bg-slate-200 text-slate-500 cursor-not-allowed'}`}>
                         {canApprove ? 'Approve & Release' : `Need ${subjectsRemaining} more subjects`}
                       </button>
                       <p className="text-[10px] text-slate-400 mt-1 text-center">{submittedSubjects.length}/{offeredSubjects.length} subjects submitted</p>
@@ -2595,7 +2613,8 @@ function AppInner() {
               if (!viewExamId) return <p className="text-sm text-slate-500">Select an exam to view results.</p>;
 
               let filtered = scores.filter((s: any) => s.exam_id === viewExamId);
-              const examName = exams.find((e: any) => e.id === viewExamId)?.name || '';
+              const examName = examLabel(exams.find((e: any) => e.id === viewExamId)) || '';
+              const examCardName = examCardTitle(exams.find((e: any) => e.id === viewExamId));
 
               const classesToShow = viewClass === ''
                 ? CLASSES
@@ -2808,7 +2827,7 @@ function AppInner() {
                   <div class="school-name" style="font-size:22px;font-weight:bold;margin:3px 0">SHULE YA SEKONDARI NAMBAWALA</div>
                   <div style="font-size:11px;margin-bottom:4px;font-weight:bold">S.L.P 51 RUANGWA-LINDI</div>
                   <div class="report-title" style="font-size:16px;font-weight:bold;text-decoration:underline;margin-top:4px">RIPOTI YA MAENDELEO YA MWANAFUNZI</div>
-                  <div class="exam-name" style="font-size:13px;margin-top:3px">${examName}</div>${letterheadClose(logo)}</div>`);
+                  <div class="exam-name" style="font-size:13px;margin-top:3px">${examCardName}</div>${letterheadClose(logo)}</div>`);
 
                 // Student info grid — KISWAHILI
                 pw.document.write(`<div class="info-grid">
@@ -2953,7 +2972,7 @@ function AppInner() {
               const printClassReportCards = () => {
                 if (!viewExamId || !CLASSES.includes(viewClass)) return;
                 if (!selectedExamData) return;
-                if (!released.includes(selectedExamData.term) && !confirm(`${selectedExamData.term} haijaidhinishwa. Uendelee kuchapisha report cards?`)) return;
+                if (!isReleasedEx(selectedExamData) && !confirm(`${termSwahili(selectedExamData.term)} ${examYearOf(selectedExamData)} haijaidhinishwa. Uendelee kuchapisha report cards?`)) return;
 
                 const classRows = allStudentRows.filter(row => row.cls === viewClass);
                 const skippedNames = classRows
@@ -3605,7 +3624,7 @@ function AppInner() {
                       <div className="flex justify-between items-center">
                         <div>
                           <p className="font-bold">{ex.name}</p>
-                          <p className="text-xs text-slate-500">{ex.term}</p>
+                          <p className="text-xs text-slate-500">{ex.term} {examYearOf(ex)}</p>
                         </div>
                         <div className="text-right">
                           <p className="text-xs font-semibold text-amber-600">⏰ {timeLeft}</p>
@@ -3988,17 +4007,17 @@ function AppInner() {
                 <select value={selectedParentExam} onChange={e => setSelectedParentExam(e.target.value)} className="w-full border px-3 py-2.5 rounded-xl mb-4">
                   <option value="">-- Select Exam --</option>
                   {parentExams.map((ex: any) => {
-                    const isReleased = released.includes(ex.term);
+                    const isReleased = isReleasedEx(ex);
                     const hasClassSubmissions = parentStudentClass &&
                       submittedSubjectsForClass(ex.id, parentStudentClass, scores, examSubmissions).length > 0;
-                    return isReleased && hasClassSubmissions ? <option key={ex.id} value={ex.id}>{ex.name} ({ex.term})</option> : null;
+                    return isReleased && hasClassSubmissions ? <option key={ex.id} value={ex.id}>{examLabel(ex)}</option> : null;
                   })}
                 </select>
 
                 {selectedParentExam && (() => {
                   const ex = exams.find((e: any) => e.id === selectedParentExam);
                   if (!ex) return <p className="text-sm text-slate-500">Exam not found.</p>;
-                  if (!released.includes(ex.term)) return <p className="text-sm text-amber-600">Results for {ex.term} have not been released yet.</p>;
+                  if (!isReleasedEx(ex)) return <p className="text-sm text-amber-600">Results for {ex.term} {examYearOf(ex)} have not been released yet.</p>;
 
                   const classSubmittedSubjects = new Set(parentStudentClass
                     ? submittedSubjectsForClass(selectedParentExam, parentStudentClass, scores, examSubmissions)
@@ -4137,7 +4156,7 @@ function AppInner() {
                   return (
                     <div className="border rounded-xl p-4">
                       <div className="text-center mb-4">
-                        <h3 className="font-bold text-lg">{ex.name}</h3>
+                        <h3 className="font-bold text-lg">{examCardTitle(ex)}</h3>
                         <p className="text-sm text-slate-500">{parentStudentName} — {parentStudentClass}</p>
                       </div>
                       <table className="w-full text-sm border mb-4">
