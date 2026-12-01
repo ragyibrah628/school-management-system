@@ -10,20 +10,23 @@ const PHOTO_MAX = 12;
 const PHOTO_SECONDS = 5;
 const photoUrl = (n: number) => `${(import.meta as any).env?.BASE_URL || '/'}login/${String(n).padStart(2, '0')}.jpg`;
 
-// Finds which of the numbered pictures exist (a missing picture simply stops the search).
+// Checks pictures 01.jpg ... 12.jpg all at once. A picture that is missing or cannot be opened is skipped,
+// the others still show (the list grows as each picture loads).
 function usePhotos(): string[] {
   const [photos, setPhotos] = useState<string[]>([]);
   useEffect(() => {
     let cancelled = false;
-    const found: string[] = [];
-    const tryNext = (n: number) => {
-      if (cancelled || n > PHOTO_MAX) { if (!cancelled) setPhotos(found.slice()); return; }
+    const ok: number[] = [];
+    const bad: string[] = [];
+    void bad;
+    let pending = PHOTO_MAX;
+    const publish = () => { if (!cancelled) setPhotos([...ok].sort((a, b) => a - b).map(photoUrl)); };
+    for (let n = 1; n <= PHOTO_MAX; n++) {
       const img = new Image();
-      img.onload = () => { found.push(photoUrl(n)); if (found.length === 1 && !cancelled) setPhotos(found.slice()); tryNext(n + 1); };
-      img.onerror = () => { if (!cancelled) setPhotos(found.slice()); };
+      img.onload = () => { ok.push(n); pending--; publish(); };
+      img.onerror = () => { bad.push(String(n).padStart(2, '0') + '.jpg'); pending--; publish(); };
       img.src = photoUrl(n);
-    };
-    tryNext(1);
+    }
     return () => { cancelled = true; };
   }, []);
   return photos;
