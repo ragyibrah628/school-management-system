@@ -32,7 +32,7 @@ import { LoginScreen } from './components/LoginScreen';
 import { WelcomeBanner } from './components/WelcomeBanner';
 import { Gender, TeacherMetaMap, defaultTitle, formalTitleFor, nameCount, properName, readTeacherMeta, saveTeacherMeta, TITLES_KEY } from './utils/teacherTitle';
 import './theme.css';
-import { PromotionPlan, remainingNames, withBaseForms, baseOf, displayClass, canonicalClass } from './utils/promotion';
+import { PromotionPlan, remainingNames, withBaseForms, baseOf, displayClass, canonicalClass, sortClasses } from './utils/promotion';
 import * as cloud from './lib/cloud';
 import { getDistrictLogo, letterheadOpen, letterheadClose } from './utils/letterhead';
 import { TT_PRINT_CSS, TT_FIT_SCRIPT } from './utils/timetablePrint';
@@ -428,6 +428,9 @@ function AppInner() {
   const [newStudentGender, setNewStudentGender] = useState<'female' | 'male' | ''>('');
   const [studentRegistrationError, setStudentRegistrationError] = useState('');
   const [editingStudentId, setEditingStudentId] = useState('');
+  const [openStudentIds, setOpenStudentIds] = useState<Record<string, boolean>>({});
+  const [openBehaviorIds, setOpenBehaviorIds] = useState<Record<string, boolean>>({});
+  const [studentSearch, setStudentSearch] = useState('');
   const [editStudentName, setEditStudentName] = useState('');
   const [editStudentGender, setEditStudentGender] = useState<'female' | 'male' | ''>('');
   const [editStudentSubjects, setEditStudentSubjects] = useState<string[]>([]);
@@ -565,10 +568,12 @@ function AppInner() {
   const applyPromotion = async (plan: PromotionPlan): Promise<boolean> => {
     // 1. every existing exam keeps the class lists and the year it was written in
     const rosterSnapshot: Record<string, string[]> = {};
-    Object.entries(students).forEach(([cls, rows]) => { rosterSnapshot[cls] = rows.map(s => s.name); });
+    const rosterFull: Record<string, any[]> = {};
+    Object.entries(students).forEach(([cls, rows]) => { rosterSnapshot[cls] = rows.map(s => s.name); rosterFull[cls] = rows.map(s => ({ id: s.id, name: s.name, gender: s.gender, subjects: s.subjects })); });
     saveExams(exams.map((exam: any) => ({
       ...exam,
       rosterSnapshot: exam.rosterSnapshot || rosterSnapshot,
+      rosterFull: exam.rosterFull || (exam.rosterSnapshot ? undefined : rosterFull),
       academicYear: exam.academicYear || new Date(exam.createdAt || Date.now()).getFullYear()
     })));
     // 2. old class records are removed so the cloud merge cannot bring them back
@@ -576,10 +581,17 @@ function AppInner() {
     // 3. students move up; Form IV leave; new Form I are empty
     persistStudents(plan.next as typeof students);
     let savedToCloud = true;
-    // 4. behaviour stays with the students that remain; leavers' behaviour is removed
+    // 4. behaviour stays with the students that remain; leavers' behaviour is removed.
+    // Fetch the newest cloud copy first, keep a safety copy, and merge it with what is on screen so nothing is lost.
+    if (cloud.isCloudMode()) { try { await cloud.refreshAppDataKey('sms_behavior'); } catch (error) { console.error('Behavior refresh before promotion failed:', error); } }
+    let storedBehavior: Record<string, Record<string, string>> = {};
+    try { storedBehavior = JSON.parse(localStorage.getItem('sms_behavior') || '{}'); } catch { /* ignore */ }
+    const mergedBehavior: Record<string, Record<string, string>> = { ...storedBehavior };
+    Object.entries(behaviorData).forEach(([name, ratings]) => { mergedBehavior[name] = { ...(mergedBehavior[name] || {}), ...ratings }; });
+    try { localStorage.setItem('sms_behavior_before_promotion', JSON.stringify({ savedAt: new Date().toISOString(), data: mergedBehavior })); } catch { /* ignore */ }
     const keep = remainingNames(plan.next);
     const leavers = new Set(plan.graduates.flatMap(g => g.students.map(s => s.name)).filter(name => !keep.has(name)));
-    setBehaviorData(previous => Object.fromEntries(Object.entries(previous).filter(([name]) => !leavers.has(name))));
+    setBehaviorData(Object.fromEntries(Object.entries(mergedBehavior).filter(([name]) => !leavers.has(name))));
     // 5. registered counts follow their class
     void cloud.getRegisteredStudents().then(registered => {
       const nextRegistered: Record<string, { regB: number; regG: number }> = {};
@@ -706,11 +718,36 @@ function AppInner() {
 
   // Helper: get all student names in a class (sorted A-Z)
   // After a yearly promotion every older exam keeps the class list it had, so its results stay as they were.
+  // The students an exam belongs to. After a yearly promotion the current class list holds different students,
+  // so older exams use the saved class list, or (for exams saved before promotion was added) the students who have marks.
+  type RosterStudent = { id: string; name: string; subjects: string[]; phone?: string; gender?: 'female' | 'male'; updatedAt?: string; previousNames?: string[] };
+  const examRoster = (cls: string, exam: any): RosterStudent[] => {
+    const current: RosterStudent[] = students[cls] || [];
+    if (!exam) return current;
+    const full = exam.rosterFull?.[cls];
+    const snapshotNames: string[] | null = Array.isArray(exam.rosterSnapshot?.[cls]) ? exam.rosterSnapshot[cls] : null;
+    const rows = scores.filter((sc: any) => sc.exam_id === exam.id && sc.class_name === cls);
+    const subjectsOf = (name: string) => [...new Set(rows.filter((sc: any) => sc.student_name === name).map((sc: any) => String(sc.subject)))];
+    const genderOf = (name: string) => {
+      for (const list of Object.values(students)) { const f = (list as RosterStudent[]).find(x => x.name === name); if (f?.gender) return f.gender; }
+      return undefined;
+    };
+    const stub = (name: string, fallback?: RosterStudent): RosterStudent => ({
+      id: fallback?.id || `old-${exam.id}-${name}`, name,
+      gender: fallback?.gender || genderOf(name),
+      subjects: [...new Set([...(fallback?.subjects || []), ...subjectsOf(name)])]
+    });
+    if (Array.isArray(full)) return (full as RosterStudent[]).map(st => ({ ...st, subjects: [...new Set([...(st.subjects || []), ...subjectsOf(st.name)])] }));
+    const scoredNames = [...new Set(rows.map((sc: any) => String(sc.student_name)))];
+    if (snapshotNames) return snapshotNames.map(n => stub(n));
+    const currentNames = new Set(current.map(x => x.name));
+    const promotedAway = scoredNames.length > 0 && !scoredNames.some(n => currentNames.has(n));
+    if (promotedAway) return scoredNames.map(n => stub(n));
+    return [...current, ...scoredNames.filter(n => !currentNames.has(n)).map(n => stub(n))];
+  };
   const getStudentNames = (cls: string, examId?: string): string[] => {
     const exam = examId ? exams.find((e: any) => e.id === examId) : null;
-    const snapshot = exam?.rosterSnapshot?.[cls];
-    if (Array.isArray(snapshot)) return [...snapshot].sort((a, b) => a.localeCompare(b));
-    return (students[cls] || []).map(s => s.name).sort((a, b) => a.localeCompare(b));
+    return examRoster(cls, exam).map(x => x.name).sort((a, b) => a.localeCompare(b));
   };
 
   // ==================== EXAM SYSTEM ====================
@@ -731,7 +768,20 @@ function AppInner() {
     }
   };
 
-  const [newExam, setNewExam] = useState({ name: '', term: 'Term I', deadline: '' });
+  const [newExam, setNewExam] = useState({ name: '', term: 'Term I', deadline: '', academicYear: String(new Date().getFullYear()) });
+  // Exam labels: results show "Name Term Year"; report cards show "Name Muhula wa ..." in Swahili
+  const examYearOf = (ex: any): string => String(ex?.academicYear || ex?.academic_year || new Date(ex?.createdAt || Date.now()).getFullYear());
+  const termSwahili = (term: string): string => {
+    const t = String(term || '').trim().toLowerCase().replace(/\s+/g, ' ');
+    if (t === 'term i' || t === 'term 1') return 'Muhula wa Kwanza';
+    if (t === 'term ii' || t === 'term 2') return 'Muhula wa Pili';
+    return term;
+  };
+  const examLabel = (ex: any): string => `${ex?.name || ''} ${ex?.term || ''} ${examYearOf(ex)}`.replace(/\s+/g, ' ').trim();
+  const examCardTitle = (ex: any): string => `${ex?.name || ''} - ${termSwahili(ex?.term)} ${examYearOf(ex)}`.trim();
+  // Release status is per term AND year for exams created with a year; older exams keep the plain term key.
+  const releaseKeyOf = (ex: any): string => ex?.perYear ? `${ex.term} ${examYearOf(ex)}` : ex?.term;
+  const isReleasedEx = (ex: any): boolean => !!ex && released.includes(releaseKeyOf(ex));
   const [openExamIds, setOpenExamIds] = useState<Record<string, boolean>>({});
 
   const createExam = () => {
@@ -740,12 +790,14 @@ function AppInner() {
       id: 'ex-' + Date.now(),
       name: newExam.name,
       term: newExam.term,
+      academicYear: newExam.academicYear || String(new Date().getFullYear()),
+      perYear: true,
       deadline: newExam.deadline,
       extensions: {},
       createdAt: new Date().toISOString()
     };
     saveExams([...exams, newEx]);
-    setNewExam({ name: '', term: 'Term I', deadline: '' });
+    setNewExam({ name: '', term: 'Term I', deadline: '', academicYear: newExam.academicYear });
     alert('Exam created!');
   };
 
@@ -1149,7 +1201,7 @@ function AppInner() {
 
   const printScoreSheet = () => {
     if (!selectedExam || !examScoreClass || !examScoreSubject) return;
-    const roster = sortStudentsForMarkEntry((students[examScoreClass] || [])
+    const roster = sortStudentsForMarkEntry(examRoster(examScoreClass, selectedExam)
       .filter(student => student.subjects.includes(examScoreSubject)));
     const savedRows = scores.filter((score: any) =>
       score.exam_id === selectedExam.id &&
@@ -1186,7 +1238,7 @@ function AppInner() {
     const practicalMode = [3, 4].includes(classLevel(className) || 0) &&
       isPracticalSubject(subject) &&
       practicalModeFromScores(savedRows) === true;
-    const roster = sortStudentsForMarkEntry((students[className] || [])
+    const roster = sortStudentsForMarkEntry(examRoster(className, exam)
       .filter(student => student.subjects.includes(subject)));
 
     return buildScoreSheetData({
@@ -1691,8 +1743,38 @@ function AppInner() {
   const [newClassName, setNewClassName] = useState('');
 
   // Find which class this teacher is class teacher of
-  const myClassRaw = user ? Object.entries(classTeachers).find(([_, tid]) => tid === user.id)?.[0] : null;
-  const myClass = myClassRaw ? canonicalClass(myClassRaw, schoolClasses) : null;
+  // A teacher can be class teacher of one class or of several classes (e.g. Form IA, Form IB and Form III).
+  const classTeacherClasses: string[] = user
+    ? sortClasses(Array.from(new Set(Object.entries(classTeachers).filter(([_, tid]) => tid === user.id).map(([cls]) => canonicalClass(cls, schoolClasses)))))
+    : [];
+  const myClass = classTeacherClasses.length === 1 ? classTeacherClasses[0] : null;
+  const myClassesLabel = classTeacherClasses.map(c => displayClass(c)).join(', ');
+  // With several classes the teacher must say which class a page is for, every time the page is opened.
+  const [pickedClass, setPickedClass] = useState<{ students: string; behavior: string }>({ students: '', behavior: '' });
+  const classFor = (page: 'students' | 'behavior'): string | null =>
+    classTeacherClasses.length === 1 ? classTeacherClasses[0] : (classTeacherClasses.includes(pickedClass[page]) ? pickedClass[page] : null);
+  const classPicker = (page: 'students' | 'behavior') => (
+    <div className="bg-white p-6 rounded-2xl border">
+      <h2 className="font-bold text-lg mb-1">{page === 'students' ? 'Register Students' : 'Student Behavior Assessment'}</h2>
+      <p className="text-sm text-slate-600 mb-4">You are class teacher of {classTeacherClasses.length} classes. {page === 'students' ? 'Which class do you want to register a student in?' : 'Which class do you want to assess?'}</p>
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        {classTeacherClasses.map(c => (
+          <button key={c} type="button" onClick={() => setPickedClass(prev => ({ ...prev, [page]: c }))} className="border-2 rounded-xl px-4 py-3 text-left hover:border-indigo-500 hover:bg-indigo-50">
+            <span className="block font-bold text-slate-900">{displayClass(c)}</span>
+            <span className="block text-xs text-slate-500">{(students[c] || []).length} students</span>
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+  const classSwitcher = (page: 'students' | 'behavior') => classTeacherClasses.length > 1 ? (
+    <div className="flex items-center gap-2 mb-3 text-sm">
+      <span className="text-xs font-semibold text-slate-600">Class:</span>
+      <select value={pickedClass[page]} onChange={e => setPickedClass(prev => ({ ...prev, [page]: e.target.value }))} className="border px-2 py-1.5 rounded-lg text-sm bg-white">
+        {classTeacherClasses.map(c => <option key={c} value={c}>{displayClass(c)}</option>)}
+      </select>
+    </div>
+  ) : null;
   // Admin: an assignment saved as "Form 4" while the class list says "Form IV" is renamed to the list's name.
   useEffect(() => {
     if (user?.role !== 'admin' || schoolClasses.length === 0) return;
@@ -1715,6 +1797,8 @@ function AppInner() {
   const [showRecovery, setShowRecovery] = useState(false);
   const [recoveryCode, setRecoveryCode] = useState('');
   const [activeMenu, setActiveMenu] = useState('dashboard');
+  // class teachers with several classes are asked again which class a page is for whenever they open it
+  useEffect(() => { setPickedClass({ students: '', behavior: '' }); }, [activeMenu]);
   const [sidebarOpen, setSidebarOpen] = useState(true);
   const activeMenuRef = useRef(activeMenu);
   useEffect(() => { activeMenuRef.current = activeMenu; }, [activeMenu]);
@@ -1908,8 +1992,8 @@ function AppInner() {
     { id: 'my_timetable', label: 'My Timetable', icon: CalendarDays },
     { id: 'lesson_plan', label: 'Lesson Plan', icon: NotebookPen },
     { id: 'logbook', label: 'Log Book', icon: BookOpen },
-    ...(myClass ? [{ id: 'students', label: `Register Students (${displayClass(myClass)})`, icon: UserRoundPlus }] : []),
-    ...(myClass ? [{ id: 'behavior', label: 'Behavior Assessment', icon: ClipboardCheck }] : []),
+    ...(classTeacherClasses.length > 0 ? [{ id: 'students', label: myClass ? `Register Students (${displayClass(myClass)})` : 'Register Students', icon: UserRoundPlus }] : []),
+    ...(classTeacherClasses.length > 0 ? [{ id: 'behavior', label: 'Behavior Assessment', icon: ClipboardCheck }] : []),
     { id: 'exams', label: 'Exams & Scores', icon: ChartNoAxesCombined },
     { id: 'duty', label: 'Duty Report', icon: ClipboardList },
     { id: 'settings', label: 'My Account', icon: Settings },
@@ -2204,7 +2288,7 @@ function AppInner() {
           <div className="bg-white p-6 rounded-2xl border">
             <h2 className="font-bold text-lg mb-3">Teachers ({teachers.length})</h2>
             {teachers.length === 0 ? <p className="text-sm text-slate-500">No teachers yet.</p> : teachers.map((t: any) => {
-              const assignedClass = Object.entries(classTeachers).find(([_, tid]) => tid === t.id)?.[0];
+              const assignedClass = sortClasses(Object.entries(classTeachers).filter(([_, tid]) => tid === t.id).map(([cls]) => cls)).map(c => displayClass(c)).join(', ');
               const isEditing = editingTeacherId === t.id;
               return (
                 <div key={t.id} className="border-b py-3">
@@ -2214,7 +2298,7 @@ function AppInner() {
                       <p className="text-xs text-slate-500">
                         Formal title: {teacherMeta[t.id]?.title ? <strong>{teacherMeta[t.id]?.title}</strong> : <span className="text-amber-700 font-semibold">not set (press Edit and choose Male or Female)</span>}
                       </p>
-                      <p className="text-xs text-slate-500">Username: {t.username}{assignedClass ? ` | Class Teacher: ${displayClass(assignedClass)}` : ''}</p>
+                      <p className="text-xs text-slate-500">Username: {t.username}{assignedClass ? ` | Class Teacher: ${assignedClass}` : ''}</p>
                       <p className="text-xs text-slate-500">Subjects: {uniqueSubjectNames(t.subjects || []).join(', ')||'None'}</p>
                     </div>
                     <div className="flex gap-2">
@@ -2284,7 +2368,7 @@ function AppInner() {
           {activeMenu === 'class_teachers' && (
           <div className="bg-white p-6 rounded-2xl border">
             <h2 className="font-bold text-lg mb-2">Assign Class Teachers</h2>
-            <p className="text-xs text-slate-500 mb-4">Select a teacher for each class. Only class teachers can register students.</p>
+            <p className="text-xs text-slate-500 mb-4">Select a teacher for each class. Only class teachers can register students. One teacher can be class teacher of several classes (for example Form IA, Form IB and Form III); then the teacher chooses the class each time.</p>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
               {CLASSES.map(cls => (
                 <div key={cls} className="flex items-center gap-3 border rounded-xl p-3">
@@ -2396,10 +2480,13 @@ function AppInner() {
           <div className="bg-white p-6 rounded-2xl border">
             <h2 className="font-bold text-lg mb-2">Exam Management</h2>
             <p className="text-xs text-slate-500 mb-4">Create exams with deadlines. Teachers will see these exams and enter scores before the deadline.</p>
-            <div className="grid grid-cols-1 md:grid-cols-4 gap-3 mb-4">
+            <div className="grid grid-cols-1 md:grid-cols-5 gap-3 mb-4">
               <input placeholder="Exam name (e.g. Mid-Term Exam)" value={newExam.name} onChange={e => setNewExam({...newExam, name: e.target.value})} className="border px-3 py-2.5 rounded-xl" />
               <select value={newExam.term} onChange={e => setNewExam({...newExam, term: e.target.value})} className="border px-3 py-2.5 rounded-xl">
                 {terms.map(t => <option key={t}>{t}</option>)}
+              </select>
+              <select value={newExam.academicYear} onChange={e => setNewExam({...newExam, academicYear: e.target.value})} aria-label="Academic year" className="border px-3 py-2.5 rounded-xl">
+                {[new Date().getFullYear() - 1, new Date().getFullYear(), new Date().getFullYear() + 1].map(y => <option key={y} value={String(y)}>{y}</option>)}
               </select>
               <input type="datetime-local" value={newExam.deadline} onChange={e => setNewExam({...newExam, deadline: e.target.value})} className="border px-3 py-2.5 rounded-xl" />
               <button onClick={createExam} className="bg-indigo-600 text-white px-4 py-2.5 rounded-xl font-semibold">Create Exam</button>
@@ -2421,7 +2508,7 @@ function AppInner() {
                         <span className={`text-slate-400 text-xs transition-transform ${expanded ? 'rotate-90' : ''}`}>▶</span>
                         <span className="min-w-0">
                           <span className="block font-bold text-slate-900 truncate">{ex.name}</span>
-                          <span className="block text-xs text-slate-500">{ex.term} | Deadline: {formatExamDeadline(ex.deadline)}</span>
+                          <span className="block text-xs text-slate-500">{ex.term} {examYearOf(ex)} | Deadline: {formatExamDeadline(ex.deadline)}</span>
                         </span>
                       </button>
                       <span className={`hidden sm:inline text-xs font-semibold whitespace-nowrap ${isOpen ? 'text-emerald-600' : 'text-red-600'}`}>
@@ -2471,7 +2558,7 @@ function AppInner() {
                 <label className="text-xs font-semibold text-slate-500 uppercase mb-1 block">Select Exam</label>
                 <select value={viewExamId} onChange={e => { setViewExamId(e.target.value); setViewClass(''); }} className="w-full border px-3 py-2.5 rounded-xl">
                   <option value="">-- Select Exam --</option>
-                  {exams.map((ex: any) => <option key={ex.id} value={ex.id}>{ex.name} ({ex.term}{ex.academicYear ? ` ${ex.academicYear}` : ''})</option>)}
+                  {exams.map((ex: any) => <option key={ex.id} value={ex.id}>{examLabel(ex)}</option>)}
                 </select>
               </div>
               <div>
@@ -2502,16 +2589,16 @@ function AppInner() {
                   ))];
                   const canApprove = offeredSubjects.length > 0 && submittedSubjects.length >= offeredSubjects.length;
                   const subjectsRemaining = Math.max(0, offeredSubjects.length - submittedSubjects.length);
-                  const isReleased = released.includes(ex.term);
+                  const isReleased = isReleasedEx(ex);
 
                   return isReleased ? (
                     <div className="w-full text-center">
-                      <span className="text-xs bg-emerald-100 text-emerald-700 px-4 py-2.5 rounded-xl font-semibold w-full block">✅ {ex.term} Released</span>
+                      <span className="text-xs bg-emerald-100 text-emerald-700 px-4 py-2.5 rounded-xl font-semibold w-full block">✅ {ex.term} {examYearOf(ex)} Released</span>
                       <p className="text-[10px] text-slate-400 mt-1">{submittedSubjects.length}/{offeredSubjects.length} subjects submitted</p>
                     </div>
                   ) : (
                     <div className="w-full">
-                      <button onClick={() => { if (canApprove) releaseResults(ex.term); else alert(`Cannot approve! Only ${submittedSubjects.length}/${offeredSubjects.length} subjects submitted for this class selection.`); }} disabled={loading || !canApprove} className={`w-full px-4 py-2.5 rounded-xl font-semibold text-sm ${canApprove ? 'bg-emerald-600 text-white' : 'bg-slate-200 text-slate-500 cursor-not-allowed'}`}>
+                      <button onClick={() => { if (canApprove) releaseResults(releaseKeyOf(ex)); else alert(`Cannot approve! Only ${submittedSubjects.length}/${offeredSubjects.length} subjects submitted for this class selection.`); }} disabled={loading || !canApprove} className={`w-full px-4 py-2.5 rounded-xl font-semibold text-sm ${canApprove ? 'bg-emerald-600 text-white' : 'bg-slate-200 text-slate-500 cursor-not-allowed'}`}>
                         {canApprove ? 'Approve & Release' : `Need ${subjectsRemaining} more subjects`}
                       </button>
                       <p className="text-[10px] text-slate-400 mt-1 text-center">{submittedSubjects.length}/{offeredSubjects.length} subjects submitted</p>
@@ -2526,7 +2613,8 @@ function AppInner() {
               if (!viewExamId) return <p className="text-sm text-slate-500">Select an exam to view results.</p>;
 
               let filtered = scores.filter((s: any) => s.exam_id === viewExamId);
-              const examName = exams.find((e: any) => e.id === viewExamId)?.name || '';
+              const examName = examLabel(exams.find((e: any) => e.id === viewExamId)) || '';
+              const examCardName = examCardTitle(exams.find((e: any) => e.id === viewExamId));
 
               const classesToShow = viewClass === ''
                 ? CLASSES
@@ -2536,15 +2624,20 @@ function AppInner() {
 
               // Get all students and scores for these classes
               let allStudentRows: { student: string; cls: string; scores: Record<string, number | null>; total: number; avg: number; hasResults: boolean; rank?: number | '-'; rankedClassTotal?: number }[] = [];
-              const submittedByClass = new Map(classesToShow.map(cls => [
-                cls,
-                submittedSubjectsForClass(viewExamId, cls, filtered, examSubmissions)
-              ]));
+              const viewedExam = exams.find((e: any) => e.id === viewExamId);
+              // Exams written before a yearly promotion: every subject that has marks counts as submitted
+              const submittedByClass = new Map(classesToShow.map(cls => {
+                const base = submittedSubjectsForClass(viewExamId, cls, filtered, examSubmissions);
+                const extra = viewedExam?.rosterSnapshot
+                  ? [...new Set(filtered.filter((sc: any) => sc.class_name === cls).map((sc: any) => String(sc.subject)))]
+                  : [];
+                return [cls, [...new Set([...base, ...extra])]] as [string, string[]];
+              }));
               const allSubjects = [...new Set([...submittedByClass.values()].flat())].filter(s => !disabledSubjects.includes(s)).sort();
-              const selectedClassSubmittedSubjects = CLASSES.includes(viewClass)
-                ? submittedByClass.get(viewClass) || []
-                : [];
               const selectedExamData = exams.find((exam: any) => exam.id === viewExamId);
+              const sheetGroups = classesToShow
+                .map(cls => ({ cls, subjects: (submittedByClass.get(cls) || []).filter(sub => !disabledSubjects.includes(sub)).sort() }))
+                .filter(g => g.subjects.length > 0);
 
               classesToShow.forEach(cls => {
                 const studentNames = getStudentNames(cls, viewExamId);
@@ -2734,7 +2827,7 @@ function AppInner() {
                   <div class="school-name" style="font-size:22px;font-weight:bold;margin:3px 0">SHULE YA SEKONDARI NAMBAWALA</div>
                   <div style="font-size:11px;margin-bottom:4px;font-weight:bold">S.L.P 51 RUANGWA-LINDI</div>
                   <div class="report-title" style="font-size:16px;font-weight:bold;text-decoration:underline;margin-top:4px">RIPOTI YA MAENDELEO YA MWANAFUNZI</div>
-                  <div class="exam-name" style="font-size:13px;margin-top:3px">${examName}</div>${letterheadClose(logo)}</div>`);
+                  <div class="exam-name" style="font-size:13px;margin-top:3px">${examCardName}</div>${letterheadClose(logo)}</div>`);
 
                 // Student info grid — KISWAHILI
                 pw.document.write(`<div class="info-grid">
@@ -2879,7 +2972,7 @@ function AppInner() {
               const printClassReportCards = () => {
                 if (!viewExamId || !CLASSES.includes(viewClass)) return;
                 if (!selectedExamData) return;
-                if (!released.includes(selectedExamData.term) && !confirm(`${selectedExamData.term} haijaidhinishwa. Uendelee kuchapisha report cards?`)) return;
+                if (!isReleasedEx(selectedExamData) && !confirm(`${termSwahili(selectedExamData.term)} ${examYearOf(selectedExamData)} haijaidhinishwa. Uendelee kuchapisha report cards?`)) return;
 
                 const classRows = allStudentRows.filter(row => row.cls === viewClass);
                 const skippedNames = classRows
@@ -2903,27 +2996,32 @@ function AppInner() {
                       <button onClick={printClassReportCards} disabled={!CLASSES.includes(viewClass)} title={!CLASSES.includes(viewClass) ? 'Chagua darasa moja kwanza' : 'Print report cards za darasa hili'} className="px-3 py-1.5 bg-emerald-700 text-white rounded-lg text-xs font-semibold disabled:opacity-40">Print Class Report Cards</button>
                     </div>
                   </div>
-                  {selectedExamData && selectedClassSubmittedSubjects.length > 0 && (
+                  {selectedExamData && sheetGroups.length > 0 && (
                     <section aria-label="Submitted subject score sheets" className="mb-3 rounded-xl border border-slate-200 bg-slate-50 p-3">
                       <p className="mb-2 text-xs font-semibold text-slate-600">Submitted subject score sheets</p>
-                      <div className="flex flex-wrap gap-2">
-                        <button
-                          onClick={() => printScoreSheets(selectedClassSubmittedSubjects.map(subject =>
-                            buildAdminScoreSheet(viewClass, subject, selectedExamData)
-                          ))}
-                          className="rounded-lg bg-indigo-700 px-3 py-2 text-xs font-semibold text-white hover:bg-indigo-800"
-                        >
-                          Print all subject score sheets
-                        </button>
-                        {selectedClassSubmittedSubjects.map(subject => (
-                          <button
-                            key={subject}
-                            aria-label={`Print ${subject} score sheet`}
-                            onClick={() => printScoreSheets([buildAdminScoreSheet(viewClass, subject, selectedExamData)])}
-                            className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-100"
-                          >
-                            🖨 {subject}
-                          </button>
+                      <div className="space-y-3">
+                        {sheetGroups.map(group => (
+                          <div key={group.cls}>
+                            {sheetGroups.length > 1 && <p className="mb-1 text-[11px] font-bold text-slate-500">{displayClass(group.cls)}</p>}
+                            <div className="flex flex-wrap gap-2">
+                              <button
+                                onClick={() => printScoreSheets(group.subjects.map(subject => buildAdminScoreSheet(group.cls, subject, selectedExamData)))}
+                                className="rounded-lg bg-indigo-700 px-3 py-2 text-xs font-semibold text-white hover:bg-indigo-800"
+                              >
+                                Print all subject score sheets{sheetGroups.length > 1 ? ` — ${displayClass(group.cls)}` : ''}
+                              </button>
+                              {group.subjects.map(subject => (
+                                <button
+                                  key={subject}
+                                  aria-label={`Print ${subject} score sheet`}
+                                  onClick={() => printScoreSheets([buildAdminScoreSheet(group.cls, subject, selectedExamData)])}
+                                  className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-100"
+                                >
+                                  🖨 {subject}
+                                </button>
+                              ))}
+                            </div>
+                          </div>
                         ))}
                       </div>
                     </section>
@@ -3043,7 +3141,7 @@ function AppInner() {
               <Menu size={20} />
             </button>
             <span className="text-sm font-bold">{teacherMenus.find(m => m.id === activeMenu)?.label || 'Teacher Panel'}</span>
-            <span className="text-xs text-slate-400">{user?.name}{myClass ? ` — Class Teacher: ${displayClass(myClass)}` : ''}</span>
+            <span className="text-xs text-slate-400">{user?.name}{classTeacherClasses.length > 0 ? ` — Class Teacher: ${myClassesLabel}` : ''}</span>
           </div>
           <div className="flex items-center gap-2">
             <button onClick={() => setShowChangePassword(!showChangePassword)} className="px-2 py-1.5 bg-slate-100 text-slate-700 rounded-lg text-xs font-semibold">🔑</button>
@@ -3267,15 +3365,19 @@ function AppInner() {
           </>)}
 
           {/* Student Registration (only for class teachers) */}
-          {activeMenu === 'students' && myClass && (
+          {activeMenu === 'students' && classTeacherClasses.length > 0 && (() => {
+            const myClass = classFor('students');
+            if (!myClass) return classPicker('students');
+            return (
             <div className="bg-white p-6 rounded-2xl border">
+                {classSwitcher('students')}
                 <div className="flex items-center justify-between mb-2">
                   <h2 className="font-bold text-lg">Register Students — {displayClass(myClass)}</h2>
                   {studentSaveStatus && <span role="status" className={`text-xs font-medium ${studentSaveStatus === 'Saved' ? 'text-emerald-700' : studentSaveStatus.startsWith('Not saved') ? 'text-red-600' : 'text-amber-600'}`}>{studentSaveStatus}</span>}
                 </div>
                 <p className="text-xs text-slate-500 mb-4">Register students for this class. Student records remain here until you delete them.</p>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-3 mb-4">
-                <input placeholder="Student full name" value={newStudentName} onChange={e => setNewStudentName(e.target.value)} className="border px-3 py-2.5 rounded-xl" />
+                <input placeholder="Student full name" value={newStudentName} onChange={e => setNewStudentName(e.target.value.toLocaleUpperCase())} style={{ textTransform: 'uppercase' }} className="border px-3 py-2.5 rounded-xl" />
                 <div className="flex gap-2">
                   {(['female', 'male'] as const).map(gender => (
                     <button key={gender} type="button" aria-pressed={newStudentGender === gender} onClick={() => { setNewStudentGender(gender); setStudentRegistrationError(''); }} className={`flex-1 border rounded-xl px-3 py-2.5 text-sm font-medium ${newStudentGender === gender ? 'border-indigo-600 bg-indigo-50 text-indigo-700' : 'border-slate-200 text-slate-600'}`}>
@@ -3285,7 +3387,7 @@ function AppInner() {
                 </div>
                 <div className="md:col-span-2">
                   <button onClick={async () => {
-                  const name = newStudentName.trim().replace(/\s+/g, ' ');
+                  const name = newStudentName.trim().replace(/\s+/g, ' ').toLocaleUpperCase();
                   if (!name) { setStudentRegistrationError('Enter the student’s name.'); return; }
                   if (!newStudentGender) { setStudentRegistrationError('Select Female or Male.'); return; }
                   if ((students[myClass] || []).some(student => student.name.trim().replace(/\s+/g, ' ').toLocaleLowerCase() === name.toLocaleLowerCase())) {
@@ -3313,22 +3415,30 @@ function AppInner() {
               </div>
               <div>
                 <h3 className="font-bold text-sm mb-2">Students in {displayClass(myClass)} ({(students[myClass] || []).length})</h3>
+                {(students[myClass] || []).length > 8 && (
+                  <input value={studentSearch} onChange={e => setStudentSearch(e.target.value)} placeholder="Search student name..." className="w-full border px-3 py-2 rounded-xl text-sm mb-2" />
+                )}
                 {(students[myClass] || []).length === 0 ? <p className="text-sm text-slate-500">No students registered yet.</p> :
-                  <div className="space-y-2">
-                    {(students[myClass] || []).map((s, i) => (
-                      <div key={s.id || i} className="border rounded-xl p-3">
-                        <div className="flex justify-between items-center mb-2">
-                          <div>
-                            <span className="font-semibold text-sm">{i + 1}. {s.name}</span>
-                            <span className={`ml-2 inline-flex rounded-full px-2 py-0.5 text-[10px] font-semibold ${s.gender ? 'bg-slate-100 text-slate-600' : 'bg-amber-100 text-amber-800'}`}>
+                  <div className="space-y-1.5">
+                    {(students[myClass] || []).map((s, i) => ({ s, i })).filter(({ s }) => !studentSearch.trim() || String(s.name).toLowerCase().includes(studentSearch.trim().toLowerCase())).map(({ s, i }) => {
+                      const sid = String(s.id || i);
+                      const showDetails = !!openStudentIds[sid] || editingStudentId === s.id;
+                      return (
+                      <div key={s.id || i} className="border rounded-xl px-3 py-2">
+                        <div className="flex justify-between items-center gap-2">
+                          <button type="button" onClick={() => setOpenStudentIds(prev => ({ ...prev, [sid]: !prev[sid] }))} aria-expanded={showDetails} className="flex-1 min-w-0 flex items-center gap-2 text-left">
+                            <span className={`text-slate-400 text-[10px] transition-transform ${showDetails ? 'rotate-90' : ''}`}>▶</span>
+                            <span className="font-semibold text-sm truncate">{i + 1}. {s.name}</span>
+                            <span className={`shrink-0 inline-flex rounded-full px-2 py-0.5 text-[10px] font-semibold ${s.gender ? 'bg-slate-100 text-slate-600' : 'bg-amber-100 text-amber-800'}`}>
                               {s.gender ? (s.gender === 'female' ? 'Female' : 'Male') : 'Gender not set'}
                             </span>
-                          </div>
-                          <div className="flex gap-1">
-                            <button onClick={() => beginStudentEdit(s)} className="text-indigo-600 text-xs font-bold hover:text-indigo-800">Edit</button>
+                          </button>
+                          <div className="flex gap-2 shrink-0">
+                            <button onClick={() => { setOpenStudentIds(prev => ({ ...prev, [sid]: true })); beginStudentEdit(s); }} className="text-indigo-600 text-xs font-bold hover:text-indigo-800">Edit</button>
                             <button onClick={() => { if (window.confirm(`Are you sure you want to remove ${s.name} from ${displayClass(myClass)}?`)) removeStudent(myClass, s); }} className="text-red-500 text-xs font-bold hover:text-red-700">✕</button>
                           </div>
                         </div>
+                        {showDetails && (<div className="mt-2">
                         {editingStudentId === s.id ? (
                           <div className="mt-3 space-y-3 rounded-lg bg-slate-50 p-3">
                             <label className="block text-xs font-semibold text-slate-600">
@@ -3392,42 +3502,101 @@ function AppInner() {
                             <p className="text-[10px] text-slate-400 mt-1">{s.subjects.length} subjects</p>
                           </>
                         )}
+                        </div>)}
                       </div>
-                    ))}
+                      );
+                    })}
                   </div>
                 }
               </div>
             </div>
-          )}
+            );
+          })()}
 
           {/* Behavior Assessment */}
-          {activeMenu === 'behavior' && myClass && (
+          {activeMenu === 'behavior' && classTeacherClasses.length > 0 && (() => {
+            const myClass = classFor('behavior');
+            if (!myClass) return classPicker('behavior');
+            return (
             <div className="bg-white p-6 rounded-2xl border">
+              {classSwitcher('behavior')}
               <h2 className="font-bold text-lg mb-2">📋 Student Behavior Assessment — {displayClass(myClass)}</h2>
-              <p className="text-xs text-slate-500 mb-4">Assess each student's behavior. This appears on their report card.</p>
+              <p className="text-xs text-slate-500 mb-2">Assess each student's behavior. This appears on their report card.</p>
+              <div className="mb-4 flex flex-wrap items-center gap-2">
+                <label className="cursor-pointer rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-[11px] font-semibold text-slate-700 hover:bg-slate-50">
+                  ♻️ Restore behavior from backup file
+                  <input type="file" accept=".json,application/json" className="hidden" onChange={async e => {
+                    const file = e.target.files?.[0]; e.target.value = '';
+                    if (!file) return;
+                    try {
+                      const parsed = JSON.parse(await file.text());
+                      const source = parsed?.data?.sms_behavior ?? parsed?.sms_behavior ?? parsed?.data ?? parsed;
+                      if (!source || typeof source !== 'object') throw new Error('no behavior');
+                      const names = new Set(Object.values(students).flat().map((x: any) => x.name));
+                      let restored = 0;
+                      setBehaviorData(prev => {
+                        const next = { ...prev };
+                        Object.entries(source as Record<string, Record<string, string>>).forEach(([name, ratings]) => {
+                          if (!names.has(name) || !ratings || typeof ratings !== 'object') return;
+                          const merged = { ...(ratings as Record<string, string>), ...(next[name] || {}) };
+                          if (JSON.stringify(merged) !== JSON.stringify(next[name] || {})) { next[name] = merged; restored++; }
+                        });
+                        return next;
+                      });
+                      setTimeout(() => alert(restored > 0 ? `Behavior restored for ${restored} students.` : 'No behavior found in that file for the students currently registered.'), 50);
+                    } catch { alert('Could not read that file. Choose the backup (.json) file downloaded before promotion.'); }
+                  }} />
+                </label>
+                <span className="text-[10px] text-slate-400">Fills only what is empty; existing ratings are not overwritten.</span>
+              </div>
               {(students[myClass] || []).length === 0 ? <p className="text-sm text-slate-500">No students registered. Register students first.</p> :
-                <div className="space-y-3">
-                  {(students[myClass] || []).sort((a, b) => a.name.localeCompare(b.name)).map((s, i) => (
-                    <div key={i} className="border rounded-xl p-3">
-                      <p className="font-bold text-sm mb-2">{i + 1}. {s.name}</p>
-                      <div className="grid grid-cols-2 md:grid-cols-5 gap-1">
-                        {BEHAVIOR_CATEGORIES.map(cat => (
-                          <div key={cat}>
-                            <label className="text-[9px] text-slate-500 block">{cat}</label>
-                            <select value={behaviorData[s.name]?.[cat] || ''} onChange={e => setBehavior(s.name, cat, e.target.value)} className="w-full border px-1 py-1 rounded text-[10px]">
-                              <option value="">--</option>
-                              {BEHAVIOR_RATINGS.map(r => <option key={r} value={r}>{r}</option>)}
-                            </select>
+                <div className="space-y-2">
+                  {[...(students[myClass] || [])].sort((a, b) => a.name.localeCompare(b.name)).map((s, i) => {
+                    const done = BEHAVIOR_CATEGORIES.filter(cat => !!behaviorData[s.name]?.[cat]).length;
+                    const assessed = done === BEHAVIOR_CATEGORIES.length;
+                    const bid = myClass + '|' + s.name;
+                    const open = !!openBehaviorIds[bid];
+                    return (
+                    <div key={s.name + i} className="border rounded-xl overflow-hidden">
+                      <button type="button" onClick={() => setOpenBehaviorIds(prev => ({ ...prev, [bid]: !prev[bid] }))}
+                        className="w-full flex items-center justify-between gap-2 p-3 text-left hover:bg-slate-50">
+                        <span className="font-bold text-sm">{i + 1}. {s.name}</span>
+                        <span className="flex items-center gap-2 shrink-0">
+                          {!open && (assessed
+                            ? <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-green-100 text-green-700">Assessed</span>
+                            : <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-red-100 text-red-600">Not assessed{done > 0 ? ` (${done}/${BEHAVIOR_CATEGORIES.length})` : ''}</span>)}
+                          <span className="text-slate-400 text-xs">{open ? '▲' : '▼'}</span>
+                        </span>
+                      </button>
+                      {open && (
+                        <div className="p-3 pt-0 border-t bg-slate-50/50">
+                          <div className="flex items-center gap-2 py-2">
+                            {assessed
+                              ? <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-green-100 text-green-700">Assessed</span>
+                              : <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-red-100 text-red-600">Not assessed ({done}/{BEHAVIOR_CATEGORIES.length})</span>}
                           </div>
-                        ))}
-                      </div>
+                          <div className="grid grid-cols-2 md:grid-cols-5 gap-1">
+                            {BEHAVIOR_CATEGORIES.map(cat => (
+                              <div key={cat}>
+                                <label className="text-[9px] text-slate-500 block">{cat}</label>
+                                <select value={behaviorData[s.name]?.[cat] || ''} onChange={e => setBehavior(s.name, cat, e.target.value)} className="w-full border px-1 py-1 rounded text-[10px]">
+                                  <option value="">--</option>
+                                  {BEHAVIOR_RATINGS.map(r => <option key={r} value={r}>{r}</option>)}
+                                </select>
+                              </div>
+                            ))}
+                          </div>
+                        </div>
+                      )}
                     </div>
-                  ))}
+                    );
+                  })}
                 </div>
               }
               <p className="text-xs text-emerald-600 mt-3 font-semibold">✅ Changes saved automatically</p>
             </div>
-          )}
+            );
+          })()}
 
           {/* Exams & Score Entry */}
           {activeMenu === 'exams' && (
@@ -3455,7 +3624,7 @@ function AppInner() {
                       <div className="flex justify-between items-center">
                         <div>
                           <p className="font-bold">{ex.name}</p>
-                          <p className="text-xs text-slate-500">{ex.term}</p>
+                          <p className="text-xs text-slate-500">{ex.term} {examYearOf(ex)}</p>
                         </div>
                         <div className="text-right">
                           <p className="text-xs font-semibold text-amber-600">⏰ {timeLeft}</p>
@@ -3575,7 +3744,7 @@ function AppInner() {
 
                 {/* Student score table */}
                 {examOpen && examScoreClass && examScoreSubject && (!practicalModeEligible || effectivePracticalMode !== null) && (() => {
-                  const subjectStudents = sortStudentsForMarkEntry((students[examScoreClass] || [])
+                  const subjectStudents = sortStudentsForMarkEntry(examRoster(examScoreClass, selectedExam)
                     .filter(student => student.subjects.includes(examScoreSubject)));
                   return (
                   <div>
@@ -3746,7 +3915,7 @@ function AppInner() {
               <h2 className="font-bold text-lg mb-4">My Account</h2>
               <p className="text-sm text-slate-600 mb-4">Name: <strong>{user?.name}</strong> | Username: <strong>{user?.username}</strong></p>
               <p className="text-sm text-slate-600 mb-4">Subjects: <strong>{(user?.subjects || []).join(', ') || 'None'}</strong></p>
-              {myClass && <p className="text-sm text-slate-600 mb-4">Class Teacher of: <strong>{displayClass(myClass)}</strong></p>}
+              {classTeacherClasses.length > 0 && <p className="text-sm text-slate-600 mb-4">Class Teacher of: <strong>{myClassesLabel}</strong></p>}
               <button onClick={() => setShowChangePassword(true)} className="bg-indigo-600 text-white px-4 py-2 rounded-xl text-sm font-semibold">🔑 Change Password</button>
             </div>
           )}
@@ -3838,17 +4007,17 @@ function AppInner() {
                 <select value={selectedParentExam} onChange={e => setSelectedParentExam(e.target.value)} className="w-full border px-3 py-2.5 rounded-xl mb-4">
                   <option value="">-- Select Exam --</option>
                   {parentExams.map((ex: any) => {
-                    const isReleased = released.includes(ex.term);
+                    const isReleased = isReleasedEx(ex);
                     const hasClassSubmissions = parentStudentClass &&
                       submittedSubjectsForClass(ex.id, parentStudentClass, scores, examSubmissions).length > 0;
-                    return isReleased && hasClassSubmissions ? <option key={ex.id} value={ex.id}>{ex.name} ({ex.term})</option> : null;
+                    return isReleased && hasClassSubmissions ? <option key={ex.id} value={ex.id}>{examLabel(ex)}</option> : null;
                   })}
                 </select>
 
                 {selectedParentExam && (() => {
                   const ex = exams.find((e: any) => e.id === selectedParentExam);
                   if (!ex) return <p className="text-sm text-slate-500">Exam not found.</p>;
-                  if (!released.includes(ex.term)) return <p className="text-sm text-amber-600">Results for {ex.term} have not been released yet.</p>;
+                  if (!isReleasedEx(ex)) return <p className="text-sm text-amber-600">Results for {ex.term} {examYearOf(ex)} have not been released yet.</p>;
 
                   const classSubmittedSubjects = new Set(parentStudentClass
                     ? submittedSubjectsForClass(selectedParentExam, parentStudentClass, scores, examSubmissions)
@@ -3987,7 +4156,7 @@ function AppInner() {
                   return (
                     <div className="border rounded-xl p-4">
                       <div className="text-center mb-4">
-                        <h3 className="font-bold text-lg">{ex.name}</h3>
+                        <h3 className="font-bold text-lg">{examCardTitle(ex)}</h3>
                         <p className="text-sm text-slate-500">{parentStudentName} — {parentStudentClass}</p>
                       </div>
                       <table className="w-full text-sm border mb-4">
