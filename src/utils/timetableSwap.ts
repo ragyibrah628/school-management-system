@@ -116,10 +116,13 @@ export function countLocked(schedule: any): number {
   return n;
 }
 
-// Clear Timetable: every lesson goes (locked ones too). Evening activities stay.
-export function clearLessons(schedule: any): any {
+// Clear Timetable: every lesson goes (locked periods too). Evening activities stay.
+// Classes listed in keepClassIds (locked classes) are left exactly as they are.
+export function clearLessons(schedule: any, keepClassIds: string[] = []): any {
+  const keep = new Set(keepClassIds);
   const next: any = {};
   Object.entries(schedule || {}).forEach(([classId, byDay]: [string, any]) => {
+    if (keep.has(classId)) { next[classId] = byDay; return; }
     next[classId] = {};
     Object.entries(byDay || {}).forEach(([day, row]: [string, any]) => {
       next[classId][day] = {};
@@ -129,4 +132,11 @@ export function clearLessons(schedule: any): any {
     });
   });
   return next;
+}
+
+// Classes the admin locked in Generate Timetable (saved on this computer).
+export function lockedClassIds(schedule: any): string[] {
+  let saved: Record<string, boolean> = {};
+  try { saved = JSON.parse(localStorage.getItem('sms_tt_frozen_classes') || '{}') || {}; } catch { saved = {}; }
+  return Object.keys(saved).filter(id => saved[id] && Object.values(schedule?.[id] || {}).some((row: any) => row && Object.keys(row).length > 0));
 }

@@ -6,7 +6,7 @@ import { TT_PRINT_CSS, TT_FIT_SCRIPT } from '../utils/timetablePrint';
 import { DayOfWeek, TimetableCell } from '../types';
 import { getTeacherOccupiedSlots } from '../utils/scheduler';
 import { displayClass } from '../utils/promotion';
-import { swapPeriods, setLocked, clearLessons } from '../utils/timetableSwap';
+import { swapPeriods, setLocked, clearLessons, lockedClassIds } from '../utils/timetableSwap';
 import { TimetableAutoPanel, PeriodsSidePanel } from './TimetableAutoPanel';
 import { 
   Printer, Grid, 
@@ -443,8 +443,14 @@ export const TimetableViewer: React.FC = () => {
         <div className="flex items-center gap-2">
         <button
           onClick={() => {
-            if (window.confirm('Are you sure you want to clear the timetable?\n\nAll lessons will be removed, including the locked periods. Evening activities stay. This cannot be undone. After clearing you can create a new timetable by hand or press Generate Timetable.')) {
-              replaceTimetable(clearLessons((timetableData as any).schedule));
+            const schedule = (timetableData as any).schedule;
+            const kept = lockedClassIds(schedule);
+            const keptNames = (ctx.classes || []).filter((c: any) => kept.includes(c.id)).map((c: any) => c.name).join(', ');
+            const note = kept.length > 0
+              ? `\n\nLocked classes will NOT be cleared: ${keptNames}. (To clear them too, unlock them first in Generate Timetable.)`
+              : '';
+            if (window.confirm('Are you sure you want to clear the timetable?\n\nAll lessons will be removed, including the locked periods. Evening activities stay. This cannot be undone. After clearing you can create a new timetable by hand or press Generate Timetable.' + note)) {
+              replaceTimetable(clearLessons(schedule, kept));
               setSwapFrom(null); setSwapMsg(''); setActiveCell(null);
             }
           }}
