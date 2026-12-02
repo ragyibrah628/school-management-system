@@ -53,6 +53,11 @@ export function findAssignedTeacher(subjectName: string, className: string): { i
   return null;
 }
 
+const FROZEN_KEY = 'sms_tt_frozen_classes';
+function readFrozen(): Record<string, boolean> {
+  try { return JSON.parse(localStorage.getItem(FROZEN_KEY) || '{}') || {}; } catch { return {}; }
+}
+
 interface Props { slots: any[]; onClose: () => void }
 
 export const TimetableAutoPanel: React.FC<Props> = ({ slots, onClose }) => {
@@ -64,6 +69,16 @@ export const TimetableAutoPanel: React.FC<Props> = ({ slots, onClose }) => {
   const [busy, setBusy] = useState(false);
   const [confirm, setConfirm] = useState(false);
   const [report, setReport] = useState<any>(null);
+  const [frozenState, setFrozenState] = useState<Record<string, boolean>>(readFrozen);
+  const hasLessons = (classId: string): boolean => {
+    const byDay = (timetableData?.schedule || {})[classId] || {};
+    return Object.values(byDay).some((cellsOfDay: any) => cellsOfDay && Object.keys(cellsOfDay).length > 0);
+  };
+  const isFrozen = (classId: string): boolean => !!frozenState[classId] && hasLessons(classId);
+  const setFrozen = (next: Record<string, boolean>) => {
+    setFrozenState(next); setReport(null);
+    try { localStorage.setItem(FROZEN_KEY, JSON.stringify(next)); } catch { /* ignore */ }
+  };
 
   const classList = useMemo(() => {
     const names = sortClasses(classes.map((c: any) => displayClass(c.name)));
@@ -110,19 +125,22 @@ export const TimetableAutoPanel: React.FC<Props> = ({ slots, onClose }) => {
     const total = chosen.filter(([n]) => !pairSecond.has(n)).reduce((a, [n]) => a + biggest(n), 0);
     const noTeacher = chosen.filter(([s]) => !findAssignedTeacher(s, cn)).map(([s]) => s);
     const pairs = (combined[cn] || []).filter(([a, b]) => config[cn]?.[a] !== undefined && config[cn]?.[b] !== undefined);
-    return { c, cn, chosen, total, noTeacher, pairs };
+    return { c, cn, chosen, total, noTeacher, pairs, frozen: isFrozen(c.id) };
   });
-  const missing = rows.flatMap(r => r.noTeacher.map(s => `${r.cn}: ${s}`));
-  const over = rows.filter(r => r.total > capacity);
-  const empty = rows.filter(r => r.chosen.length === 0);
-  const canGenerate = rows.length > 0 && missing.length === 0 && over.length === 0 && empty.length === 0;
+  // Locked classes keep their timetable exactly as it is, so only the other classes are checked and generated
+  const activeRows = rows.filter(r => !r.frozen);
+  const frozenRows = rows.filter(r => r.frozen);
+  const missing = activeRows.flatMap(r => r.noTeacher.map(s => `${r.cn}: ${s}`));
+  const over = activeRows.filter(r => r.total > capacity);
+  const empty = activeRows.filter(r => r.chosen.length === 0);
+  const canGenerate = activeRows.length > 0 && missing.length === 0 && over.length === 0 && empty.length === 0;
 
   const run = () => {
     setBusy(true); setConfirm(false);
     setTimeout(() => {
       try {
         const requirements: Record<string, AutoRequirement[]> = {};
-        rows.forEach(r => {
+        activeRows.forEach(r => {
           const secondOf = new Map<string, string>(r.pairs.map(([a, b]) => [a, b] as [string, string]));
           const hidden = new Set(r.pairs.map(([, b]) => b));
           const make = (name: string, periods: number) => {
@@ -142,14 +160,29 @@ export const TimetableAutoPanel: React.FC<Props> = ({ slots, onClose }) => {
             return req;
           });
         });
+        const original: any = timetableData?.schedule || {};
         const keep: any = {};
-        rows.forEach(r => { keep[r.c.id] = (timetableData?.schedule || {})[r.c.id] || {}; });
+        rows.forEach(r => {
+          if (!r.frozen) { keep[r.c.id] = original[r.c.id] || {}; return; }
+          // a locked class: every lesson is pinned so no teacher is double-booked by the other classes
+          const pinned: any = {};
+          Object.entries(original[r.c.id] || {}).forEach(([day, cellsOfDay]: [string, any]) => {
+            pinned[day] = {};
+            Object.entries(cellsOfDay || {}).forEach(([pid, cell]: [string, any]) => { pinned[day][pid] = { ...cell, locked: true }; });
+          });
+          keep[r.c.id] = pinned;
+          requirements[r.c.id] = [];
+        });
         const res = generateAutoTimetable({
           classes: rows.map(r => ({ id: r.c.id, name: r.cn, level: levelOfClass(r.cn), roomId: r.c.roomId })),
           requirements, days, slots, keepCells: keep
         });
+        // locked classes come back exactly as they were
+        frozenRows.forEach(r => { res.schedule[r.c.id] = original[r.c.id] || {}; });
+        const skip = new Set(frozenRows.map(r => r.c.id));
+        const without = (obj: Record<string, number>) => Object.fromEntries(Object.entries(obj || {}).filter(([id]) => !skip.has(id)));
         replaceTimetable(res.schedule);
-        setReport({ ...res, names: Object.fromEntries(rows.map(r => [r.c.id, r.cn])) });
+        setReport({ ...res, psPeriods: without(res.psPeriods), emptyPeriods: without(res.emptyPeriods), names: Object.fromEntries(rows.map(r => [r.c.id, r.cn])), keptClasses: frozenRows.map(r => r.cn) });
       } catch (e) { console.error(e); setReport({ error: true }); }
       setBusy(false);
     }, 300);
@@ -165,6 +198,15 @@ export const TimetableAutoPanel: React.FC<Props> = ({ slots, onClose }) => {
         <button onClick={onClose} className="p-1.5 rounded-lg hover:bg-slate-100 text-slate-500" aria-label="Close"><X size={18} /></button>
       </div>
 
+      {timetableData && (
+        <div className="flex flex-wrap items-center gap-2 rounded-xl border border-amber-200 bg-amber-50 px-3 py-2 text-xs text-amber-900">
+          <span><b>Which classes to generate?</b> Lock the classes that must stay as they are (button under each class name). Only the unlocked classes get a new timetable; locked classes are not touched and their teachers are still respected.</span>
+          <button onClick={() => setFrozen(Object.fromEntries(rows.filter(r => hasLessons(r.c.id)).map(r => [r.c.id, true])))} className="rounded-lg border border-slate-300 bg-white px-2.5 py-1 font-semibold hover:bg-slate-50">Lock all classes</button>
+          <button onClick={() => setFrozen({})} className="rounded-lg border border-slate-300 bg-white px-2.5 py-1 font-semibold hover:bg-slate-50">Unlock all classes</button>
+          <span className="font-semibold">{activeRows.length} to generate · {frozenRows.length} locked</span>
+        </div>
+      )}
+
       <div className="flex flex-wrap gap-2">
         <button onClick={tickAssigned} className="px-3 py-1.5 text-xs font-semibold rounded-lg border border-slate-300 bg-white hover:bg-slate-50">Tick all subjects that already have a teacher</button>
         <button onClick={() => update({})} className="px-3 py-1.5 text-xs font-semibold rounded-lg border border-slate-300 bg-white hover:bg-slate-50">Clear all ticks</button>
@@ -175,7 +217,20 @@ export const TimetableAutoPanel: React.FC<Props> = ({ slots, onClose }) => {
           <thead className="bg-slate-50">
             <tr>
               <th className="p-2 text-left font-bold text-slate-600 sticky left-0 bg-slate-50">Subject</th>
-              {rows.map(r => <th key={r.c.id} className="p-2 text-center font-bold text-slate-600 whitespace-nowrap">{r.cn}</th>)}
+              {rows.map(r => (
+                <th key={r.c.id} className={`p-2 text-center font-bold whitespace-nowrap ${r.frozen ? 'bg-amber-50 text-amber-800' : 'text-slate-600'}`}>
+                  <div>{r.cn}</div>
+                  <button
+                    type="button"
+                    disabled={!hasLessons(r.c.id)}
+                    onClick={() => setFrozen({ ...frozenState, [r.c.id]: !r.frozen })}
+                    title={hasLessons(r.c.id) ? (r.frozen ? 'Locked: this class timetable will not change. Click to unlock.' : 'Click to lock this class so its timetable stays as it is.') : 'This class has no timetable yet.'}
+                    className={`mt-1 inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[10px] font-bold disabled:opacity-40 ${r.frozen ? 'border-amber-400 bg-amber-100 text-amber-800' : 'border-slate-300 bg-white text-slate-600 hover:bg-slate-50'}`}
+                  >
+                    {r.frozen ? '🔒 Locked' : '🔓 Will change'}
+                  </button>
+                </th>
+              ))}
             </tr>
           </thead>
           <tbody>
@@ -256,7 +311,7 @@ export const TimetableAutoPanel: React.FC<Props> = ({ slots, onClose }) => {
           </button>
         ) : (
           <div className="flex flex-wrap items-center gap-2 bg-rose-50 border border-rose-200 rounded-xl px-3 py-2 text-xs text-rose-800">
-            <span className="font-semibold">The current timetable will be re-planned. Locked periods and evening activities are kept. Continue?</span>
+            <span className="font-semibold">{frozenRows.length > 0 ? `${activeRows.map(r => r.cn).join(', ')} will be re-planned. ${frozenRows.length} locked class(es) stay exactly as they are.` : 'The current timetable will be re-planned.'} Locked periods and evening activities are kept. Continue?</span>
             <button onClick={run} className="px-3 py-1.5 rounded-lg bg-rose-600 text-white font-semibold">Yes, generate</button>
             <button onClick={() => setConfirm(false)} className="px-3 py-1.5 rounded-lg bg-white border border-slate-300 font-semibold">Cancel</button>
           </div>
@@ -274,6 +329,7 @@ export const TimetableAutoPanel: React.FC<Props> = ({ slots, onClose }) => {
       {report && !report.error && (
         <div className="bg-emerald-50 border border-emerald-200 rounded-xl p-3 text-xs text-emerald-900 space-y-1">
           <div className="flex items-center gap-2 font-bold"><CheckCircle2 size={14} /> Timetable generated: {report.placedPeriods} lessons placed.</div>
+          {report.keptClasses?.length > 0 && <div>Not changed (locked): {report.keptClasses.join(', ')}.</div>}
           {report.splitDoubles > 0 && <div>{report.splitDoubles} double period(s) could not fit and were split into single periods.</div>}
           {report.unplaced.length > 0 && <div className="text-rose-700 font-semibold">Not placed: {report.unplaced.map((u: any) => `${u.className} ${u.subjectName} (${u.periods})`).join('; ')}</div>}
           <div>PS (12:30–14:30, max 1 per day, 4 per week): {Object.entries(report.psPeriods).map(([id, n]) => `${report.names[id]} ${n}`).join(', ')}.</div>

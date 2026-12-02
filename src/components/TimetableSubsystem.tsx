@@ -1,5 +1,5 @@
 import React from 'react';
-import { TimetableProvider, useTimetable } from '../context/TimetableContext';
+import { TimetableProvider} from '../context/TimetableContext';
 import { TimetableViewer } from './TimetableViewer';
 
 const TimetableContent: React.FC = () => {
