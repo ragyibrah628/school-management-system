@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "subjects": [
+    {
+      "subject": "Computer Science",
+      "forms": [
+        {
+          "form": 2,
+          "chapters": [
+            { "no": 1, "title": "The Internet", "file": "computer-science/form-2/internet.json" }
+          ]
+        }
+      ]
+    }
+  ]
+}
