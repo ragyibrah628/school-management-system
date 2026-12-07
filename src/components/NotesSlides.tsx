@@ -1,0 +1,336 @@
+import React, { useEffect, useMemo, useRef, useState, useCallback } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
+import { Diagram } from './NotesDiagrams';
+
+// Notes & Slides: student notes, self-test questions and a classroom slideshow for each chapter.
+// Content lives in public/notes/ (index.json + one JSON file per chapter) and is loaded only when opened.
+// This component does not depend on the database or on the school name, so it can be reused for any school.
+
+type Block =
+  | { t: 'p'; text: string }
+  | { t: 'list'; items: string[] }
+  | { t: 'terms'; items: [string, string][] }
+  | { t: 'example'; title: string; text: string }
+  | { t: 'tip'; text: string }
+  | { t: 'diagram'; id: string; caption?: string }
+  | { t: 'table'; head: string[]; rows: string[][] };
+interface Slide { layout: string; title: string; bullets: string[]; diagram?: string | null; speaker?: string }
+interface Section { id: string; title: string; objectives: string[]; blocks: Block[]; slides: Slide[] }
+interface Mcq { q: string; opts: string[]; a: number; why: string }
+interface Chapter { subject: string; form: number; topicNo: number; title: string; intro: string; sections: Section[]; quiz: Mcq[]; shortQuestions: { q: string; a: string }[] }
+interface IndexFile { subjects: { subject: string; forms: { form: number; chapters: { no: number; title: string; file: string }[] }[] }[] }
+
+const BASE = ((import.meta as any).env?.BASE_URL as string) || '/';
+const fetchJson = async (path: string) => {
+  const res = await fetch(`${BASE}notes/${path}`, { cache: 'no-cache' });
+  if (!res.ok) throw new Error(`${res.status}`);
+  return res.json();
+};
+const formName = (n: number) => ['', 'Form I', 'Form II', 'Form III', 'Form IV'][n] || `Form ${n}`;
+const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const richHtml = (s: string) => esc(s).replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>').replace(/\*([^*]+)\*/g, '<i>$1</i>');
+const Rich = ({ text }: { text: string }) => {
+  const parts = text.split(/(\*\*[^*]+\*\*|\*[^*]+\*)/g).filter(Boolean);
+  return <>{parts.map((p, i) => p.startsWith('**') ? <strong key={i}>{p.slice(2, -2)}</strong> : p.startsWith('*') ? <em key={i}>{p.slice(1, -1)}</em> : <React.Fragment key={i}>{p}</React.Fragment>)}</>;
+};
+
+// ---------------------------------------------------------------- notes
+const BlockView = ({ b }: { b: Block }) => {
+  switch (b.t) {
+    case 'p': return <p className="text-sm leading-7 text-slate-700"><Rich text={b.text} /></p>;
+    case 'list': return <ul className="list-disc pl-6 space-y-1.5 text-sm leading-7 text-slate-700">{b.items.map((x, i) => <li key={i}><Rich text={x} /></li>)}</ul>;
+    case 'terms': return (
+      <dl className="grid gap-2">{b.items.map(([t, d], i) => (
+        <div key={i} className="rounded-xl border border-slate-200 bg-white p-3"><dt className="text-sm font-bold text-indigo-700">{t}</dt><dd className="text-sm text-slate-700 leading-6">{d}</dd></div>
+      ))}</dl>);
+    case 'example': return <div className="rounded-xl border-l-4 border-emerald-500 bg-emerald-50 p-4"><p className="text-xs font-bold uppercase text-emerald-700">{b.title}</p><p className="text-sm leading-6 text-slate-700 mt-1"><Rich text={b.text} /></p></div>;
+    case 'tip': return <div className="rounded-xl border-l-4 border-amber-400 bg-amber-50 p-4"><p className="text-xs font-bold uppercase text-amber-700">Remember</p><p className="text-sm leading-6 text-slate-700 mt-1"><Rich text={b.text} /></p></div>;
+    case 'diagram': return <figure className="rounded-2xl border border-slate-200 bg-white p-3"><Diagram id={b.id} />{b.caption && <figcaption className="mt-2 text-center text-xs text-slate-500">{b.caption}</figcaption>}</figure>;
+    case 'table': return (
+      <div className="overflow-x-auto rounded-xl border border-slate-200 bg-white"><table className="w-full text-sm"><thead className="bg-slate-100"><tr>{b.head.map((h, i) => <th key={i} className="px-3 py-2 text-left font-bold text-slate-700">{h}</th>)}</tr></thead>
+        <tbody>{b.rows.map((r, i) => <tr key={i} className="border-t border-slate-100">{r.map((c, j) => <td key={j} className="px-3 py-2 align-top text-slate-700"><Rich text={c} /></td>)}</tr>)}</tbody></table></div>);
+  }
+};
+
+const blockHtml = (b: Block): string => {
+  switch (b.t) {
+    case 'p': return `<p>${richHtml(b.text)}</p>`;
+    case 'list': return `<ul>${b.items.map(x => `<li>${richHtml(x)}</li>`).join('')}</ul>`;
+    case 'terms': return `<dl>${b.items.map(([t, d]) => `<dt>${esc(t)}</dt><dd>${esc(d)}</dd>`).join('')}</dl>`;
+    case 'example': return `<div class="box ex"><b>${esc(b.title)}</b><br>${richHtml(b.text)}</div>`;
+    case 'tip': return `<div class="box tip"><b>Remember</b><br>${richHtml(b.text)}</div>`;
+    case 'diagram': return `<figure>${renderToStaticMarkup(<Diagram id={b.id} />)}<figcaption>${esc(b.caption || '')}</figcaption></figure>`;
+    case 'table': return `<table><thead><tr>${b.head.map(h => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${b.rows.map(r => `<tr>${r.map(c => `<td>${richHtml(c)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+  }
+};
+
+function printChapter(ch: Chapter, schoolName: string, withAnswers: boolean) {
+  const letters = ['A', 'B', 'C', 'D', 'E'];
+  const html = `<!doctype html><html><head><meta charset="utf-8"><title>${esc(ch.title)}</title><style>
+  body{font-family:Arial,Helvetica,sans-serif;color:#0f172a;margin:24px;line-height:1.55;font-size:13px}
+  h1{font-size:22px;margin:0 0 4px} h2{font-size:16px;margin:22px 0 6px;border-bottom:2px solid #2563eb;padding-bottom:3px;color:#1e40af}
+  .meta{color:#475569;font-size:12px;margin-bottom:10px} ul{margin:6px 0 6px 20px;padding:0} dt{font-weight:bold;color:#1d4ed8;margin-top:6px} dd{margin:0 0 4px 14px}
+  .box{border-left:4px solid #10b981;background:#ecfdf5;padding:8px 10px;margin:8px 0;border-radius:4px;page-break-inside:avoid} .tip{border-color:#f59e0b;background:#fffbeb}
+  figure{margin:10px 0;text-align:center;page-break-inside:avoid} figure svg{max-width:100%;height:auto;border:1px solid #cbd5e1;border-radius:8px;padding:4px} figcaption{font-size:11px;color:#64748b}
+  table{border-collapse:collapse;width:100%;margin:8px 0;page-break-inside:avoid} th,td{border:1px solid #cbd5e1;padding:5px 7px;text-align:left;vertical-align:top} th{background:#e2e8f0}
+  .obj{background:#eff6ff;border-radius:6px;padding:6px 10px;margin:4px 0;font-size:12px} .q{margin:8px 0;page-break-inside:avoid} .ans{color:#047857;font-weight:bold}
+  </style></head><body>
+  <div class="meta">${esc(schoolName)} | ${esc(ch.subject)} | ${formName(ch.form)}</div>
+  <h1>Chapter ${ch.topicNo}: ${esc(ch.title)}</h1><p>${esc(ch.intro)}</p>
+  ${ch.sections.map(s => `<h2>${esc(s.title)}</h2><div class="obj"><b>By the end of this section you should be able to:</b><ul>${s.objectives.map(o => `<li>${esc(o)}</li>`).join('')}</ul></div>${s.blocks.map(blockHtml).join('')}`).join('')}
+  <h2>Test yourself: choose the correct answer</h2>
+  ${ch.quiz.map((q, i) => `<div class="q"><b>${i + 1}. ${esc(q.q)}</b><br>${q.opts.map((o, j) => `${letters[j]}. ${esc(o)}`).join('&nbsp;&nbsp;&nbsp;')}${withAnswers ? `<br><span class="ans">Answer: ${letters[q.a]}</span> - ${esc(q.why)}` : ''}</div>`).join('')}
+  <h2>Short questions</h2>
+  ${ch.shortQuestions.map((q, i) => `<div class="q"><b>${i + 1}. ${esc(q.q)}</b>${withAnswers ? `<br><span class="ans">Answer:</span> ${esc(q.a)}` : '<br><br><br>'}</div>`).join('')}
+  </body></html>`;
+  const w = window.open('', '_blank');
+  if (!w) { alert('Please allow pop-ups to print.'); return; }
+  w.document.write(html); w.document.close(); w.focus();
+  setTimeout(() => w.print(), 400);
+}
+
+// ---------------------------------------------------------------- quiz
+const QuizView = ({ quiz, short }: { quiz: Mcq[]; short: Chapter['shortQuestions'] }) => {
+  const [picked, setPicked] = useState<Record<number, number>>({});
+  const [showShort, setShowShort] = useState<Record<number, boolean>>({});
+  const answered = Object.keys(picked).length;
+  const score = quiz.filter((q, i) => picked[i] === q.a).length;
+  return (
+    <div className="space-y-4">
+      <div className="rounded-xl bg-indigo-50 p-3 text-sm font-semibold text-indigo-800 flex items-center justify-between">
+        <span>Choose the correct answer. You get feedback straight away.</span>
+        <span>{answered}/{quiz.length} answered | Score {score}</span>
+      </div>
+      {quiz.map((q, i) => (
+        <div key={i} className="rounded-2xl border border-slate-200 bg-white p-4">
+          <p className="text-sm font-bold text-slate-800">{i + 1}. {q.q}</p>
+          <div className="mt-2 grid gap-2">
+            {q.opts.map((o, j) => {
+              const chosen = picked[i] === j; const done = picked[i] !== undefined;
+              const cls = !done ? 'border-slate-200 hover:bg-slate-50' : j === q.a ? 'border-emerald-500 bg-emerald-50' : chosen ? 'border-rose-400 bg-rose-50' : 'border-slate-200 opacity-70';
+              return <button key={j} disabled={done} onClick={() => setPicked(p => ({ ...p, [i]: j }))} className={`text-left rounded-xl border px-3 py-2 text-sm ${cls}`}><b className="mr-2">{'ABCDE'[j]}.</b>{o}</button>;
+            })}
+          </div>
+          {picked[i] !== undefined && <p className={`mt-2 text-xs font-semibold ${picked[i] === q.a ? 'text-emerald-700' : 'text-rose-600'}`}>{picked[i] === q.a ? 'Correct! ' : `Not quite. The answer is ${'ABCDE'[q.a]}. `}<span className="font-normal text-slate-600">{q.why}</span></p>}
+        </div>
+      ))}
+      <div className="flex gap-2"><button onClick={() => setPicked({})} className="rounded-xl border border-slate-300 bg-white px-4 py-2 text-xs font-semibold hover:bg-slate-50">Try again</button></div>
+      <h3 className="pt-2 text-sm font-bold text-slate-800">Short questions</h3>
+      {short.map((q, i) => (
+        <div key={i} className="rounded-2xl border border-slate-200 bg-white p-4">
+          <p className="text-sm font-bold text-slate-800">{i + 1}. {q.q}</p>
+          <button onClick={() => setShowShort(s => ({ ...s, [i]: !s[i] }))} className="mt-2 rounded-lg bg-slate-100 px-3 py-1 text-xs font-semibold hover:bg-slate-200">{showShort[i] ? 'Hide model answer' : 'Show model answer'}</button>
+          {showShort[i] && <p className="mt-2 rounded-lg bg-emerald-50 p-3 text-sm text-slate-700">{q.a}</p>}
+        </div>
+      ))}
+    </div>
+  );
+};
+
+// ---------------------------------------------------------------- slideshow
+const STYLE = `
+@keyframes ns-slide{from{opacity:0;transform:translateX(70px)}to{opacity:1;transform:none}}
+@keyframes ns-zoom{from{opacity:0;transform:scale(.88)}to{opacity:1;transform:none}}
+@keyframes ns-fade{from{opacity:0}to{opacity:1}}
+@keyframes ns-rise{from{opacity:0;transform:translateY(46px)}to{opacity:1;transform:none}}
+@keyframes ns-pop{from{opacity:0;transform:translateX(-26px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes ns-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+.ns-t0{animation:ns-slide .55s ease both}.ns-t1{animation:ns-zoom .5s ease both}.ns-t2{animation:ns-fade .6s ease both}.ns-t3{animation:ns-rise .55s ease both}
+.ns-two{display:grid;gap:2rem;align-items:center}@media(min-width:900px){.ns-two{grid-template-columns:1.05fr 1fr}}
+.ns-pop{animation:ns-pop .45s ease both}.ns-float{animation:ns-float 7s ease-in-out infinite}
+@media (prefers-reduced-motion: reduce){.ns-t0,.ns-t1,.ns-t2,.ns-t3,.ns-pop,.ns-float{animation:none}}
+`;
+
+interface Frame { kind: 'title' | 'bullets' | 'diagram' | 'quiz' | 'end'; title: string; bullets: string[]; diagram?: string | null; speaker?: string; mcq?: Mcq; sub?: string }
+
+function buildFrames(ch: Chapter, schoolName: string): Frame[] {
+  const f: Frame[] = [];
+  f.push({ kind: 'title', title: ch.title, bullets: [], sub: `${ch.subject} | ${formName(ch.form)} | Chapter ${ch.topicNo}`, speaker: `${schoolName}. Greet the class and tell them what they will learn today.` });
+  f.push({ kind: 'bullets', title: 'What you will learn', bullets: ch.sections.flatMap(s => s.objectives), speaker: 'Read the objectives with the class. Come back to them at the end of the lesson.' });
+  ch.sections.forEach(s => s.slides.forEach(sl => f.push({
+    kind: sl.layout === 'diagram' ? 'diagram' : 'bullets', title: sl.title, bullets: sl.bullets || [], diagram: sl.diagram, speaker: sl.speaker })));
+  ch.quiz.slice(0, 6).forEach((q, i) => f.push({ kind: 'quiz', title: `Quick check ${i + 1}`, bullets: [], mcq: q, speaker: 'Let students answer first (hands up or on paper). Press the next key to reveal the answer.' }));
+  f.push({ kind: 'end', title: 'Questions?', bullets: ['Revise your notes', 'Try the self-test questions'], sub: schoolName });
+  return f;
+}
+
+const BulletLine = ({ text, i, compact }: { text: string; i: number; compact?: boolean }) => {
+  const k = text.indexOf(': ');
+  const head = k > 0 && k < 32 ? text.slice(0, k) : '';
+  return (
+    <li className="ns-pop flex items-start gap-4 text-white" style={{ animationDelay: '0ms' }} key={i}>
+      <span className="mt-2 h-4 w-4 flex-none rounded-full bg-amber-400" />
+      <span className={compact ? 'text-[clamp(1rem,1.9vw,1.6rem)] leading-snug' : 'text-[clamp(1.1rem,2.3vw,2rem)] leading-snug'}>{head ? <><b className="text-amber-300">{head}:</b> {text.slice(k + 2)}</> : text}</span>
+    </li>
+  );
+};
+
+const Slideshow = ({ ch, schoolName, onClose }: { ch: Chapter; schoolName: string; onClose: () => void }) => {
+  const frames = useMemo(() => buildFrames(ch, schoolName), [ch, schoolName]);
+  const [idx, setIdx] = useState(0);
+  const [step, setStep] = useState(0);
+  const [notes, setNotes] = useState(false);
+  const box = useRef<HTMLDivElement>(null);
+  const fr = frames[idx];
+  const maxStep = fr.kind === 'bullets' ? fr.bullets.length : fr.kind === 'quiz' ? 1 : 0;
+  const next = useCallback(() => {
+    if (step < maxStep) setStep(step + 1);
+    else if (idx < frames.length - 1) { setIdx(idx + 1); setStep(frames[idx + 1].kind === 'bullets' && frames[idx + 1].bullets.length > 0 ? 1 : 0); }
+  }, [step, maxStep, idx, frames.length]);
+  const prev = useCallback(() => {
+    if (step > 0) setStep(step - 1);
+    else if (idx > 0) { const p = frames[idx - 1]; const m = p.kind === 'bullets' ? p.bullets.length : p.kind === 'quiz' ? 1 : 0; setIdx(idx - 1); setStep(m); }
+  }, [step, idx, frames]);
+  const fullscreen = () => { const el = box.current; if (!el) return; if (document.fullscreenElement) document.exitFullscreen?.(); else el.requestFullscreen?.().catch(() => {}); };
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (['ArrowRight', 'ArrowDown', ' ', 'PageDown', 'Enter'].includes(e.key)) { e.preventDefault(); next(); }
+      else if (['ArrowLeft', 'ArrowUp', 'PageUp', 'Backspace'].includes(e.key)) { e.preventDefault(); prev(); }
+      else if (e.key === 'Escape') { if (!document.fullscreenElement) onClose(); }
+      else if (e.key === 'f' || e.key === 'F') fullscreen();
+      else if (e.key === 'n' || e.key === 'N') setNotes(v => !v);
+      else if (e.key === 'Home') { setIdx(0); setStep(0); }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [next, prev, onClose]);
+  useEffect(() => () => { if (document.fullscreenElement) document.exitFullscreen?.(); }, []);
+  const tr = `ns-t${idx % 4}`;
+  const pct = ((idx + (maxStep ? step / (maxStep + 1) : 0)) / (frames.length - 1)) * 100;
+
+  return (
+    <div ref={box} className="fixed inset-0 z-[100] flex flex-col text-white select-none" style={{ background: 'linear-gradient(135deg,#0b1b4d 0%,#1e3a8a 55%,#3730a3 100%)' }} onClick={next}>
+      <style>{STYLE}</style>
+      <div className="absolute -right-24 -top-24 h-72 w-72 rounded-full bg-amber-400/20 ns-float" />
+      <div className="absolute -bottom-28 -left-20 h-80 w-80 rounded-full bg-sky-400/20 ns-float" style={{ animationDelay: '2s' }} />
+      <div className="relative z-10 flex items-center justify-between px-6 py-3 text-xs text-blue-100" onClick={e => e.stopPropagation()}>
+        <span className="font-semibold tracking-wide">{schoolName} | {ch.subject} {formName(ch.form)}</span>
+        <span className="flex items-center gap-2">
+          <button onClick={() => setNotes(v => !v)} className="rounded-lg bg-white/15 px-3 py-1 font-semibold hover:bg-white/25">Teacher notes (N)</button>
+          <button onClick={fullscreen} className="rounded-lg bg-white/15 px-3 py-1 font-semibold hover:bg-white/25">Full screen (F)</button>
+          <button onClick={onClose} className="rounded-lg bg-rose-500 px-3 py-1 font-semibold hover:bg-rose-600">Close (Esc)</button>
+        </span>
+      </div>
+
+      <div key={idx} className={`relative z-10 flex flex-1 flex-col justify-center px-[6vw] pb-6 ${tr}`}>
+        {fr.kind === 'title' && (
+          <div className="text-center">
+            <p className="text-[clamp(1rem,2vw,1.6rem)] font-semibold uppercase tracking-[.3em] text-amber-300">{fr.sub}</p>
+            <h1 className="mt-6 text-[clamp(2.6rem,7vw,5.5rem)] font-extrabold leading-tight">{fr.title}</h1>
+            <div className="mx-auto mt-8 h-1.5 w-40 rounded-full bg-amber-400" />
+            <p className="mt-8 text-lg text-blue-100">{schoolName}</p>
+            <p className="mt-10 text-sm text-blue-200">Click, press → or Space to continue</p>
+          </div>)}
+        {(fr.kind === 'bullets') && (
+          <div><h2 className="mb-8 text-[clamp(1.8rem,4.2vw,3.4rem)] font-extrabold">{fr.title}<span className="mt-3 block h-1.5 w-24 rounded-full bg-amber-400" /></h2>
+            <div className={fr.diagram ? 'ns-two' : ''}>
+              <div>
+                <ul style={{ display: 'grid', gap: fr.bullets.length > 6 ? '0.6rem' : '1.25rem' }}>{fr.bullets.slice(0, step).map((b, i) => <BulletLine key={i} text={b} i={i} compact={fr.bullets.length > 6} />)}</ul>
+                {step < fr.bullets.length && <p className="mt-8 text-sm text-blue-200">Click or press → to show the next point</p>}
+              </div>
+              {fr.diagram && <div className="ns-pop rounded-3xl bg-white p-4 shadow-2xl"><Diagram id={fr.diagram} /></div>}
+            </div></div>)}
+        {fr.kind === 'diagram' && (
+          <div className="flex h-full flex-col"><h2 className="mb-4 text-[clamp(1.6rem,3.6vw,3rem)] font-extrabold">{fr.title}<span className="mt-3 block h-1.5 w-24 rounded-full bg-amber-400" /></h2>
+            <div className="mx-auto flex w-full max-w-5xl flex-1 items-center justify-center rounded-3xl bg-white p-4 shadow-2xl" style={{ maxHeight: '68vh' }}>
+              <div className="w-full">{fr.diagram && <Diagram id={fr.diagram} />}</div></div></div>)}
+        {fr.kind === 'quiz' && fr.mcq && (
+          <div><p className="text-sm font-bold uppercase tracking-widest text-amber-300">{fr.title}</p>
+            <h2 className="mt-3 mb-6 text-[clamp(1.5rem,3.4vw,2.8rem)] font-extrabold leading-snug">{fr.mcq.q}</h2>
+            <div className="grid gap-3 md:grid-cols-2">{fr.mcq.opts.map((o, j) => {
+              const reveal = step >= 1; const right = j === fr.mcq!.a;
+              return <div key={j} className={`ns-pop rounded-2xl border-2 px-5 py-4 text-[clamp(1.1rem,2.2vw,1.8rem)] transition-all ${reveal ? (right ? 'border-emerald-300 bg-emerald-500/90 scale-[1.03]' : 'border-white/20 bg-white/5 opacity-50') : 'border-white/30 bg-white/10'}`}><b className="mr-3 text-amber-300">{'ABCDE'[j]}</b>{o}</div>; })}</div>
+            {step >= 1 && <p className="ns-pop mt-6 rounded-2xl bg-white/10 px-5 py-3 text-lg text-blue-50">{fr.mcq.why}</p>}</div>)}
+        {fr.kind === 'end' && (
+          <div className="text-center"><h1 className="text-[clamp(2.6rem,7vw,5.5rem)] font-extrabold">{fr.title}</h1><div className="mx-auto mt-8 h-1.5 w-40 rounded-full bg-amber-400" />
+            <ul className="mt-8 space-y-3 text-2xl text-blue-100">{fr.bullets.map((b, i) => <li key={i}>{b}</li>)}</ul><p className="mt-10 text-blue-200">{fr.sub}</p></div>)}
+      </div>
+
+      {notes && <div className="relative z-10 mx-6 mb-2 rounded-2xl bg-black/55 p-4 text-sm text-blue-50" onClick={e => e.stopPropagation()}><b className="text-amber-300">Teacher notes: </b>{fr.speaker || 'No notes for this slide.'}</div>}
+      <div className="relative z-10 flex items-center gap-4 px-6 pb-4 text-xs text-blue-100" onClick={e => e.stopPropagation()}>
+        <button onClick={prev} className="rounded-lg bg-white/15 px-4 py-1.5 font-semibold hover:bg-white/25">← Back</button>
+        <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-white/20"><div className="h-full rounded-full bg-amber-400 transition-all duration-500" style={{ width: `${pct}%` }} /></div>
+        <span className="tabular-nums">{idx + 1} / {frames.length}</span>
+        <button onClick={next} className="rounded-lg bg-amber-400 px-4 py-1.5 font-bold text-slate-900 hover:bg-amber-300">Next →</button>
+      </div>
+    </div>
+  );
+};
+
+// ---------------------------------------------------------------- page
+export function NotesSlides({ schoolName }: { schoolName: string }) {
+  const [index, setIndex] = useState<IndexFile | null>(null);
+  const [error, setError] = useState('');
+  const [subject, setSubject] = useState('');
+  const [form, setForm] = useState(0);
+  const [file, setFile] = useState('');
+  const [chapter, setChapter] = useState<Chapter | null>(null);
+  const [loading, setLoading] = useState(false);
+  const [tab, setTab] = useState<'notes' | 'quiz'>('notes');
+  const [show, setShow] = useState(false);
+
+  useEffect(() => {
+    fetchJson('index.json').then((d: IndexFile) => { setIndex(d); const s = d.subjects[0]; if (s) { setSubject(s.subject); setForm(s.forms[0]?.form || 0); } })
+      .catch(() => setError('Notes could not be loaded. Check that the folder public/notes is on the site.'));
+  }, []);
+  const subj = index?.subjects.find(s => s.subject === subject);
+  const chapters = subj?.forms.find(f => f.form === form)?.chapters || [];
+  useEffect(() => { setFile(''); setChapter(null); }, [subject, form]);
+  const open = async (path: string) => {
+    setFile(path); setLoading(true); setChapter(null); setError(''); setTab('notes');
+    try { setChapter(await fetchJson(path)); } catch { setError('This chapter could not be opened.'); } finally { setLoading(false); }
+  };
+
+  return (
+    <div className="space-y-5">
+      <div className="rounded-2xl bg-gradient-to-r from-indigo-700 to-blue-600 p-5 text-white">
+        <h2 className="text-lg font-extrabold">Notes &amp; Slides</h2>
+        <p className="text-xs text-blue-100 mt-1">Simple notes with diagrams, self-test questions and a classroom slideshow for each chapter.</p>
+      </div>
+      {error && <p className="rounded-xl bg-rose-50 p-3 text-sm text-rose-700">{error}</p>}
+      {index && (
+        <div className="rounded-2xl border border-slate-200 bg-white p-4 space-y-3">
+          <div className="flex flex-wrap gap-2">
+            <select value={subject} onChange={e => { setSubject(e.target.value); setForm(index.subjects.find(s => s.subject === e.target.value)?.forms[0]?.form || 0); }} className="rounded-xl border px-3 py-2 text-sm">
+              {index.subjects.map(s => <option key={s.subject}>{s.subject}</option>)}
+            </select>
+            <select value={form} onChange={e => setForm(Number(e.target.value))} className="rounded-xl border px-3 py-2 text-sm">
+              {subj?.forms.map(f => <option key={f.form} value={f.form}>{formName(f.form)}</option>)}
+            </select>
+          </div>
+          <div className="grid gap-2 sm:grid-cols-2">
+            {chapters.map(c => (
+              <button key={c.file} onClick={() => open(c.file)} className={`rounded-xl border px-4 py-3 text-left text-sm hover:bg-indigo-50 ${file === c.file ? 'border-indigo-500 bg-indigo-50' : 'border-slate-200'}`}>
+                <span className="text-xs font-bold text-indigo-600">Chapter {c.no}</span><br /><span className="font-semibold text-slate-800">{c.title}</span>
+              </button>))}
+            {chapters.length === 0 && <p className="text-sm text-slate-500">No chapters are available for this class yet.</p>}
+          </div>
+        </div>)}
+      {loading && <p className="text-sm text-slate-500">Loading chapter...</p>}
+      {chapter && (
+        <div className="space-y-4">
+          <div className="flex flex-wrap items-center gap-2">
+            <button onClick={() => setShow(true)} className="rounded-xl bg-indigo-600 px-5 py-2.5 text-sm font-bold text-white shadow hover:bg-indigo-700">▶ Start slideshow</button>
+            <button onClick={() => printChapter(chapter, schoolName, false)} className="rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold hover:bg-slate-50">🖨 Print notes (students)</button>
+            <button onClick={() => printChapter(chapter, schoolName, true)} className="rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold hover:bg-slate-50">🖨 Print with answers (teacher)</button>
+          </div>
+          <div className="flex gap-2 border-b border-slate-200">
+            {(['notes', 'quiz'] as const).map(t => <button key={t} onClick={() => setTab(t)} className={`px-4 py-2 text-sm font-bold ${tab === t ? 'border-b-2 border-indigo-600 text-indigo-700' : 'text-slate-500'}`}>{t === 'notes' ? 'Notes' : 'Test yourself'}</button>)}
+          </div>
+          {tab === 'notes' ? (
+            <article className="space-y-6">
+              <header><h3 className="text-xl font-extrabold text-slate-800">Chapter {chapter.topicNo}: {chapter.title}</h3><p className="mt-1 text-sm text-slate-600">{chapter.intro}</p></header>
+              {chapter.sections.map(s => (
+                <section key={s.id} className="space-y-3">
+                  <h4 className="border-b-2 border-indigo-500 pb-1 text-base font-extrabold text-indigo-800">{s.title}</h4>
+                  <div className="rounded-xl bg-indigo-50 p-3"><p className="text-xs font-bold uppercase text-indigo-700">By the end of this section you should be able to</p>
+                    <ul className="mt-1 list-disc pl-5 text-sm text-slate-700">{s.objectives.map((o, i) => <li key={i}>{o}</li>)}</ul></div>
+                  {s.blocks.map((b, i) => <BlockView key={i} b={b} />)}
+                </section>))}
+            </article>
+          ) : <QuizView quiz={chapter.quiz} short={chapter.shortQuestions} />}
+        </div>)}
+      {show && chapter && <Slideshow ch={chapter} schoolName={schoolName} onClose={() => setShow(false)} />}
+    </div>
+  );
+}
