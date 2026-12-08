@@ -550,10 +550,31 @@
      "text": "Wi-Fi is wireless technology that connects your phone, tablet or computer to the Internet without cables. It uses radio signals from a router to your device, and works only within the signal range. You find Wi-Fi at home, school, cafes and libraries."
     },
     {
+     "t": "p",
+     "text": "**Advantages**"
+    },
+    {
      "t": "list",
      "items": [
-      "**Advantages:** no cables, many devices can connect, easy to move around.",
-      "**Disadvantages:** signal weakens with distance and walls; can be hacked if the password is weak; public Wi-Fi is risky."
+      "No cables, many devices can connect, easy to move around.",
+      "Cheap to use once the router is installed.",
+      "Fast enough for video and downloads.",
+      "Easy to share with visitors."
+     ]
+    },
+    {
+     "t": "p",
+     "text": "**Disadvantages**"
+    },
+    {
+     "t": "list",
+     "items": [
+      "Signal weakens with distance and walls.",
+      "Can be hacked if the password is weak.",
+      "Public Wi-Fi is risky.",
+      "Needs electricity for the router.",
+      "Speed drops when many people connect.",
+      "Stops working when the router or power fails."
      ]
     },
     {
@@ -565,10 +586,30 @@
      "text": "Broadband is a high-speed Internet connection that is always on and much faster than old dial-up. It can use fibre, cable, radio or satellite to bring the Internet to homes and institutions."
     },
     {
+     "t": "p",
+     "text": "**Advantages**"
+    },
+    {
      "t": "list",
      "items": [
-      "**Advantages:** fast, always connected, good for video calls and streaming.",
-      "**Disadvantages:** can be costly; not available in all areas."
+      "Fast, always connected, good for video calls and streaming.",
+      "Many devices can use it at the same time.",
+      "Good for online lessons.",
+      "Does not block phone calls like old dial-up."
+     ]
+    },
+    {
+     "t": "p",
+     "text": "**Disadvantages**"
+    },
+    {
+     "t": "list",
+     "items": [
+      "Can be costly.",
+      "Not available in all areas.",
+      "Needs a modem or router.",
+      "Monthly fee to pay.",
+      "Poor service in some rural areas."
      ]
     },
     {
@@ -580,10 +621,32 @@
      "text": "Mobile data uses cellular networks (3G, 4G or 5G) to connect phones and tablets. You can switch it on or off in the quick settings of your phone."
     },
     {
+     "t": "p",
+     "text": "**Advantages**"
+    },
+    {
      "t": "list",
      "items": [
-      "**Advantages:** works almost anywhere there is a signal; easy to start with a SIM card; you can share it as a hotspot.",
-      "**Disadvantages:** bundles finish quickly; speed can drop in crowded or remote places."
+      "Works almost anywhere there is a signal.",
+      "Easy to start with a SIM card.",
+      "You can share it as a hotspot.",
+      "Portable: you carry it in your pocket.",
+      "Uses a phone you already have.",
+      "No cables needed."
+     ]
+    },
+    {
+     "t": "p",
+     "text": "**Disadvantages**"
+    },
+    {
+     "t": "list",
+     "items": [
+      "Bundles finish quickly.",
+      "Speed can drop in crowded or remote places.",
+      "Costly for large downloads.",
+      "Drains the phone battery faster.",
+      "Needs a good signal."
      ]
     },
     {
@@ -600,10 +663,29 @@
      "caption": "Devices connected through satellite Internet."
     },
     {
+     "t": "p",
+     "text": "**Advantages**"
+    },
+    {
      "t": "list",
      "items": [
-      "**Advantages:** reaches remote areas; works where there are no cables.",
-      "**Disadvantages:** expensive equipment and bundles; weather such as heavy rain can disturb the signal; slight delay (latency)."
+      "Reaches remote areas.",
+      "Works where there are no cables.",
+      "Good for ships, farms and remote schools.",
+      "Quick to set up in new places."
+     ]
+    },
+    {
+     "t": "p",
+     "text": "**Disadvantages**"
+    },
+    {
+     "t": "list",
+     "items": [
+      "Expensive equipment and bundles.",
+      "Weather such as heavy rain can disturb the signal.",
+      "Slight delay (latency).",
+      "The dish needs a clear view of the sky."
      ]
     },
     {
@@ -615,10 +697,31 @@
      "text": "Fibre optic cable sends **light signals** through thin strands of glass or plastic. It gives very high speed and is more reliable than copper cables."
     },
     {
+     "t": "p",
+     "text": "**Advantages**"
+    },
+    {
      "t": "list",
      "items": [
-      "**Advantages:** very fast; stable; can carry a lot of data.",
-      "**Disadvantages:** installation is costly; cables can break; not yet available in many villages."
+      "Very fast.",
+      "Stable.",
+      "Can carry a lot of data.",
+      "Not disturbed by electrical interference.",
+      "Good for many users at the same time."
+     ]
+    },
+    {
+     "t": "p",
+     "text": "**Disadvantages**"
+    },
+    {
+     "t": "list",
+     "items": [
+      "Installation is costly.",
+      "Cables can break.",
+      "Not yet available in many villages.",
+      "Needs trained technicians.",
+      "Repairs are costly."
      ]
     },
     {
@@ -777,13 +880,42 @@
      "text": "**Public Wi-Fi: benefits and drawbacks**"
     },
     {
+     "t": "p",
+     "text": "**Benefits**"
+    },
+    {
      "t": "list",
      "items": [
-      "**Benefit:** free or cheap Internet in public places.",
-      "**Benefit:** useful when you have no data bundle.",
-      "**Drawback:** other people may spy on your data.",
-      "**Drawback:** fake Wi-Fi names can trick you.",
-      "**Safety:** avoid banking and passwords on public Wi-Fi; use HTTPS or a VPN."
+      "Free or cheap Internet in public places.",
+      "Useful when you have no data bundle.",
+      "Saves your mobile data.",
+      "Easy to find in schools, cafes and libraries."
+     ]
+    },
+    {
+     "t": "p",
+     "text": "**Drawbacks**"
+    },
+    {
+     "t": "list",
+     "items": [
+      "Other people may spy on your data.",
+      "Fake Wi-Fi names can trick you.",
+      "Speed is slow when many people connect.",
+      "Hackers can attack open networks."
+     ]
+    },
+    {
+     "t": "p",
+     "text": "**Safety tips**"
+    },
+    {
+     "t": "list",
+     "items": [
+      "Avoid banking and passwords on public Wi-Fi.",
+      "Use HTTPS or a VPN.",
+      "Turn off auto-connect.",
+      "Forget the network when you finish."
      ]
     }
    ],
@@ -1018,10 +1150,38 @@
      "text": "Social media are websites and apps where people send messages, share photos and videos, talk by voice or live video, create content and keep personal profiles. Examples: WhatsApp, Facebook, Instagram, TikTok, YouTube, LinkedIn and X (Twitter)."
     },
     {
+     "t": "p",
+     "text": "**Advantages**"
+    },
+    {
      "t": "list",
      "items": [
-      "**Advantages:** easy and cheap communication; share ideas quickly; groups for study and work; businesses find customers; news spreads quickly.",
-      "**Disadvantages:** time wasting and addiction; cyberbullying; fake news; loss of privacy; harmful content; comparing yourself to others."
+      "Easy and cheap communication.",
+      "Share ideas quickly.",
+      "Groups for study and work.",
+      "Businesses find customers.",
+      "News spreads quickly.",
+      "Helps you find old friends.",
+      "Free learning videos and tutorials.",
+      "Share school and community events."
+     ]
+    },
+    {
+     "t": "p",
+     "text": "**Disadvantages**"
+    },
+    {
+     "t": "list",
+     "items": [
+      "Time wasting and addiction.",
+      "Cyberbullying.",
+      "Fake news.",
+      "Loss of privacy.",
+      "Harmful content.",
+      "Comparing yourself to others.",
+      "Fake accounts.",
+      "Pressure to follow trends.",
+      "Less time for study and sleep."
      ]
     },
     {
@@ -1042,10 +1202,36 @@
      "caption": "Files kept in the cloud can be opened from any device."
     },
     {
+     "t": "p",
+     "text": "**Benefits**"
+    },
+    {
      "t": "list",
      "items": [
-      "**Benefits:** open files from any device; data backup if your device breaks; easy sharing by link; work together on one document; saves space on your device.",
-      "**Disadvantages:** needs Internet; free space is limited; if your password is stolen, your files are at risk; depends on the company running the service."
+      "Open files from any device.",
+      "Data backup if your device breaks.",
+      "Easy sharing by link.",
+      "Work together on one document.",
+      "Saves space on your device.",
+      "Automatic updates.",
+      "Share large files without email size limits.",
+      "Deleted files can often be restored."
+     ]
+    },
+    {
+     "t": "p",
+     "text": "**Disadvantages**"
+    },
+    {
+     "t": "list",
+     "items": [
+      "Needs Internet.",
+      "Free space is limited.",
+      "If your password is stolen, your files are at risk.",
+      "Depends on the company running the service.",
+      "Monthly fee for extra space.",
+      "Slow upload on weak Internet.",
+      "The company may change its rules."
      ]
     },
     {
@@ -1057,10 +1243,40 @@
      "text": "E-learning means using electronic technology to learn outside a normal classroom. Online education is e-learning done over the Internet. It uses recorded lessons, notes, quizzes and virtual classes."
     },
     {
+     "t": "p",
+     "text": "**Advantages**"
+    },
+    {
      "t": "list",
      "items": [
-      "**Advantages:** flexible time and pace; learn from any place; saves transport costs; supports blended learning (online plus classroom); can repeat lessons; wide choice of subjects.",
-      "**Disadvantages:** less face-to-face contact; needs stable and costly Internet; needs strong self-motivation; many distractions; practical subjects are harder to learn."
+      "Flexible time and pace.",
+      "Learn from any place.",
+      "Saves transport costs.",
+      "Supports blended learning (online plus classroom).",
+      "Can repeat lessons.",
+      "Wide choice of subjects.",
+      "Learn from the best teachers.",
+      "Often cheaper than classroom courses.",
+      "Track your own progress.",
+      "Lessons can be replayed."
+     ]
+    },
+    {
+     "t": "p",
+     "text": "**Disadvantages**"
+    },
+    {
+     "t": "list",
+     "items": [
+      "Less face-to-face contact.",
+      "Needs stable and costly Internet.",
+      "Needs strong self-motivation.",
+      "Many distractions.",
+      "Practical subjects are harder to learn.",
+      "Some courses are fake or poor quality.",
+      "Eye strain from long screen time.",
+      "Cheating in online tests.",
+      "No lab or practical work."
      ]
     },
     {
@@ -1081,10 +1297,39 @@
      ]
     },
     {
+     "t": "p",
+     "text": "**Advantages**"
+    },
+    {
      "t": "list",
      "items": [
-      "**Advantages:** shop at any time; compare prices easily; wider choice; saves travel time; businesses reach more customers.",
-      "**Disadvantages:** scams and fake sellers; you cannot touch or test goods; delivery delays; payment details can be stolen; needs Internet."
+      "Shop at any time.",
+      "Compare prices easily.",
+      "Wider choice.",
+      "Saves travel time.",
+      "Businesses reach more customers.",
+      "Read reviews from other buyers.",
+      "Home delivery.",
+      "Open 24 hours a day.",
+      "Prices can be lower."
+     ]
+    },
+    {
+     "t": "p",
+     "text": "**Disadvantages**"
+    },
+    {
+     "t": "list",
+     "items": [
+      "Scams and fake sellers.",
+      "You cannot touch or test goods.",
+      "Delivery delays.",
+      "Payment details can be stolen.",
+      "Needs Internet.",
+      "Returning goods can be hard.",
+      "Hidden delivery costs.",
+      "Fake reviews.",
+      "Colour or size may differ from the picture."
      ]
     },
     {
@@ -1096,10 +1341,34 @@
      "text": "An online forum is a place where people discuss a subject by writing messages. You may need to register with an email address. Examples: Quora and SlideShare. They are used for school and social purposes."
     },
     {
+     "t": "p",
+     "text": "**Advantages**"
+    },
+    {
      "t": "list",
      "items": [
-      "**Advantages:** get answers from experts; share ideas; free.",
-      "**Disadvantages:** some answers are wrong; rude people; time wasting."
+      "Get answers from experts.",
+      "Share ideas.",
+      "Free.",
+      "See many points of view.",
+      "Help others and build knowledge.",
+      "Join groups with the same interest.",
+      "Old answers can be searched later."
+     ]
+    },
+    {
+     "t": "p",
+     "text": "**Disadvantages**"
+    },
+    {
+     "t": "list",
+     "items": [
+      "Some answers are wrong.",
+      "Rude people.",
+      "Time wasting.",
+      "Strangers may lie about who they are.",
+      "Arguments and rude comments.",
+      "Spam and adverts."
      ]
     },
     {
@@ -1111,10 +1380,36 @@
      "text": "Video conferencing lets people in different places meet in real time. Platforms such as Zoom, Google Meet and Microsoft Teams offer screen sharing, file sharing, chat, whiteboards and recording. A teacher can hold a virtual class for 50 students."
     },
     {
+     "t": "p",
+     "text": "**Advantages**"
+    },
+    {
      "t": "list",
      "items": [
-      "**Advantages:** saves travel time and money; meet from anywhere; can record the meeting; share screens.",
-      "**Disadvantages:** needs good Internet; poor sound or video; technical problems; less personal."
+      "Saves travel time and money.",
+      "Meet from anywhere.",
+      "Can record the meeting.",
+      "Share screens.",
+      "Many people can join at once.",
+      "Share documents live.",
+      "Students can join from home."
+     ]
+    },
+    {
+     "t": "p",
+     "text": "**Disadvantages**"
+    },
+    {
+     "t": "list",
+     "items": [
+      "Needs good Internet.",
+      "Poor sound or video.",
+      "Technical problems.",
+      "Less personal.",
+      "Time and network problems.",
+      "Background noise.",
+      "Privacy risk when sharing the screen.",
+      "Needs a camera and microphone."
      ]
     },
     {
@@ -1131,11 +1426,45 @@
      "caption": "Smart devices connected through the Internet."
     },
     {
+     "t": "p",
+     "text": "**Uses**"
+    },
+    {
      "t": "list",
      "items": [
-      "**Uses:** smart homes (lights, locks, CCTV), smart farming (soil sensors), health (fitness watches), transport (vehicle tracking), smart cities.",
-      "**Advantages:** convenience; saves energy and time; better decisions from real-time data.",
-      "**Disadvantages:** privacy risk; can be hacked; costly; needs constant Internet."
+      "Smart homes (lights, locks, CCTV), smart farming (soil sensors), health (fitness watches), transport (vehicle tracking), smart cities."
+     ]
+    },
+    {
+     "t": "p",
+     "text": "**Advantages**"
+    },
+    {
+     "t": "list",
+     "items": [
+      "Convenience.",
+      "Saves energy and time.",
+      "Better decisions from real-time data.",
+      "Control devices from your phone.",
+      "Early warnings for fire or water leaks.",
+      "Better farming and less water waste."
+     ]
+    },
+    {
+     "t": "p",
+     "text": "**Disadvantages**"
+    },
+    {
+     "t": "list",
+     "items": [
+      "Privacy risk.",
+      "Can be hacked.",
+      "Costly.",
+      "Needs constant Internet.",
+      "Many devices have weak passwords.",
+      "Need regular updates.",
+      "They collect data about you.",
+      "May stop working when the Internet fails."
      ]
     }
    ],
@@ -1335,11 +1664,40 @@
      "text": "Cyberbullying is using digital platforms to harm, scare or threaten someone."
     },
     {
+     "t": "p",
+     "text": "**Signs**"
+    },
+    {
      "t": "list",
      "items": [
-      "**Signs:** the victim is sad or afraid after using a phone; avoids school or friends; stops using the Internet suddenly; has low marks or sleeps poorly.",
-      "**Effects:** stress, fear, low self-esteem and poor school results.",
-      "**What to do:** do not reply; keep proof (screenshots); block the person; tell a teacher or parent; report on the platform."
+      "The victim is sad or afraid after using a phone.",
+      "Avoids school or friends.",
+      "Stops using the Internet suddenly.",
+      "Has low marks or sleeps poorly."
+     ]
+    },
+    {
+     "t": "p",
+     "text": "**Effects**"
+    },
+    {
+     "t": "list",
+     "items": [
+      "Stress, fear, low self-esteem and poor school results."
+     ]
+    },
+    {
+     "t": "p",
+     "text": "**What to do**"
+    },
+    {
+     "t": "list",
+     "items": [
+      "Do not reply.",
+      "Keep proof (screenshots).",
+      "Block the person.",
+      "Tell a teacher or parent.",
+      "Report on the platform."
      ]
     },
     {
