@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState, useCallback } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { Diagram } from './NotesDiagrams';
+import { getDistrictLogo, getSchoolLogo, letterheadOpen, letterheadClose, LETTERHEAD_CSS } from '../utils/letterhead';
 
 // Notes & Slides: student notes, self-test questions and a classroom slideshow for each chapter.
 // Content lives in public/notes/ (index.json + one JSON file per chapter) and is loaded only when opened.
@@ -60,33 +61,68 @@ const blockHtml = (b: Block): string => {
     case 'example': return `<div class="box ex"><b>${esc(b.title)}</b><br>${richHtml(b.text)}</div>`;
     case 'tip': return `<div class="box tip"><b>Remember</b><br>${richHtml(b.text)}</div>`;
     case 'diagram': return `<figure>${renderToStaticMarkup(<Diagram id={b.id} />)}<figcaption>${esc(b.caption || '')}</figcaption></figure>`;
-    case 'table': return `<table><thead><tr>${b.head.map(h => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${b.rows.map(r => `<tr>${r.map(c => `<td>${richHtml(c)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+    case 'table': return `<table class="data"><thead><tr>${b.head.map(h => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${b.rows.map(r => `<tr>${r.map(c => `<td>${richHtml(c)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
   }
 };
 
-function printChapter(ch: Chapter, schoolName: string, withAnswers: boolean) {
+type PrintInfo = { className: string; teacher: string };
+
+function printChapter(ch: Chapter, schoolName: string, withAnswers: boolean, info: PrintInfo) {
   const letters = ['A', 'B', 'C', 'D', 'E'];
-  const html = `<!doctype html><html><head><meta charset="utf-8"><title>${esc(ch.title)}</title><style>
-  body{font-family:Arial,Helvetica,sans-serif;color:#0f172a;margin:24px;line-height:1.55;font-size:13px}
-  h1{font-size:22px;margin:0 0 4px} h2{font-size:16px;margin:22px 0 6px;border-bottom:2px solid #2563eb;padding-bottom:3px;color:#1e40af}
-  .meta{color:#475569;font-size:12px;margin-bottom:10px} ul{margin:6px 0 6px 20px;padding:0} dt{font-weight:bold;color:#1d4ed8;margin-top:6px} dd{margin:0 0 4px 14px}
-  .box{border-left:4px solid #10b981;background:#ecfdf5;padding:8px 10px;margin:8px 0;border-radius:4px;page-break-inside:avoid} .tip{border-color:#f59e0b;background:#fffbeb}
-  figure{margin:10px 0;text-align:center;page-break-inside:avoid} figure svg{max-width:100%;height:auto;border:1px solid #cbd5e1;border-radius:8px;padding:4px} figcaption{font-size:11px;color:#64748b}
-  table{border-collapse:collapse;width:100%;margin:8px 0;page-break-inside:avoid} th,td{border:1px solid #cbd5e1;padding:5px 7px;text-align:left;vertical-align:top} th{background:#e2e8f0}
-  .obj{background:#eff6ff;border-radius:6px;padding:6px 10px;margin:4px 0;font-size:12px} .q{margin:8px 0;page-break-inside:avoid} .ans{color:#047857;font-weight:bold}
+  let council = '';
+  try { council = localStorage.getItem('sms_district_name') || ''; } catch { /* ignore */ }
+  const today = new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+  const footer = `${esc(schoolName)} &nbsp;|&nbsp; ${esc(ch.subject)} &nbsp;|&nbsp; ${esc(info.className || formName(ch.form))} &nbsp;|&nbsp; Chapter ${ch.topicNo}: ${esc(ch.title)}`;
+  const html = `<!doctype html><html><head><meta charset="utf-8"><title>${esc(ch.subject)} - ${esc(ch.title)}</title><style>
+  ${LETTERHEAD_CSS}
+  @page{size:A4;margin:0}
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{font-family:Verdana,'Segoe UI',Tahoma,sans-serif;color:#111827;font-size:10.5pt;line-height:1.6;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  table.page{width:100%;border-collapse:collapse} table.page>thead>tr>td,table.page>tfoot>tr>td{padding:0;border:0}
+  .sp-top{height:14mm} .sp-bot{height:18mm}
+  .wrap{padding:0 16mm}
+  .lh{padding-bottom:8px;border-bottom:3px double #1e3a8a;margin-bottom:10px;text-align:center}
+  .lh .council{font-size:10pt;font-weight:bold;letter-spacing:1px;text-transform:uppercase}
+  .lh .school{font-family:Georgia,'Times New Roman',serif;font-size:17pt;font-weight:bold;letter-spacing:.5px;color:#1e3a8a;text-transform:uppercase;margin:1px 0}
+  .lh .kind{display:inline-block;margin-top:3px;padding:2px 14px;border:1.5px solid #1e3a8a;border-radius:20px;font-size:9pt;font-weight:bold;letter-spacing:1.5px;text-transform:uppercase;color:#1e3a8a}
+  .info{width:100%;border-collapse:collapse;margin:8px 0 14px;font-size:10pt} .info td{border:1px solid #94a3b8;padding:5px 9px} .info td.k{background:#e0e7ff;font-weight:bold;width:17%;color:#1e3a8a}
+  h1{font-family:Georgia,'Times New Roman',serif;font-size:21pt;line-height:1.2;margin:6px 0 6px;color:#0f172a}
+  .intro{font-size:10.5pt;color:#334155;margin:0 0 6px;text-align:justify}
+  h2{font-family:Georgia,'Times New Roman',serif;font-size:14pt;margin:20px 0 8px;padding:6px 12px;background:#1e3a8a;color:#fff;border-radius:4px;page-break-after:avoid}
+  h3,.sub{font-size:11pt;font-weight:bold;color:#1e3a8a;margin:14px 0 4px;page-break-after:avoid;border-bottom:1px solid #c7d2fe;padding-bottom:2px}
+  p{margin:5px 0 7px;text-align:justify} ul{margin:5px 0 8px 22px;padding:0} li{margin:3px 0}
+  dl{margin:6px 0} dt{font-weight:bold;color:#1e3a8a;margin-top:7px} dd{margin:1px 0 4px 16px}
+  .box{border-left:5px solid #059669;background:#ecfdf5;padding:8px 12px;margin:10px 0;border-radius:4px;page-break-inside:avoid} .tip{border-color:#d97706;background:#fffbeb}
+  figure{margin:12px 0;text-align:center;page-break-inside:avoid} figure svg{max-width:100%;height:auto;border:1px solid #cbd5e1;border-radius:8px;padding:6px;background:#fff} figcaption{font-size:9pt;color:#475569;margin-top:3px;font-style:italic}
+  table.data{border-collapse:collapse;width:100%;margin:10px 0;page-break-inside:avoid;font-size:10pt} table.data th,table.data td{border:1px solid #94a3b8;padding:5px 8px;text-align:left;vertical-align:top} table.data th{background:#1e3a8a;color:#fff} table.data tr:nth-child(even) td{background:#f1f5f9}
+  .obj{background:#eef2ff;border:1px solid #c7d2fe;border-radius:6px;padding:7px 12px;margin:6px 0 10px;font-size:10pt;page-break-inside:avoid} .obj ul{margin-top:3px}
+  .q{margin:6px 0;page-break-inside:avoid} .opts{display:grid;grid-template-columns:1fr 1fr;gap:2px 16px;margin:3px 0 0 18px}
+  .ans{color:#047857;font-weight:bold} .line{border-bottom:1px dotted #64748b;height:20px}
+  .foot{position:fixed;left:0;right:0;bottom:0;height:12mm;padding:3mm 16mm 0;border-top:1px solid #94a3b8;background:#fff;font-size:8pt;color:#475569;text-align:center}
   </style></head><body>
-  <div class="meta">${esc(schoolName)} | ${esc(ch.subject)} | ${formName(ch.form)}</div>
-  <h1>Chapter ${ch.topicNo}: ${esc(ch.title)}</h1><p>${esc(ch.intro)}</p>
+  <div class="foot">${footer}</div>
+  <table class="page"><thead><tr><td><div class="sp-top"></div></td></tr></thead>
+  <tfoot><tr><td><div class="sp-bot"></div></td></tr></tfoot>
+  <tbody><tr><td><div class="wrap">
+  <div class="lh">${letterheadOpen(getDistrictLogo())}
+    ${council ? `<div class="council">${esc(council)}</div>` : ''}
+    <div class="school">${esc(schoolName)}</div>
+    <div class="kind">${withAnswers ? "Teacher's copy (with answers)" : 'Student notes'}</div>${letterheadClose(getSchoolLogo())}</div>
+  <table class="info"><tr><td class="k">Subject</td><td>${esc(ch.subject)}</td><td class="k">Class</td><td>${esc(info.className || formName(ch.form))}</td></tr>
+  <tr><td class="k">Teacher</td><td>${esc(info.teacher) || '&nbsp;'}</td><td class="k">Date</td><td>${today}</td></tr></table>
+  <h1>Chapter ${ch.topicNo}: ${esc(ch.title)}</h1><p class="intro">${esc(ch.intro)}</p>
   ${ch.sections.map(s => `<h2>${esc(s.title)}</h2><div class="obj"><b>By the end of this section you should be able to:</b><ul>${s.objectives.map(o => `<li>${esc(o)}</li>`).join('')}</ul></div>${s.blocks.map(blockHtml).join('')}`).join('')}
   <h2>Test yourself: choose the correct answer</h2>
-  ${ch.quiz.map((q, i) => `<div class="q"><b>${i + 1}. ${esc(q.q)}</b><br>${q.opts.map((o, j) => `${letters[j]}. ${esc(o)}`).join('&nbsp;&nbsp;&nbsp;')}${withAnswers ? `<br><span class="ans">Answer: ${letters[q.a]}</span> - ${esc(q.why)}` : ''}</div>`).join('')}
+  ${ch.quiz.map((q, i) => `<div class="q"><b>${i + 1}. ${esc(q.q)}</b><div class="opts">${q.opts.map((o, j) => `<div>${letters[j]}. ${esc(o)}</div>`).join('')}</div>${withAnswers ? `<div class="ans">Answer: ${letters[q.a]}</div><div style="font-size:9.5pt;color:#334155">${esc(q.why)}</div>` : ''}</div>`).join('')}
   <h2>Short questions</h2>
-  ${ch.shortQuestions.map((q, i) => `<div class="q"><b>${i + 1}. ${esc(q.q)}</b>${withAnswers ? `<br><span class="ans">Answer:</span> ${esc(q.a)}` : '<br><br><br>'}</div>`).join('')}
+  ${ch.shortQuestions.map((q, i) => `<div class="q"><b>${i + 1}. ${esc(q.q)}</b>${withAnswers ? `<div><span class="ans">Answer:</span> ${esc(q.a)}</div>` : ''}</div>`).join('')}
+  </div></td></tr></tbody></table>
   </body></html>`;
   const w = window.open('', '_blank');
   if (!w) { alert('Please allow pop-ups to print.'); return; }
   w.document.write(html); w.document.close(); w.focus();
-  setTimeout(() => w.print(), 400);
+  setTimeout(() => w.print(), 500);
 }
 
 // ---------------------------------------------------------------- quiz
@@ -258,7 +294,7 @@ const Slideshow = ({ ch, schoolName, onClose }: { ch: Chapter; schoolName: strin
 };
 
 // ---------------------------------------------------------------- page
-export function NotesSlides({ schoolName }: { schoolName: string }) {
+export function NotesSlides({ schoolName, teacherName = '' }: { schoolName: string; teacherName?: string }) {
   const [index, setIndex] = useState<IndexFile | null>(null);
   const [error, setError] = useState('');
   const [subject, setSubject] = useState('');
@@ -268,6 +304,10 @@ export function NotesSlides({ schoolName }: { schoolName: string }) {
   const [loading, setLoading] = useState(false);
   const [tab, setTab] = useState<'notes' | 'quiz'>('notes');
   const [show, setShow] = useState(false);
+  const [printClass, setPrintClass] = useState(() => { try { return localStorage.getItem('sms_notes_print_class') || ''; } catch { return ''; } });
+  const [printTeacher, setPrintTeacher] = useState(() => { try { return localStorage.getItem('sms_notes_print_teacher') || ''; } catch { return ''; } });
+  const saveInfo = (k: string, v: string) => { try { localStorage.setItem(k, v); } catch { /* ignore */ } };
+  const printInfo = (): PrintInfo => ({ className: printClass.trim() || (chapter ? formName(chapter.form) : ''), teacher: printTeacher.trim() || teacherName });
 
   useEffect(() => {
     fetchJson('index.json').then((d: IndexFile) => { setIndex(d); const s = d.subjects[0]; if (s) { setSubject(s.subject); setForm(s.forms[0]?.form || 0); } })
@@ -311,8 +351,16 @@ export function NotesSlides({ schoolName }: { schoolName: string }) {
         <div className="space-y-4">
           <div className="flex flex-wrap items-center gap-2">
             <button onClick={() => setShow(true)} className="rounded-xl bg-indigo-600 px-5 py-2.5 text-sm font-bold text-white shadow hover:bg-indigo-700">▶ Start slideshow</button>
-            <button onClick={() => printChapter(chapter, schoolName, false)} className="rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold hover:bg-slate-50">🖨 Print notes (students)</button>
-            <button onClick={() => printChapter(chapter, schoolName, true)} className="rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold hover:bg-slate-50">🖨 Print with answers (teacher)</button>
+            <button onClick={() => printChapter(chapter, schoolName, false, printInfo())} className="rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold hover:bg-slate-50">🖨 Print notes (students)</button>
+            <button onClick={() => printChapter(chapter, schoolName, true, printInfo())} className="rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold hover:bg-slate-50">🖨 Print with answers (teacher)</button>
+          </div>
+          <div className="grid gap-2 sm:grid-cols-2">
+            <label className="text-xs font-semibold text-slate-600">Class on printed notes
+              <input value={printClass} onChange={e => { setPrintClass(e.target.value); saveInfo('sms_notes_print_class', e.target.value); }} placeholder={formName(chapter.form) + ' (e.g. Form II A)'} className="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-normal" />
+            </label>
+            <label className="text-xs font-semibold text-slate-600">Subject teacher name
+              <input value={printTeacher} onChange={e => { setPrintTeacher(e.target.value); saveInfo('sms_notes_print_teacher', e.target.value); }} placeholder={teacherName || 'Teacher name'} className="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-normal" />
+            </label>
           </div>
           <div className="flex gap-2 border-b border-slate-200">
             {(['notes', 'quiz'] as const).map(t => <button key={t} onClick={() => setTab(t)} className={`px-4 py-2 text-sm font-bold ${tab === t ? 'border-b-2 border-indigo-600 text-indigo-700' : 'text-slate-500'}`}>{t === 'notes' ? 'Notes' : 'Test yourself'}</button>)}

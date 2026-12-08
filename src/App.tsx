@@ -2088,7 +2088,7 @@ function AppInner() {
 
           {/* SETTINGS */}
           {activeMenu === 'notes_slides' && (
-            <Suspense fallback={<PageLoading />}><NotesSlides schoolName={schoolNameSetting} /></Suspense>
+            <Suspense fallback={<PageLoading />}><NotesSlides schoolName={schoolNameSetting} teacherName={user?.name || ""} /></Suspense>
           )}
 
           {activeMenu === 'settings' && (<div className="space-y-4">
@@ -3184,7 +3184,7 @@ function AppInner() {
           )}
 
           {activeMenu === 'notes_slides' && user?.role === 'teacher' && (
-            <Suspense fallback={<PageLoading />}><NotesSlides schoolName={schoolNameSetting} /></Suspense>
+            <Suspense fallback={<PageLoading />}><NotesSlides schoolName={schoolNameSetting} teacherName={user?.name || ""} /></Suspense>
           )}
 
           {activeMenu === 'logbook' && user?.role === 'teacher' && (
