@@ -4,19 +4,33 @@
  "topicNo": 1,
  "title": "The Internet",
  "language": "en",
- "intro": "In this chapter you will learn what the Internet is, how it began, the basic Internet terms, how to connect, the main Internet services, and how to use the Internet responsibly.",
+ "intro": "In this chapter you will learn the concept of the Internet, basic Internet related concepts, Internet connectivity, Internet services and applications, and the ethical and responsible use of the Internet. It follows the TIE Form Two Computer Science textbook, with extra simple points and pictures to help you understand.",
  "sections": [
   {
    "id": "s1",
-   "title": "1. Meaning and history of the Internet",
+   "title": "1. The concept of the Internet",
    "objectives": [
-    "Define the Internet",
-    "Describe how the Internet began and grew"
+    "Explain the meaning of the Internet",
+    "Describe the history of the Internet",
+    "Give advantages and disadvantages of using the Internet"
    ],
    "blocks": [
     {
+     "t": "example",
+     "title": "Scenario: learning online",
+     "text": "Mpambalyoto's school closes for some days, but he can still study. Websites and apps teach him mathematics, history and languages at any time and from anywhere. He also watches tutorials, shares his work and gets feedback from people around the world. Studying through the Internet like this is called **online learning**."
+    },
+    {
      "t": "p",
-     "text": "The **Internet** is a worldwide network of computer networks. It joins millions of computers, phones and other devices so that they can share information. No single person or country owns the whole Internet."
+     "text": "**Meaning of the Internet**"
+    },
+    {
+     "t": "p",
+     "text": "The **Internet** is a worldwide system of computer networks. It joins millions of computers, phones and other devices so they can talk to each other and share data. No single person or country owns it."
+    },
+    {
+     "t": "p",
+     "text": "Devices understand each other because they follow the same rules, called **protocols**. A protocol is a set of rules that controls how devices send and receive data."
     },
     {
      "t": "diagram",
@@ -24,31 +38,98 @@
      "caption": "The Internet joins many smaller networks (home, school, business and mobile networks) into one big network."
     },
     {
-     "t": "p",
-     "text": "Computers on the Internet understand each other because they follow the same set of rules called **protocols**. The most important one is **TCP/IP**."
-    },
-    {
      "t": "tip",
-     "text": "Think of the Internet as a road system. Each network is a road, and TCP/IP is the traffic law that every vehicle must follow."
+     "text": "Think of the Internet as a road system. Each network is a road, and the protocol is the traffic law that every vehicle must follow."
     },
     {
      "t": "p",
-     "text": "**A short history**"
+     "text": "**Historical background of the Internet**"
+    },
+    {
+     "t": "p",
+     "text": "The Internet has grown step by step from 1969 up to today."
     },
     {
      "t": "diagram",
      "id": "timeline",
-     "caption": "Important steps in the history of the Internet."
+     "caption": "Internet evolution timeline."
     },
     {
      "t": "list",
      "items": [
-      "**1969:** ARPANET, a small network of university computers in the USA, sent its first message.",
-      "**1983:** ARPANET adopted TCP/IP, so different networks could join together. This is why 1983 is often called the birthday of the Internet.",
-      "**1989 to 1991:** Tim Berners-Lee created the World Wide Web at CERN. The first websites appeared in 1991.",
-      "**1993:** The Mosaic browser made the Web easy to use with pictures and links.",
-      "**1998:** Google began, making it much easier to find information."
+      "**1969:** ARPANET, one of the first computer networks, was started in the USA for universities and the military.",
+      "**1970s:** TCP/IP, the basic rules that let computers talk to each other, were created.",
+      "**1980s:** Email and the Domain Name System (DNS) appeared. DNS made websites easier to find.",
+      "**1990s:** The World Wide Web arrived. Many companies built websites (the dot-com boom).",
+      "**2000s:** Faster broadband, smartphones and social media spread quickly.",
+      "**2010s:** Cloud storage and video streaming became common.",
+      "**2020s:** 5G and smart devices (Internet of Things) make the Internet part of everyday life."
      ]
+    },
+    {
+     "t": "p",
+     "text": "**Importance of the Internet**"
+    },
+    {
+     "t": "p",
+     "text": "The Internet connects people across the world so they can communicate and share information instantly. It supports learning, business and relationships, and it helps people, institutions and nations to develop."
+    },
+    {
+     "t": "p",
+     "text": "**Advantages of using the Internet**"
+    },
+    {
+     "t": "list",
+     "items": [
+      "**Fast communication:** send messages, photos and videos in seconds.",
+      "**Online education:** study lessons, notes and videos at any time.",
+      "**Access to information:** find answers on almost any subject.",
+      "**Online shopping:** buy goods without travelling to the shop.",
+      "**Making money online:** sell products and do online jobs (freelancing).",
+      "**Better healthcare access:** read health tips and talk to health workers from far away.",
+      "**Personal development:** learn new skills, such as sewing, coding or farming.",
+      "**Improves thinking skills:** research, puzzles and educational games sharpen the mind.",
+      "**Entertainment:** music, films, games and sport.",
+      "**Online banking and mobile money:** pay bills and send money quickly.",
+      "**Government services:** apply for documents and get notices online.",
+      "**Social contact:** keep in touch with family and friends far away.",
+      "**News and weather:** know what is happening around the world.",
+      "**Cheaper and faster than letters:** no stamps, no waiting for post.",
+      "**Cloud storage:** keep your files safe and open them anywhere."
+     ]
+    },
+    {
+     "t": "p",
+     "text": "**Disadvantages of using the Internet**"
+    },
+    {
+     "t": "list",
+     "items": [
+      "**Information overload:** too much information can confuse you.",
+      "**Internet addiction:** wasting hours on games and social media.",
+      "**Low self-esteem:** comparing yourself to other people's perfect photos.",
+      "**Wrong or fake information:** not everything online is true.",
+      "**Cyberbullying:** people can insult or threaten others online.",
+      "**Viruses and malware:** harmful programs can damage your device.",
+      "**Scams and fraud:** criminals trick people to steal money.",
+      "**Loss of privacy:** personal data can be collected or stolen.",
+      "**Harmful content:** violent or adult material can reach children.",
+      "**Cheating in schoolwork:** copying instead of learning.",
+      "**Health problems:** eye strain, poor sleep and lack of exercise.",
+      "**Less face-to-face contact:** people may talk less with family.",
+      "**Cost:** data bundles and devices can be expensive.",
+      "**Needs electricity and network:** it does not work everywhere.",
+      "**Job losses:** some work is now done by online systems."
+     ]
+    },
+    {
+     "t": "diagram",
+     "id": "pros-cons",
+     "caption": "Advantages and disadvantages of the Internet at a glance."
+    },
+    {
+     "t": "tip",
+     "text": "Exam tip: give at least three advantages and three disadvantages, and explain one of each in 2 or 3 sentences."
     }
    ],
    "slides": [
@@ -59,76 +140,140 @@
       "A worldwide network of networks",
       "Joins millions of computers, phones and other devices",
       "Nobody owns the whole Internet",
-      "Devices follow the same rules (protocols), mainly TCP/IP"
+      "Devices follow the same rules (protocols)"
      ],
      "diagram": "network-of-networks",
-     "speaker": "Ask: Which devices at home or school can connect to the Internet? Let students name phones, laptops, TVs, smart boards."
+     "speaker": "Ask: Which devices at home or school can connect to the Internet? Use Mpambalyoto's online learning story as an opening."
     },
     {
      "layout": "diagram",
      "title": "History of the Internet",
-     "diagram": "timeline",
      "bullets": [],
-     "speaker": "Stress 1969 (ARPANET), 1983 (TCP/IP) and 1989-1991 (World Wide Web)."
+     "diagram": "timeline",
+     "speaker": "Stress 1969 ARPANET, 1970s TCP/IP, 1990s World Wide Web, 2020s 5G and IoT."
+    },
+    {
+     "layout": "bullets",
+     "title": "Why the Internet is important",
+     "bullets": [
+      "Connects people across the world",
+      "Supports learning, business and relationships",
+      "Helps people and nations to develop",
+      "Instant sharing of information"
+     ],
+     "diagram": null,
+     "speaker": "Ask students how the Internet helped them this month."
+    },
+    {
+     "layout": "bullets",
+     "title": "Advantages (1)",
+     "bullets": [
+      "Fast communication",
+      "Online education",
+      "Access to information",
+      "Online shopping and mobile money"
+     ],
+     "diagram": null,
+     "speaker": "Let students add examples from their own life."
+    },
+    {
+     "layout": "bullets",
+     "title": "Advantages (2)",
+     "bullets": [
+      "Making money online",
+      "Better healthcare access",
+      "Personal development",
+      "Entertainment and news"
+     ],
+     "diagram": null,
+     "speaker": "Ask: which of these have you used?"
+    },
+    {
+     "layout": "bullets",
+     "title": "Disadvantages (1)",
+     "bullets": [
+      "Information overload",
+      "Internet addiction",
+      "Low self-esteem",
+      "Fake information"
+     ],
+     "diagram": null,
+     "speaker": "Discuss how many hours students spend online each day."
+    },
+    {
+     "layout": "bullets",
+     "title": "Disadvantages (2)",
+     "bullets": [
+      "Cyberbullying",
+      "Viruses and scams",
+      "Loss of privacy",
+      "Costs and health problems"
+     ],
+     "diagram": null,
+     "speaker": "Link to the last section on responsible use."
+    },
+    {
+     "layout": "diagram",
+     "title": "Pros and cons",
+     "bullets": [],
+     "diagram": "pros-cons",
+     "speaker": "Ask students to pick one advantage and one disadvantage and explain it in two sentences."
     }
    ]
   },
   {
    "id": "s2",
-   "title": "2. Basic Internet concepts",
+   "title": "2. Basic Internet related concepts",
    "objectives": [
-    "Explain the World Wide Web, URL, browser, search engine and ISP",
-    "Differentiate the Internet from the World Wide Web"
+    "Explain the World Wide Web, web page, website, web server, hyperlink, hypertext and URL",
+    "Describe the parts of a web browser",
+    "Explain how search engines work and search effectively"
    ],
    "blocks": [
+    {
+     "t": "p",
+     "text": "To use the Internet well you must know its main terms. Learn them one by one."
+    },
     {
      "t": "terms",
      "items": [
       [
        "World Wide Web (WWW)",
-       "A collection of web pages linked together and stored on web servers. You open them with a browser."
+       "Also called the Web. A system of linked documents (web pages) that you open through the Internet. The pages are written in HTML and can have text, pictures, sound and video."
       ],
       [
-       "Web page and website",
-       "A web page is one document on the Web. A website is a group of related web pages, for example a school website."
+       "Web page",
+       "One hypertext document on the Web. It is opened with a browser. It can contain text, pictures, audio, video and links."
+      ],
+      [
+       "Website",
+       "A group of related web pages connected by links, for example a school website. The first page is the **home page**."
+      ],
+      [
+       "Home page",
+       "The opening page of a website. Every website has one."
       ],
       [
        "Web server",
-       "A powerful computer that stores websites and sends them to users when they ask."
-      ],
-      [
-       "Browser",
-       "A program used to open and view web pages, for example Google Chrome, Mozilla Firefox, Microsoft Edge or Safari."
-      ],
-      [
-       "Search engine",
-       "A website that helps you find information by typing keywords, for example Google or Bing."
-      ],
-      [
-       "ISP (Internet Service Provider)",
-       "A company that gives you access to the Internet, for example a mobile network or fibre company."
-      ],
-      [
-       "URL",
-       "The full address of a web page, for example https://www.example.ac.tz/notes.html"
-      ],
-      [
-       "IP address",
-       "A number that identifies a device on the Internet, like a house number. Example: 192.168.1.10"
-      ],
-      [
-       "Domain name",
-       "A name that is easier to remember than an IP address, for example google.com."
+       "A powerful computer that stores websites and sends the page you ask for."
       ],
       [
        "Hyperlink",
-       "Text or a picture you click to jump to another page."
+       "A link that takes you to another page when you click it. The mouse pointer changes from an arrow to a pointing hand."
+      ],
+      [
+       "Hypertext",
+       "Text that contains hyperlinks to other documents."
+      ],
+      [
+       "URL (Uniform Resource Locator)",
+       "The full address of a web resource."
       ]
      ]
     },
     {
      "t": "p",
-     "text": "**The Internet and the Web are not the same.** The Internet is the big network of connected devices. The World Wide Web is only one service that runs on the Internet. Email, video calls and online games also use the Internet but are not part of the Web."
+     "text": "**The Internet and the Web are not the same.** The Internet is the big network of connected devices. The Web is one service that runs on it. Email and video calls also use the Internet but are not part of the Web."
     },
     {
      "t": "diagram",
@@ -145,9 +290,158 @@
      "caption": "A URL tells the browser how, where and what to open."
     },
     {
-     "t": "example",
-     "title": "Example",
-     "text": "In https://www.school.ac.tz/notes/internet.html: https is the protocol (secure), www.school.ac.tz is the domain name, and /notes/internet.html is the path to the page."
+     "t": "p",
+     "text": "Example: https://www.tie.go.tz/publications/ICS.pdf"
+    },
+    {
+     "t": "list",
+     "items": [
+      "**Protocol:** https, the rule used to transfer the file.",
+      "**Domain name:** www.tie.go.tz, the name of the computer where the file is.",
+      "**Path:** /publications/, the folder on that computer.",
+      "**File name:** ICS.pdf, the exact file."
+     ]
+    },
+    {
+     "t": "p",
+     "text": "**Web browser**"
+    },
+    {
+     "t": "p",
+     "text": "A **web browser** is a program used to find, open and view pages on the World Wide Web. Examples: Google Chrome, Mozilla Firefox, Microsoft Edge, Safari and Opera."
+    },
+    {
+     "t": "diagram",
+     "id": "browser-parts",
+     "caption": "Some features of a web browser."
+    },
+    {
+     "t": "table",
+     "head": [
+      "Feature",
+      "What it does"
+     ],
+     "rows": [
+      [
+       "Address bar",
+       "Type a website address (URL) or search words."
+      ],
+      [
+       "Back and forward buttons",
+       "Go to pages you visited before or return to newer ones."
+      ],
+      [
+       "Refresh / reload",
+       "Load the page again if it did not open well or has changed."
+      ],
+      [
+       "Tabs",
+       "Open many websites in one window."
+      ],
+      [
+       "Bookmarks / favourites",
+       "Save a website so you can find it easily later."
+      ],
+      [
+       "History",
+       "A list of pages you visited before."
+      ],
+      [
+       "Download manager",
+       "Shows files you downloaded."
+      ],
+      [
+       "Settings menu",
+       "Change privacy, appearance and extensions."
+      ],
+      [
+       "Private / incognito mode",
+       "Browse without saving history, passwords or cookies on that device."
+      ]
+     ]
+    },
+    {
+     "t": "tip",
+     "text": "Private mode hides your history only on your device. Your ISP, school or website can still see what you do."
+    },
+    {
+     "t": "p",
+     "text": "**Search engines**"
+    },
+    {
+     "t": "p",
+     "text": "A **search engine** is a program that searches the Web for the words (keywords) you type. The results are shown as a list, called **hits**. Examples: Google, Bing, Yahoo and MSN."
+    },
+    {
+     "t": "p",
+     "text": "**How a search engine works**"
+    },
+    {
+     "t": "diagram",
+     "id": "search-engine-work",
+     "caption": "A search engine crawls, indexes and ranks pages."
+    },
+    {
+     "t": "list",
+     "items": [
+      "**Crawling:** a program called a spider or crawler visits pages and follows their links.",
+      "**Indexing:** the information found is sorted and stored in a very large database.",
+      "**Ranking:** when you search, the best matching pages are placed first."
+     ]
+    },
+    {
+     "t": "p",
+     "text": "**How to search well**"
+    },
+    {
+     "t": "list",
+     "items": [
+      "Break your topic into short keywords, for example *importance of the Internet*.",
+      "Use **quotation marks** for an exact phrase: \"Importance of the Internet\".",
+      "Use **AND** to find both words, **OR** to find either, and **NOT** to leave a word out.",
+      "Read the titles and short descriptions before you click.",
+      "Use the tabs **Images, Videos, Maps, News and Books** to find other kinds of results.",
+      "Prefer trusted websites ending in **.go.tz, .ac.tz, .edu, .gov or .org**.",
+      "Avoid personal blogs that give no proof or references.",
+      "Compare two or three sources before you believe a fact."
+     ]
+    },
+    {
+     "t": "diagram",
+     "id": "search-flow",
+     "caption": "Type keywords, read the results, check the source."
+    },
+    {
+     "t": "p",
+     "text": "**Document formats you may find:** PDF (.pdf), Word (.doc, .docx), PowerPoint (.ppt, .pptx) and Excel (.xls, .xlsx)."
+    },
+    {
+     "t": "p",
+     "text": "**Advantages of search engines**"
+    },
+    {
+     "t": "list",
+     "items": [
+      "Find answers in seconds.",
+      "Free to use.",
+      "Give text, pictures, maps and videos in one place.",
+      "Help with homework and research.",
+      "Available all day and night."
+     ]
+    },
+    {
+     "t": "p",
+     "text": "**Disadvantages of search engines**"
+    },
+    {
+     "t": "list",
+     "items": [
+      "Some results are wrong or out of date.",
+      "Adverts may appear at the top.",
+      "Harmful websites can appear in results.",
+      "Too many results can confuse you.",
+      "Your searches may be recorded."
+     ]
     }
    ],
    "slides": [
@@ -155,39 +449,77 @@
      "layout": "terms",
      "title": "Key terms (1)",
      "bullets": [
-      "WWW: web pages linked together",
-      "Browser: program to view web pages",
-      "Search engine: finds information from keywords",
-      "ISP: company that gives you Internet access"
+      "WWW: linked web pages on the Internet",
+      "Web page: one document on the Web",
+      "Website: group of related web pages",
+      "Home page: first page of a website"
      ],
      "diagram": null,
-     "speaker": "Show a browser and a search engine on the smart board. Ask students to point to the address bar."
-    },
-    {
-     "layout": "diagram",
-     "title": "Internet vs World Wide Web",
-     "diagram": "internet-vs-web",
-     "bullets": [],
-     "speaker": "Common exam question. The Web is one service on the Internet; email and video calls are other services."
-    },
-    {
-     "layout": "diagram",
-     "title": "Parts of a URL",
-     "diagram": "url-parts",
-     "bullets": [],
-     "speaker": "Ask students to break a school or news website address into protocol, domain and path."
+     "speaker": "Open the school or TIE website and point to the home page."
     },
     {
      "layout": "terms",
      "title": "Key terms (2)",
      "bullets": [
-      "IP address: number that identifies a device",
-      "Domain name: easy name for a website",
-      "Web server: computer that stores websites",
-      "Hyperlink: click to jump to another page"
+      "Web server: stores websites",
+      "Hyperlink: click to go to another page",
+      "Hypertext: text with hyperlinks",
+      "URL: full address of a web page"
      ],
      "diagram": null,
-     "speaker": "Compare IP address to a house number and the domain name to the house name."
+     "speaker": "Move the mouse over a link so students see the pointer change to a hand."
+    },
+    {
+     "layout": "diagram",
+     "title": "Internet vs World Wide Web",
+     "bullets": [],
+     "diagram": "internet-vs-web",
+     "speaker": "Common exam question. The Web is one service on the Internet; email and video calls are other services."
+    },
+    {
+     "layout": "diagram",
+     "title": "Parts of a URL",
+     "bullets": [],
+     "diagram": "url-parts",
+     "speaker": "Break https://www.tie.go.tz/publications/ICS.pdf into protocol, domain, path and file name."
+    },
+    {
+     "layout": "diagram",
+     "title": "Parts of a web browser",
+     "bullets": [],
+     "diagram": "browser-parts",
+     "speaker": "Ask students to point to each part on their own device or the smart board."
+    },
+    {
+     "layout": "bullets",
+     "title": "Browser features",
+     "bullets": [
+      "Address bar, tabs, back and forward",
+      "Refresh, bookmarks, history",
+      "Download manager and settings",
+      "Private (incognito) mode"
+     ],
+     "diagram": null,
+     "speaker": "Demonstrate opening a private window and checking that history is not saved."
+    },
+    {
+     "layout": "diagram",
+     "title": "How a search engine works",
+     "bullets": [],
+     "diagram": "search-engine-work",
+     "speaker": "Crawling, indexing, ranking. Compare a spider with a librarian who builds a catalogue."
+    },
+    {
+     "layout": "bullets",
+     "title": "Searching smartly",
+     "bullets": [
+      "Use short, clear keywords",
+      "Use quotation marks for exact phrases",
+      "Use AND, OR, NOT",
+      "Choose trusted websites (.go.tz, .ac.tz, .org)"
+     ],
+     "diagram": "search-flow",
+     "speaker": "Live demo: compare a vague search with a clear keyword search."
     }
    ]
   },
@@ -196,52 +528,13 @@
    "title": "3. Internet connectivity",
    "objectives": [
     "Describe ways of connecting to the Internet",
-    "Identify devices used for Internet connection"
+    "State the requirements for accessing the Internet",
+    "Explain IP address, MAC address, DNS, HTTP and the client-server model"
    ],
    "blocks": [
     {
      "t": "p",
-     "text": "To use the Internet a device must connect to an **ISP**. The ISP then links you to the rest of the Internet."
-    },
-    {
-     "t": "diagram",
-     "id": "connect-path",
-     "caption": "How a request travels from your phone or computer to a website and back."
-    },
-    {
-     "t": "table",
-     "head": [
-      "Way of connecting",
-      "How it works",
-      "Example"
-     ],
-     "rows": [
-      [
-       "Mobile data",
-       "Your SIM card uses the mobile network (3G, 4G or 5G).",
-       "Phone data bundle from a mobile network operator"
-      ],
-      [
-       "Wi-Fi",
-       "A wireless router shares an Internet connection around a room or building.",
-       "Home Wi-Fi, school computer lab Wi-Fi"
-      ],
-      [
-       "Fibre optic / cable",
-       "Data travels as light or electric signals through cables. It is fast and stable.",
-       "Fibre connection in an office"
-      ],
-      [
-       "Satellite",
-       "Signals go to and from a satellite. Useful in remote areas.",
-       "Remote school or village"
-      ],
-      [
-       "Hotspot / tethering",
-       "A phone shares its mobile data with other devices.",
-       "Laptop using a phone's data"
-      ]
-     ]
+     "text": "**Internet connectivity** means how a device such as a phone, computer or tablet is connected to the Internet. Some methods use cables, others use wireless signals. The method you use depends on your place, the technology available and cost."
     },
     {
      "t": "diagram",
@@ -250,77 +543,344 @@
     },
     {
      "t": "p",
-     "text": "**Devices used to connect**"
+     "text": "**Wi-Fi**"
+    },
+    {
+     "t": "p",
+     "text": "Wi-Fi is wireless technology that connects your phone, tablet or computer to the Internet without cables. It uses radio signals from a router to your device, and works only within the signal range. You find Wi-Fi at home, school, cafes and libraries."
     },
     {
      "t": "list",
      "items": [
-      "**Modem:** changes signals so that your connection can carry Internet data.",
-      "**Router:** shares one Internet connection among many devices, by cable or Wi-Fi.",
-      "**Network card or Wi-Fi adapter:** lets the computer join a network.",
-      "**SIM card:** identifies you on the mobile network."
+      "**Advantages:** no cables, many devices can connect, easy to move around.",
+      "**Disadvantages:** signal weakens with distance and walls; can be hacked if the password is weak; public Wi-Fi is risky."
+     ]
+    },
+    {
+     "t": "p",
+     "text": "**Broadband**"
+    },
+    {
+     "t": "p",
+     "text": "Broadband is a high-speed Internet connection that is always on and much faster than old dial-up. It can use fibre, cable, radio or satellite to bring the Internet to homes and institutions."
+    },
+    {
+     "t": "list",
+     "items": [
+      "**Advantages:** fast, always connected, good for video calls and streaming.",
+      "**Disadvantages:** can be costly; not available in all areas."
+     ]
+    },
+    {
+     "t": "p",
+     "text": "**Mobile data**"
+    },
+    {
+     "t": "p",
+     "text": "Mobile data uses cellular networks (3G, 4G or 5G) to connect phones and tablets. You can switch it on or off in the quick settings of your phone."
+    },
+    {
+     "t": "list",
+     "items": [
+      "**Advantages:** works almost anywhere there is a signal; easy to start with a SIM card; you can share it as a hotspot.",
+      "**Disadvantages:** bundles finish quickly; speed can drop in crowded or remote places."
+     ]
+    },
+    {
+     "t": "p",
+     "text": "**Satellite Internet**"
+    },
+    {
+     "t": "p",
+     "text": "Satellite Internet uses dishes on the ground and satellites in space. It brings the Internet to remote areas, ships and places without cables."
+    },
+    {
+     "t": "diagram",
+     "id": "satellite-net",
+     "caption": "Devices connected through satellite Internet."
+    },
+    {
+     "t": "list",
+     "items": [
+      "**Advantages:** reaches remote areas; works where there are no cables.",
+      "**Disadvantages:** expensive equipment and bundles; weather such as heavy rain can disturb the signal; slight delay (latency)."
+     ]
+    },
+    {
+     "t": "p",
+     "text": "**Fibre optic connection**"
+    },
+    {
+     "t": "p",
+     "text": "Fibre optic cable sends **light signals** through thin strands of glass or plastic. It gives very high speed and is more reliable than copper cables."
+    },
+    {
+     "t": "list",
+     "items": [
+      "**Advantages:** very fast; stable; can carry a lot of data.",
+      "**Disadvantages:** installation is costly; cables can break; not yet available in many villages."
+     ]
+    },
+    {
+     "t": "p",
+     "text": "**Internet Service Provider (ISP)**"
+    },
+    {
+     "t": "p",
+     "text": "An ISP is a company that gives you Internet access and related services. In Tanzania, mobile network companies and fibre companies work as ISPs."
+    },
+    {
+     "t": "p",
+     "text": "**Basic requirements for accessing the Internet**"
+    },
+    {
+     "t": "list",
+     "items": [
+      "A computer or mobile device.",
+      "A modem or router (wired or wireless).",
+      "An Internet Service Provider (ISP).",
+      "Software such as a web browser and an email program."
+     ]
+    },
+    {
+     "t": "p",
+     "text": "**Modem**"
+    },
+    {
+     "t": "p",
+     "text": "A modem is a device with two jobs: **modulation** (changing digital signals into analogue signals to travel on a telephone line) and **demodulation** (changing analogue signals back into digital signals). The word modem comes from **mo**dulation + **dem**odulation."
+    },
+    {
+     "t": "diagram",
+     "id": "modem-flow",
+     "caption": "A modem changes digital data to analogue signals and back."
+    },
+    {
+     "t": "p",
+     "text": "**Router**"
+    },
+    {
+     "t": "p",
+     "text": "A router shares one Internet connection with many devices, by cable or by Wi-Fi. At home, the modem and router are often one box."
+    },
+    {
+     "t": "tip",
+     "text": "To set up a modem: log in at its IP address (for example 192.168.1.1), change the Wi-Fi name and password, and choose strong security such as WPA3 or WPA2. Never keep the default password."
+    },
+    {
+     "t": "p",
+     "text": "**Hypertext Transfer Protocol (HTTP)**"
+    },
+    {
+     "t": "p",
+     "text": "HTTP is the protocol that controls how web pages are sent between servers and browsers. **HTTPS** is the secure version: data is encrypted. Look for the padlock in the address bar before you type a password or pay."
+    },
+    {
+     "t": "p",
+     "text": "**Protocol**"
+    },
+    {
+     "t": "p",
+     "text": "A protocol is a set of rules for communication between computers. Both computers must speak the same 'language'."
+    },
+    {
+     "t": "p",
+     "text": "**Hypertext Markup Language (HTML)**"
+    },
+    {
+     "t": "p",
+     "text": "HTML is the language used to create web pages. It marks which part is a heading, a paragraph, a picture or a link."
+    },
+    {
+     "t": "diagram",
+     "id": "ip-mac",
+     "caption": "IP address and MAC address."
+    },
+    {
+     "t": "p",
+     "text": "**IP address**"
+    },
+    {
+     "t": "p",
+     "text": "An **Internet Protocol (IP) address** is a number that identifies a device on a network. It has four parts, like W.X.Y.Z, and each part goes from 0 to 255. Examples: 192.168.5.250 and 10.0.0.20."
+    },
+    {
+     "t": "p",
+     "text": "**MAC address**"
+    },
+    {
+     "t": "p",
+     "text": "Every Network Interface Card (NIC) has a unique **Media Access Control (MAC) address** given at the factory. It has six pairs of characters, for example 01:10:11:02:36:84. It is like a student's school ID: two students may have the same name, but their ID numbers are different."
+    },
+    {
+     "t": "table",
+     "head": [
+      "",
+      "IP address",
+      "MAC address"
+     ],
+     "rows": [
+      [
+       "Meaning",
+       "Network address of a device",
+       "Hardware address of the network card"
+      ],
+      [
+       "Given by",
+       "Network or ISP",
+       "Manufacturer"
+      ],
+      [
+       "Can change?",
+       "Yes",
+       "Normally no"
+      ],
+      [
+       "Example",
+       "192.168.1.10",
+       "00:1A:2B:3C:4D:5E"
+      ]
      ]
     },
     {
      "t": "tip",
-     "text": "When choosing a connection, think about speed, cost, and whether you need to move around."
+     "text": "On Windows, type ipconfig /all in Command Prompt to see your MAC address (Physical Address). Type ping www.google.com to see the IP address of a website."
+    },
+    {
+     "t": "p",
+     "text": "**Domain Name System (DNS)**"
+    },
+    {
+     "t": "p",
+     "text": "DNS works like the Internet's phone book. People remember names like google.com, but computers use numbers like 74.125.68.102. DNS changes the name into the correct IP address so the website can open."
+    },
+    {
+     "t": "diagram",
+     "id": "dns-flow",
+     "caption": "How DNS finds a website."
+    },
+    {
+     "t": "p",
+     "text": "**Client-server communication**"
+    },
+    {
+     "t": "p",
+     "text": "In a client-server network, **clients** (phones, laptops, apps) send **requests**, and **servers** (powerful computers) process them and send back **responses**."
+    },
+    {
+     "t": "diagram",
+     "id": "client-server",
+     "caption": "Clients send requests and the server responds."
+    },
+    {
+     "t": "p",
+     "text": "**Public Wi-Fi: benefits and drawbacks**"
+    },
+    {
+     "t": "list",
+     "items": [
+      "**Benefit:** free or cheap Internet in public places.",
+      "**Benefit:** useful when you have no data bundle.",
+      "**Drawback:** other people may spy on your data.",
+      "**Drawback:** fake Wi-Fi names can trick you.",
+      "**Safety:** avoid banking and passwords on public Wi-Fi; use HTTPS or a VPN."
+     ]
     }
    ],
    "slides": [
     {
      "layout": "diagram",
-     "title": "From your device to a website",
-     "diagram": "connect-path",
-     "bullets": [],
-     "speaker": "Walk through: device, router or phone network, ISP, Internet, web server, and back again."
-    },
-    {
-     "layout": "diagram",
      "title": "Ways of connecting",
-     "diagram": "connection-types",
      "bullets": [],
+     "diagram": "connection-types",
      "speaker": "Ask students which one they use most and why."
     },
     {
      "layout": "bullets",
-     "title": "Devices for connecting",
+     "title": "Wi-Fi and mobile data",
      "bullets": [
-      "Modem: carries Internet data",
-      "Router: shares the connection",
-      "Wi-Fi adapter / network card",
-      "SIM card for mobile data"
+      "Wi-Fi: no cables, limited range",
+      "Mobile data: works where there is signal",
+      "Both can be shared as a hotspot",
+      "Bundles and weak signal are limits"
+     ],
+     "diagram": null,
+     "speaker": "Compare the school Wi-Fi with mobile data."
+    },
+    {
+     "layout": "bullets",
+     "title": "Broadband, fibre and satellite",
+     "bullets": [
+      "Broadband: fast, always on",
+      "Fibre: light signals, very fast",
+      "Satellite: reaches remote places",
+      "Cost and weather can be problems"
+     ],
+     "diagram": "satellite-net",
+     "speaker": "Which one would a remote village use?"
+    },
+    {
+     "layout": "bullets",
+     "title": "What you need to get online",
+     "bullets": [
+      "A device (computer or phone)",
+      "A modem or router",
+      "An ISP",
+      "A browser and email program"
      ],
      "diagram": null,
      "speaker": "Show a real router or modem if available."
+    },
+    {
+     "layout": "diagram",
+     "title": "The modem",
+     "bullets": [],
+     "diagram": "modem-flow",
+     "speaker": "Mo + dem = modulation + demodulation."
+    },
+    {
+     "layout": "diagram",
+     "title": "IP and MAC address",
+     "bullets": [],
+     "diagram": "ip-mac",
+     "speaker": "MAC is who the device is; IP is where it is on the network."
+    },
+    {
+     "layout": "diagram",
+     "title": "DNS: the Internet phone book",
+     "bullets": [],
+     "diagram": "dns-flow",
+     "speaker": "Trace the three steps in the picture."
+    },
+    {
+     "layout": "diagram",
+     "title": "Client and server",
+     "bullets": [],
+     "diagram": "client-server",
+     "speaker": "Request and response. Compare with ordering food in a restaurant."
     }
    ]
   },
   {
    "id": "s4",
-   "title": "4. Internet services and applications",
+   "title": "4. The Internet services and applications",
    "objectives": [
-    "Search for information effectively",
-    "Explain email and its parts",
-    "Name other Internet services"
+    "Use email correctly",
+    "Describe social media, cloud, e-learning, e-commerce, forums, video conferencing and IoT",
+    "Give advantages and disadvantages of each service"
    ],
    "blocks": [
     {
      "t": "p",
-     "text": "**Searching for information on the Web**"
-    },
-    {
-     "t": "list",
-     "items": [
-      "Open a browser and type your **keywords** in a search engine.",
-      "Use short and clear words. Example: *causes of malaria* is better than *tell me everything about malaria*.",
-      "Put quotation marks around an exact phrase, for example \"Internet history\".",
-      "Check who wrote the page. Prefer trusted sources such as schools, government and well-known organisations.",
-      "Compare two or three sources before you believe a fact."
-     ]
+     "text": "The Internet provides many services: email, e-learning, e-commerce, online forums, video conferencing and social media."
     },
     {
      "t": "p",
-     "text": "**Electronic mail (email)** is a way of sending messages and files over the Internet in a few seconds."
+     "text": "**Electronic mail (email)**"
+    },
+    {
+     "t": "p",
+     "text": "Email is a system for sending and receiving digital messages over computer networks, especially the Internet. You need an **email account** with an **email address**."
     },
     {
      "t": "diagram",
@@ -328,29 +888,81 @@
      "caption": "An email address has a user name, the @ sign and a domain."
     },
     {
+     "t": "p",
+     "text": "There are two kinds of email addresses:"
+    },
+    {
+     "t": "list",
+     "items": [
+      "**Commercial (personal):** free addresses from Gmail, Yahoo or Hotmail. Example: kole_mweta@gmail.com",
+      "**Organisational:** given by an organisation to its staff. Examples: kalumekenge@tie.go.tz, kimizi@udom.ac.tz"
+     ]
+    },
+    {
+     "t": "p",
+     "text": "**Creating an email account**"
+    },
+    {
+     "t": "list",
+     "items": [
+      "Open a browser and go to an email provider, such as gmail.com.",
+      "Click **Create account**.",
+      "Fill in your name, birth date and phone number.",
+      "Choose your email ID. If it is taken, choose another.",
+      "Create a **strong password** that is easy for you to remember but hard for others to guess.",
+      "Verify with the code sent to your phone by SMS.",
+      "Your inbox is now ready."
+     ]
+    },
+    {
+     "t": "p",
+     "text": "**Parts of the email window**"
+    },
+    {
      "t": "terms",
      "items": [
       [
        "To",
-       "The person who receives the message."
+       "The email address of the receiver. For many receivers, separate the addresses with commas."
       ],
       [
-       "Cc",
-       "Carbon copy: others who get a copy and everyone can see them."
+       "CC (Carbon Copy)",
+       "Sends a copy to another person. All receivers can see who got a copy."
       ],
       [
-       "Bcc",
-       "Blind carbon copy: others who get a copy but their addresses are hidden."
+       "BCC (Blind Carbon Copy)",
+       "Sends a copy secretly. The main receiver cannot see the BCC addresses."
       ],
       [
        "Subject",
-       "A short title that tells what the message is about."
+       "A short, clear title, for example 'Assignment Submission'."
       ],
       [
        "Attachment",
-       "A file (document, photo) sent together with the message."
+       "A file sent with the email. Click the paperclip icon, choose the file and click Open."
       ]
      ]
+    },
+    {
+     "t": "diagram",
+     "id": "cc-bcc",
+     "caption": "To, Cc and Bcc."
+    },
+    {
+     "t": "p",
+     "text": "**Email folders:** Inbox (received), Sent (sent), Drafts (written but not sent), Spam (suspicious mail) and Trash (deleted mail)."
+    },
+    {
+     "t": "p",
+     "text": "**Sending an email:** click Compose, type the address, write a clear subject, attach the file if needed, write a short polite message, then click Send."
+    },
+    {
+     "t": "p",
+     "text": "**Reading and replying:** open the Inbox, click the subject, read, then choose Reply, Reply All, Forward or Delete."
+    },
+    {
+     "t": "p",
+     "text": "**Signing out:** always sign out on a shared computer so that no one else can read your mail."
     },
     {
      "t": "diagram",
@@ -359,71 +971,279 @@
     },
     {
      "t": "p",
-     "text": "**Other Internet services**"
+     "text": "**Advantages of email**"
     },
     {
      "t": "list",
      "items": [
-      "**Social media:** sharing messages, photos and videos (WhatsApp, Facebook, Instagram, TikTok).",
-      "**Video calls and online meetings:** talking face to face from far away.",
-      "**E-learning:** studying online lessons and notes.",
-      "**E-commerce and mobile money:** buying, selling and sending money online.",
-      "**E-government:** using government services online, such as applying for documents.",
-      "**Cloud storage:** saving files online so you can open them anywhere."
+      "Easy to send and to manage contacts.",
+      "Arrives in seconds anywhere in the world.",
+      "Cheaper than posting letters.",
+      "Reliable: you often get a message if delivery fails.",
+      "Longer messages than SMS.",
+      "You can attach documents, pictures and videos.",
+      "Old messages are easy to find.",
+      "Works on phones and computers.",
+      "Can be formatted with bold, colours and lists.",
+      "Can be sent to many people at once."
+     ]
+    },
+    {
+     "t": "p",
+     "text": "**Disadvantages of email**"
+    },
+    {
+     "t": "list",
+     "items": [
+      "Feelings are hard to show in typed text.",
+      "You need basic computer skills.",
+      "Attachments have size limits (for example about 25 MB).",
+      "Spam fills your inbox.",
+      "Attachments can carry viruses.",
+      "Hackers can try to read mail (phishing).",
+      "Needs Internet and electricity.",
+      "Easy to send to the wrong person by mistake."
+     ]
+    },
+    {
+     "t": "tip",
+     "text": "Spam and scam signs: an unknown sender, 'you have won a prize', a link asking you to click, a request for your password or personal details, and bad spelling. Do not click. Delete or report it."
+    },
+    {
+     "t": "p",
+     "text": "**Social media**"
+    },
+    {
+     "t": "p",
+     "text": "Social media are websites and apps where people send messages, share photos and videos, talk by voice or live video, create content and keep personal profiles. Examples: WhatsApp, Facebook, Instagram, TikTok, YouTube, LinkedIn and X (Twitter)."
+    },
+    {
+     "t": "list",
+     "items": [
+      "**Advantages:** easy and cheap communication; share ideas quickly; groups for study and work; businesses find customers; news spreads quickly.",
+      "**Disadvantages:** time wasting and addiction; cyberbullying; fake news; loss of privacy; harmful content; comparing yourself to others."
+     ]
+    },
+    {
+     "t": "tip",
+     "text": "Follow the age limits and rules of each platform."
+    },
+    {
+     "t": "p",
+     "text": "**Cloud computing and storage**"
+    },
+    {
+     "t": "p",
+     "text": "Cloud computing means using the Internet to store, manage and open data and programs on big remote computers (servers) instead of on your own phone or computer. Examples: Google Drive, OneDrive and Dropbox."
+    },
+    {
+     "t": "diagram",
+     "id": "cloud-storage",
+     "caption": "Files kept in the cloud can be opened from any device."
+    },
+    {
+     "t": "list",
+     "items": [
+      "**Benefits:** open files from any device; data backup if your device breaks; easy sharing by link; work together on one document; saves space on your device.",
+      "**Disadvantages:** needs Internet; free space is limited; if your password is stolen, your files are at risk; depends on the company running the service."
+     ]
+    },
+    {
+     "t": "p",
+     "text": "**E-learning and online education**"
+    },
+    {
+     "t": "p",
+     "text": "E-learning means using electronic technology to learn outside a normal classroom. Online education is e-learning done over the Internet. It uses recorded lessons, notes, quizzes and virtual classes."
+    },
+    {
+     "t": "list",
+     "items": [
+      "**Advantages:** flexible time and pace; learn from any place; saves transport costs; supports blended learning (online plus classroom); can repeat lessons; wide choice of subjects.",
+      "**Disadvantages:** less face-to-face contact; needs stable and costly Internet; needs strong self-motivation; many distractions; practical subjects are harder to learn."
+     ]
+    },
+    {
+     "t": "p",
+     "text": "**Electronic commerce (e-commerce)**"
+    },
+    {
+     "t": "p",
+     "text": "E-commerce is buying and selling goods and services over the Internet. Examples: Jumia, Kupatana, Kikuu, Amazon, eBay and Alibaba. It is often faster, cheaper and more convenient than normal trade."
+    },
+    {
+     "t": "list",
+     "items": [
+      "**Online marketing:** advertising and collecting customer information, for example Google Ads and YouTube adverts.",
+      "**Online auctions:** buyers bid, and the highest bidder pays. Goods are sent by courier such as EMS, DHL or Post Cargo.",
+      "**Online finance:** e-banking, mobile money and online stock trading.",
+      "**Manufacturing:** companies manage supplies and stock electronically."
+     ]
+    },
+    {
+     "t": "list",
+     "items": [
+      "**Advantages:** shop at any time; compare prices easily; wider choice; saves travel time; businesses reach more customers.",
+      "**Disadvantages:** scams and fake sellers; you cannot touch or test goods; delivery delays; payment details can be stolen; needs Internet."
+     ]
+    },
+    {
+     "t": "p",
+     "text": "**Online forums**"
+    },
+    {
+     "t": "p",
+     "text": "An online forum is a place where people discuss a subject by writing messages. You may need to register with an email address. Examples: Quora and SlideShare. They are used for school and social purposes."
+    },
+    {
+     "t": "list",
+     "items": [
+      "**Advantages:** get answers from experts; share ideas; free.",
+      "**Disadvantages:** some answers are wrong; rude people; time wasting."
+     ]
+    },
+    {
+     "t": "p",
+     "text": "**Video conferencing**"
+    },
+    {
+     "t": "p",
+     "text": "Video conferencing lets people in different places meet in real time. Platforms such as Zoom, Google Meet and Microsoft Teams offer screen sharing, file sharing, chat, whiteboards and recording. A teacher can hold a virtual class for 50 students."
+    },
+    {
+     "t": "list",
+     "items": [
+      "**Advantages:** saves travel time and money; meet from anywhere; can record the meeting; share screens.",
+      "**Disadvantages:** needs good Internet; poor sound or video; technical problems; less personal."
+     ]
+    },
+    {
+     "t": "p",
+     "text": "**Internet of Things (IoT)**"
+    },
+    {
+     "t": "p",
+     "text": "IoT is a system of smart devices that connect to the Internet and talk to each other without human help. They have sensors and software to collect and share data. The data is usually stored and processed in the cloud."
+    },
+    {
+     "t": "diagram",
+     "id": "iot-hub",
+     "caption": "Smart devices connected through the Internet."
+    },
+    {
+     "t": "list",
+     "items": [
+      "**Uses:** smart homes (lights, locks, CCTV), smart farming (soil sensors), health (fitness watches), transport (vehicle tracking), smart cities.",
+      "**Advantages:** convenience; saves energy and time; better decisions from real-time data.",
+      "**Disadvantages:** privacy risk; can be hacked; costly; needs constant Internet."
      ]
     }
    ],
    "slides": [
     {
-     "layout": "bullets",
-     "title": "Searching smartly",
-     "bullets": [
-      "Use short, clear keywords",
-      "Use quotation marks for exact phrases",
-      "Check who wrote the page",
-      "Compare more than one source"
-     ],
-     "diagram": "search-flow",
-     "speaker": "Live demo: compare a vague search with a clear keyword search."
-    },
-    {
      "layout": "diagram",
      "title": "Email address",
-     "diagram": "email-address",
      "bullets": [],
+     "diagram": "email-address",
      "speaker": "Ask students to create a sample address and identify user name and domain."
     },
     {
-     "layout": "terms",
+     "layout": "bullets",
      "title": "Parts of an email",
      "bullets": [
       "To: the receiver",
       "Cc: copy, visible to all",
       "Bcc: hidden copy",
-      "Subject: short title",
-      "Attachment: file sent with message"
+      "Subject and attachment"
      ],
-     "diagram": null,
+     "diagram": "cc-bcc",
      "speaker": "Explain Cc and Bcc with a school example, such as a notice to parents."
     },
     {
-     "layout": "diagram",
-     "title": "How email travels",
-     "diagram": "email-flow",
-     "bullets": [],
-     "speaker": "Trace the message from sender to the receiver's inbox."
+     "layout": "bullets",
+     "title": "Email: advantages",
+     "bullets": [
+      "Fast and cheap",
+      "Send files, photos and videos",
+      "Reliable delivery",
+      "Easy to keep and find old messages"
+     ],
+     "diagram": null,
+     "speaker": "Ask: when did email save you time?"
     },
     {
      "layout": "bullets",
-     "title": "Other Internet services",
+     "title": "Email: disadvantages",
      "bullets": [
-      "Social media and video calls",
-      "E-learning and cloud storage",
-      "E-commerce and mobile money",
-      "E-government services"
+      "Spam and scams",
+      "Viruses in attachments",
+      "Attachment size limits",
+      "Needs basic computer skills"
      ],
-     "diagram": "services-hub",
-     "speaker": "Ask for local examples of each service."
+     "diagram": null,
+     "speaker": "Show the signs of a scam email."
+    },
+    {
+     "layout": "bullets",
+     "title": "Social media",
+     "bullets": [
+      "Share messages, photos and videos",
+      "Good for news, groups and business",
+      "Risks: addiction, fake news, bullying",
+      "Protect your privacy settings"
+     ],
+     "diagram": null,
+     "speaker": "Discuss age limits and privacy settings."
+    },
+    {
+     "layout": "diagram",
+     "title": "Cloud storage",
+     "bullets": [],
+     "diagram": "cloud-storage",
+     "speaker": "Demo: upload a file on one device and open it on another."
+    },
+    {
+     "layout": "bullets",
+     "title": "E-learning",
+     "bullets": [
+      "Flexible time and place",
+      "Saves transport cost",
+      "Needs Internet and self-discipline",
+      "Less face-to-face contact"
+     ],
+     "diagram": null,
+     "speaker": "Ask students if they have used any online lessons."
+    },
+    {
+     "layout": "bullets",
+     "title": "E-commerce",
+     "bullets": [
+      "Buying and selling online",
+      "Online marketing, auctions and finance",
+      "Fast and convenient",
+      "Risks: scams and delays"
+     ],
+     "diagram": null,
+     "speaker": "Mention local examples: Jumia, mobile money."
+    },
+    {
+     "layout": "bullets",
+     "title": "Forums and video conferencing",
+     "bullets": [
+      "Forums: discuss in writing",
+      "Video conferencing: meet in real time",
+      "Zoom, Google Meet, Teams",
+      "Need good Internet"
+     ],
+     "diagram": null,
+     "speaker": "Ask: what are good rules for an online class?"
+    },
+    {
+     "layout": "diagram",
+     "title": "Internet of Things",
+     "bullets": [],
+     "diagram": "iot-hub",
+     "speaker": "Give examples from home, farm, hospital and traffic."
     }
    ]
   },
@@ -431,13 +1251,113 @@
    "id": "s5",
    "title": "5. Ethical and responsible use of the Internet",
    "objectives": [
-    "Describe good behaviour online",
-    "Explain the risks of misuse"
+    "Explain digital citizenship, netiquette and cyberbullying",
+    "Explain copyright and privacy",
+    "Use the Internet legally and responsibly"
    ],
    "blocks": [
     {
      "t": "p",
-     "text": "**Ethics** are rules of good behaviour. Using the Internet responsibly protects you and other people."
+     "text": "The Internet is a very useful tool for communication, education, business, entertainment and socialising. With this power comes **responsibility**. Ethical use means respect, fairness and obeying the law. Everything you post becomes part of your **digital footprint**, so make it positive."
+    },
+    {
+     "t": "diagram",
+     "id": "ethics-map",
+     "caption": "Key ethical principles for using the Internet."
+    },
+    {
+     "t": "list",
+     "items": [
+      "**Protect privacy:** keep personal information safe.",
+      "**Be respectful:** use polite language (netiquette).",
+      "**Use reliable sources:** check before you believe or share.",
+      "**Respect intellectual property:** give credit and do not copy.",
+      "**Think before you post:** a post can stay for years."
+     ]
+    },
+    {
+     "t": "p",
+     "text": "**Digital citizenship**"
+    },
+    {
+     "t": "p",
+     "text": "A digital citizen uses the Internet in a safe, respectful and responsible way."
+    },
+    {
+     "t": "list",
+     "items": [
+      "Be kind and polite.",
+      "Protect your passwords.",
+      "Respect other people's rights.",
+      "Report bad behaviour.",
+      "Do not spread rumours.",
+      "Balance screen time with study, rest and family."
+     ]
+    },
+    {
+     "t": "p",
+     "text": "**Netiquette (good manners online)**"
+    },
+    {
+     "t": "list",
+     "items": [
+      "Do not WRITE IN CAPITAL LETTERS (it looks like shouting).",
+      "Greet and thank people.",
+      "Do not use insults or bad language.",
+      "Respect other people's opinions.",
+      "Do not send chain messages or spam.",
+      "Ask permission before posting someone's photo."
+     ]
+    },
+    {
+     "t": "p",
+     "text": "**Copyright and intellectual property**"
+    },
+    {
+     "t": "p",
+     "text": "**Intellectual property rights** protect creations of the mind such as music, books, inventions, pictures and software. **Copyright** stops others from using your work without permission."
+    },
+    {
+     "t": "list",
+     "items": [
+      "Using someone's work without permission is **copyright infringement** (piracy).",
+      "**Fair use** is limited use for study or news with credit to the owner.",
+      "Downloading pirated films, music or software can bring a fine or jail.",
+      "Copying text and calling it yours is **plagiarism**."
+     ]
+    },
+    {
+     "t": "p",
+     "text": "**Cyberbullying**"
+    },
+    {
+     "t": "p",
+     "text": "Cyberbullying is using digital platforms to harm, scare or threaten someone."
+    },
+    {
+     "t": "list",
+     "items": [
+      "**Signs:** the victim is sad or afraid after using a phone; avoids school or friends; stops using the Internet suddenly; has low marks or sleeps poorly.",
+      "**Effects:** stress, fear, low self-esteem and poor school results.",
+      "**What to do:** do not reply; keep proof (screenshots); block the person; tell a teacher or parent; report on the platform."
+     ]
+    },
+    {
+     "t": "p",
+     "text": "**Legal and ethical issues related to Internet use**"
+    },
+    {
+     "t": "list",
+     "items": [
+      "**Online privacy and personal data:** your name, phone number, address and photos must be protected. Tanzania has a Personal Data Protection Act (2022).",
+      "**Cybercrimes Act (2015):** harassment, spreading false information and illegal access to accounts are crimes in Tanzania.",
+      "**Data protection laws** such as the European GDPR show how organisations must handle personal data.",
+      "**Terms of service:** rules of a website or app. Read and follow them."
+     ]
+    },
+    {
+     "t": "p",
+     "text": "**Do and don't**"
     },
     {
      "t": "table",
@@ -447,57 +1367,117 @@
      ],
      "rows": [
       [
-       "Be respectful and polite (netiquette)",
-       "Bully, insult or threaten others (cyberbullying)"
+       "Be respectful and polite",
+       "Bully, insult or threaten others"
       ],
       [
        "Check facts before sharing",
        "Spread false news or rumours"
       ],
       [
-       "Give credit to the writer when you use their work",
-       "Copy other people's work and claim it is yours (plagiarism)"
+       "Give credit to the owner of the work",
+       "Copy and claim it as yours"
       ],
       [
-       "Keep your passwords and personal information private",
+       "Keep passwords and personal information private",
        "Share passwords or private photos"
       ],
       [
-       "Report harmful content to a teacher, parent or the platform",
+       "Report harmful content",
        "Visit or share harmful or illegal content"
       ],
       [
-       "Limit your screen time and balance it with study and rest",
-       "Let the Internet replace sleep, studying or family time"
+       "Check privacy settings on social media",
+       "Accept friend requests from strangers"
+      ],
+      [
+       "Limit your screen time",
+       "Let the Internet replace sleep and study"
       ]
      ]
     },
     {
      "t": "example",
      "title": "Think before you post",
-     "text": "Before sharing a message or photo, ask: Is it true? Is it kind? Would I be happy if my teacher or parent saw it? Can it harm someone?"
+     "text": "Before sharing a message or photo, ask: Is it true? Is it kind? Can it harm someone? Would I be happy if my teacher or parent saw it?"
     },
     {
-     "t": "p",
-     "text": "In Tanzania, harmful acts online such as harassment, spreading false information and illegal access to other people's accounts are punishable under the **Cybercrimes Act** (2015)."
+     "t": "diagram",
+     "id": "responsible-use",
+     "caption": "Four questions before you post."
     },
     {
      "t": "tip",
-     "text": "Remember: what you post online can stay there for a very long time."
+     "text": "What you post online can stay there for a very long time."
     }
    ],
    "slides": [
     {
+     "layout": "diagram",
+     "title": "Ethical use of the Internet",
+     "bullets": [],
+     "diagram": "ethics-map",
+     "speaker": "Take each branch and ask for an example."
+    },
+    {
      "layout": "bullets",
-     "title": "Be a responsible user",
+     "title": "Digital citizenship",
      "bullets": [
-      "Be respectful (netiquette)",
-      "Check facts before sharing",
-      "Respect copyright: give credit",
-      "Protect your personal information"
+      "Safe, respectful, responsible",
+      "Protect passwords and privacy",
+      "Respect other people's rights",
+      "Balance screen time"
      ],
-     "diagram": "responsible-use",
-     "speaker": "Ask students for examples they have seen of good and bad online behaviour."
+     "diagram": null,
+     "speaker": "Ask: what makes a good digital citizen?"
+    },
+    {
+     "layout": "bullets",
+     "title": "Netiquette",
+     "bullets": [
+      "Do not shout in CAPITALS",
+      "Be polite and kind",
+      "Respect opinions",
+      "Ask before posting photos"
+     ],
+     "diagram": null,
+     "speaker": "Show a good and a bad chat message."
+    },
+    {
+     "layout": "bullets",
+     "title": "Copyright and plagiarism",
+     "bullets": [
+      "Creators own their work",
+      "Do not copy without permission",
+      "Give credit to the owner",
+      "Pirated downloads break the law"
+     ],
+     "diagram": null,
+     "speaker": "Explain fair use with a school example."
+    },
+    {
+     "layout": "bullets",
+     "title": "Cyberbullying",
+     "bullets": [
+      "Signs: sadness, fear, avoiding school",
+      "Do not reply; keep proof",
+      "Block and report",
+      "Tell a teacher or parent"
+     ],
+     "diagram": null,
+     "speaker": "Role-play how to help a friend who is being bullied."
+    },
+    {
+     "layout": "bullets",
+     "title": "Laws that protect you",
+     "bullets": [
+      "Cybercrimes Act (2015)",
+      "Personal Data Protection Act (2022)",
+      "Terms of service of apps",
+      "GDPR shows world standards"
+     ],
+     "diagram": null,
+     "speaker": "Keep this simple. Focus on why laws exist."
     },
     {
      "layout": "bullets",
@@ -516,9 +1496,9 @@
      "title": "Chapter summary",
      "bullets": [
       "The Internet is a network of networks using TCP/IP",
-      "The Web is one service on the Internet",
-      "We connect through an ISP: mobile data, Wi-Fi, cable, satellite",
-      "Email, search, social media and e-learning are Internet services",
+      "The Web, email and others are services on the Internet",
+      "We connect through an ISP: Wi-Fi, mobile data, fibre, satellite",
+      "IP, MAC, DNS and client-server make communication work",
       "Use the Internet ethically and responsibly"
      ],
      "diagram": null,
@@ -548,18 +1528,51 @@
     "Wi-Fi"
    ],
    "a": 1,
-   "why": "TCP/IP is the main protocol of the Internet."
+   "why": "TCP/IP is the main protocol of the Internet, created in the 1970s."
   },
   {
-   "q": "Who created the World Wide Web?",
+   "q": "Which was one of the first computer networks, started in 1969?",
    "opts": [
-    "Bill Gates",
-    "Mark Zuckerberg",
-    "Tim Berners-Lee",
-    "Larry Page"
+    "ARPANET",
+    "Facebook",
+    "Gmail",
+    "Zoom"
+   ],
+   "a": 0,
+   "why": "ARPANET began in 1969 and led to the Internet."
+  },
+  {
+   "q": "Which of these is an advantage of using the Internet?",
+   "opts": [
+    "Internet addiction",
+    "Fast communication",
+    "Cyberbullying",
+    "Information overload"
+   ],
+   "a": 1,
+   "why": "Sending messages in seconds is an advantage; the other options are disadvantages."
+  },
+  {
+   "q": "Which of these is a disadvantage of using the Internet?",
+   "opts": [
+    "Online education",
+    "Access to information",
+    "Spread of fake news",
+    "Online shopping"
    ],
    "a": 2,
-   "why": "Tim Berners-Lee created the Web at CERN."
+   "why": "False information spreads easily online."
+  },
+  {
+   "q": "A collection of related web pages connected with hyperlinks is a:",
+   "opts": [
+    "Web server",
+    "Website",
+    "Browser",
+    "Modem"
+   ],
+   "a": 1,
+   "why": "A website is a group of related web pages."
   },
   {
    "q": "Which of these is a web browser?",
@@ -573,48 +1586,114 @@
    "why": "A browser is a program for opening web pages. Google is a search engine and Gmail is an email service."
   },
   {
-   "q": "In the address https://www.school.ac.tz/notes.html, what is the domain name?",
+   "q": "In https://www.tie.go.tz/publications/ICS.pdf, what is the domain name?",
    "opts": [
     "https",
-    "/notes.html",
-    "www.school.ac.tz",
-    "notes"
+    "www.tie.go.tz",
+    "/publications/",
+    "ICS.pdf"
    ],
-   "a": 2,
-   "why": "The domain name is the part that names the website: www.school.ac.tz."
+   "a": 1,
+   "why": "The domain name names the computer: www.tie.go.tz."
+  },
+  {
+   "q": "What does a search engine do first, before you search?",
+   "opts": [
+    "Ranks your emails",
+    "Crawls and indexes web pages",
+    "Prints web pages",
+    "Deletes old websites"
+   ],
+   "a": 1,
+   "why": "Crawlers visit pages and the information is indexed. Ranking happens when you search."
+  },
+  {
+   "q": "Which browser feature saves a website so you can find it easily later?",
+   "opts": [
+    "History",
+    "Bookmark",
+    "Refresh",
+    "Incognito"
+   ],
+   "a": 1,
+   "why": "Bookmarks (favourites) save websites."
   },
   {
    "q": "A company that provides Internet access is called a/an:",
    "opts": [
     "Browser",
     "ISP",
-    "Server room",
+    "Web server",
     "Search engine"
    ],
    "a": 1,
    "why": "ISP means Internet Service Provider."
   },
   {
-   "q": "Which device shares one Internet connection with many devices?",
+   "q": "Which connection sends data as light through thin glass strands?",
    "opts": [
-    "Router",
-    "Keyboard",
-    "Scanner",
-    "Speaker"
+    "Satellite",
+    "Wi-Fi",
+    "Fibre optic",
+    "Mobile data"
    ],
-   "a": 0,
-   "why": "A router shares the connection by cable or Wi-Fi."
+   "a": 2,
+   "why": "Fibre optic cable uses light signals."
   },
   {
-   "q": "Which is NOT a way of connecting to the Internet?",
+   "q": "A modem changes digital signals to analogue signals and back. This is called:",
    "opts": [
-    "Mobile data",
-    "Wi-Fi",
-    "Satellite",
-    "Photocopying"
+    "Encryption and decryption",
+    "Modulation and demodulation",
+    "Browsing and searching",
+    "Uploading and downloading"
    ],
-   "a": 3,
-   "why": "Photocopying is not an Internet connection."
+   "a": 1,
+   "why": "Modem = modulator + demodulator."
+  },
+  {
+   "q": "Which is a valid IP address?",
+   "opts": [
+    "192.168.1.10",
+    "192.168.1.300",
+    "AB:CD:EF",
+    "www.google.com"
+   ],
+   "a": 0,
+   "why": "Each part of an IP address is between 0 and 255."
+  },
+  {
+   "q": "The unique address given to a network card by the manufacturer is the:",
+   "opts": [
+    "IP address",
+    "MAC address",
+    "URL",
+    "Domain name"
+   ],
+   "a": 1,
+   "why": "The MAC address is fixed at the factory."
+  },
+  {
+   "q": "What does DNS do?",
+   "opts": [
+    "Stores your emails",
+    "Turns domain names into IP addresses",
+    "Protects you from viruses",
+    "Makes the Internet faster"
+   ],
+   "a": 1,
+   "why": "DNS works like the Internet's phone book."
+  },
+  {
+   "q": "In the client-server model, the client:",
+   "opts": [
+    "Stores the websites",
+    "Sends requests to the server",
+    "Is always a router",
+    "Gives permanent IP addresses"
+   ],
+   "a": 1,
+   "why": "Clients send requests; servers send responses."
   },
   {
    "q": "In an email, people in the Bcc field:",
@@ -639,6 +1718,39 @@
    "why": "An email address is user name + @ + domain."
   },
   {
+   "q": "Which service uses the Internet to store files on remote servers?",
+   "opts": [
+    "Cloud storage",
+    "Word processing",
+    "Calculator",
+    "Spreadsheet"
+   ],
+   "a": 0,
+   "why": "Google Drive, OneDrive and Dropbox are cloud storage."
+  },
+  {
+   "q": "Buying and selling goods online is called:",
+   "opts": [
+    "E-learning",
+    "E-commerce",
+    "Video conferencing",
+    "Cloud computing"
+   ],
+   "a": 1,
+   "why": "E-commerce means electronic commerce."
+  },
+  {
+   "q": "Smart devices that connect to the Internet and share data with each other are called:",
+   "opts": [
+    "IoT",
+    "DNS",
+    "ISP",
+    "HTML"
+   ],
+   "a": 0,
+   "why": "IoT means Internet of Things."
+  },
+  {
    "q": "Copying another person's work and saying it is yours is called:",
    "opts": [
     "Netiquette",
@@ -647,7 +1759,7 @@
     "Streaming"
    ],
    "a": 1,
-   "why": "Plagiarism is a breach of ethics and copyright."
+   "why": "Plagiarism breaks ethics and copyright."
   },
   {
    "q": "Sending insulting messages to someone online is:",
@@ -659,28 +1771,79 @@
    ],
    "a": 0,
    "why": "Cyberbullying harms others and can be punished by law."
+  },
+  {
+   "q": "What should you do if you receive an email saying you won a prize and asking for your password?",
+   "opts": [
+    "Send your password",
+    "Click the link quickly",
+    "Do not click; delete or report it",
+    "Forward it to all friends"
+   ],
+   "a": 2,
+   "why": "It is a scam (phishing)."
   }
  ],
  "shortQuestions": [
   {
    "q": "Define the Internet.",
-   "a": "A worldwide network of computer networks that allows devices to share information, using common rules such as TCP/IP."
+   "a": "A worldwide network of computer networks that allows devices to share information, using common rules called protocols such as TCP/IP."
+  },
+  {
+   "q": "Outline FOUR key events in the history of the Internet.",
+   "a": "1969 ARPANET; 1970s TCP/IP; 1980s email and DNS; 1990s World Wide Web; 2000s broadband and smartphones; 2010s cloud and streaming; 2020s 5G and IoT (any four)."
+  },
+  {
+   "q": "Give THREE advantages and THREE disadvantages of using the Internet.",
+   "a": "Advantages: fast communication, online education, access to information, online shopping, making money online. Disadvantages: fake information, cyberbullying, viruses and scams, addiction, loss of privacy (any three each)."
   },
   {
    "q": "State TWO differences between the Internet and the World Wide Web.",
    "a": "The Internet is the physical and logical network connecting devices, while the Web is a service that runs on it. The Web is made of web pages opened with a browser, but the Internet also carries email, video calls and other services."
   },
   {
+   "q": "Name the four parts of a URL and give an example.",
+   "a": "Protocol, domain name, path, file name. Example: https://www.tie.go.tz/publications/ICS.pdf."
+  },
+  {
+   "q": "Explain how a search engine works.",
+   "a": "A crawler visits web pages and follows links; the information is indexed in a database; when you search, the engine ranks the matching pages and shows the best first."
+  },
+  {
    "q": "List FOUR ways of connecting to the Internet.",
-   "a": "Mobile data, Wi-Fi, fibre or cable, satellite, hotspot or tethering (any four)."
+   "a": "Wi-Fi, broadband, mobile data, satellite, fibre optic, hotspot (any four)."
+  },
+  {
+   "q": "Explain the difference between an IP address and a MAC address.",
+   "a": "An IP address identifies a device on a network and can change; it has four numbers from 0 to 255. A MAC address is a fixed hardware address given to the network card by the manufacturer."
+  },
+  {
+   "q": "Describe how DNS helps the user of a website.",
+   "a": "DNS changes the domain name the user types, such as google.com, into the IP address of the web server so the page can be found without the user remembering numbers."
   },
   {
    "q": "Explain the difference between Cc and Bcc in an email.",
    "a": "Cc sends a copy and all receivers can see who got it. Bcc sends a copy but the addresses are hidden from the other receivers."
   },
   {
-   "q": "Give THREE rules of responsible Internet use.",
-   "a": "Respect others (netiquette); check facts before sharing; give credit and do not plagiarise; protect passwords and personal information; report harmful content (any three)."
+   "q": "Give TWO signs that an email is a scam.",
+   "a": "It comes from an unknown sender; it says you won a prize; it asks for your password or personal details; it has a suspicious link; it has spelling mistakes (any two)."
+  },
+  {
+   "q": "State TWO advantages and TWO disadvantages of e-learning.",
+   "a": "Advantages: flexible time, learn from any place, saves transport costs. Disadvantages: less face-to-face contact, needs stable Internet, needs self-motivation (any two each)."
+  },
+  {
+   "q": "What is the Internet of Things? Give TWO examples.",
+   "a": "A system of smart devices that connect to the Internet and share data without human help. Examples: smart door lock, CCTV camera, smart bulb, fitness watch, vehicle tracker."
+  },
+  {
+   "q": "Give FOUR rules of responsible Internet use.",
+   "a": "Respect others (netiquette); check facts before sharing; give credit and do not plagiarise; protect passwords and personal information; report harmful content; do not pirate (any four)."
+  },
+  {
+   "q": "What is cyberbullying and what should a victim do?",
+   "a": "Using digital platforms to harm, scare or threaten someone. The victim should not reply, keep proof, block the person, tell a teacher or parent and report on the platform."
   }
  ]
 }
