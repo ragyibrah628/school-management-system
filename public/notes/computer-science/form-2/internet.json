@@ -135,89 +135,212 @@
    "slides": [
     {
      "layout": "bullets",
-     "title": "What is the Internet?",
+     "title": "Scenario: learning online",
      "bullets": [
-      "A worldwide network of networks",
-      "Joins millions of computers, phones and other devices",
-      "Nobody owns the whole Internet",
-      "Devices follow the same rules (protocols)"
+      "Mpambalyoto's school closes for some days, but he can still study.",
+      "Websites and apps teach him mathematics, history and languages at any time and from anywhere.",
+      "He also watches tutorials, shares his work and gets feedback from people around the world.",
+      "Studying through the Internet like this is called online learning."
      ],
-     "diagram": "network-of-networks",
-     "speaker": "Ask: Which devices at home or school can connect to the Internet? Use Mpambalyoto's online learning story as an opening."
+     "diagram": null,
+     "speaker": "Explain each point with a simple local example and ask students for their own examples."
+    },
+    {
+     "layout": "bullets",
+     "title": "Meaning of the Internet (1/2)",
+     "bullets": [
+      "The Internet is a worldwide system of computer networks.",
+      "It joins millions of computers, phones and other devices so they can talk to each other and share data.",
+      "No single person or country owns it.",
+      "Devices understand each other because they follow the same rules, called protocols."
+     ],
+     "diagram": null,
+     "speaker": "Explain each point with a simple local example and ask students for their own examples."
+    },
+    {
+     "layout": "bullets",
+     "title": "Meaning of the Internet (2/2)",
+     "bullets": [
+      "A protocol is a set of rules that controls how devices send and receive data."
+     ],
+     "diagram": null,
+     "speaker": "Explain each point with a simple local example and ask students for their own examples."
     },
     {
      "layout": "diagram",
-     "title": "History of the Internet",
+     "title": "The Internet joins many smaller networks (home, school, business and mobile networks) into one big network",
+     "bullets": [],
+     "diagram": "network-of-networks",
+     "speaker": "The Internet joins many smaller networks (home, school, business and mobile networks) into one big network."
+    },
+    {
+     "layout": "bullets",
+     "title": "Remember: Meaning of the Internet",
+     "bullets": [
+      "Think of the Internet as a road system.",
+      "Each network is a road, and the protocol is the traffic law that every vehicle must follow."
+     ],
+     "diagram": null,
+     "speaker": "Explain each point with a simple local example and ask students for their own examples."
+    },
+    {
+     "layout": "bullets",
+     "title": "Historical background of the Internet",
+     "bullets": [
+      "The Internet has grown step by step from 1969 up to today."
+     ],
+     "diagram": null,
+     "speaker": "Explain each point with a simple local example and ask students for their own examples."
+    },
+    {
+     "layout": "diagram",
+     "title": "Internet evolution timeline",
      "bullets": [],
      "diagram": "timeline",
      "speaker": "Stress 1969 ARPANET, 1970s TCP/IP, 1990s World Wide Web, 2020s 5G and IoT."
     },
     {
      "layout": "bullets",
-     "title": "Why the Internet is important",
+     "title": "Historical background of the Internet (1/2)",
      "bullets": [
-      "Connects people across the world",
-      "Supports learning, business and relationships",
-      "Helps people and nations to develop",
-      "Instant sharing of information"
+      "1969: ARPANET, one of the first computer networks, was started in the USA for universities and the military.",
+      "1970s: TCP/IP, the basic rules that let computers talk to each other, were created.",
+      "1980s: Email and the Domain Name System (DNS) appeared. DNS made websites easier to find."
      ],
      "diagram": null,
-     "speaker": "Ask students how the Internet helped them this month."
+     "speaker": "Explain each point with a simple local example and ask students for their own examples."
     },
     {
      "layout": "bullets",
-     "title": "Advantages (1)",
+     "title": "Historical background of the Internet (2/2)",
      "bullets": [
-      "Fast communication",
-      "Online education",
-      "Access to information",
-      "Online shopping and mobile money"
+      "1990s: The World Wide Web arrived. Many companies built websites (the dot-com boom).",
+      "2000s: Faster broadband, smartphones and social media spread quickly.",
+      "2010s: Cloud storage and video streaming became common.",
+      "2020s: 5G and smart devices (Internet of Things) make the Internet part of everyday life."
      ],
      "diagram": null,
-     "speaker": "Let students add examples from their own life."
+     "speaker": "Explain each point with a simple local example and ask students for their own examples."
     },
     {
      "layout": "bullets",
-     "title": "Advantages (2)",
+     "title": "Importance of the Internet",
      "bullets": [
-      "Making money online",
-      "Better healthcare access",
-      "Personal development",
-      "Entertainment and news"
+      "The Internet connects people across the world so they can communicate and share information instantly.",
+      "It supports learning, business and relationships, and it helps people, institutions and nations to develop."
      ],
      "diagram": null,
-     "speaker": "Ask: which of these have you used?"
+     "speaker": "Explain each point with a simple local example and ask students for their own examples."
     },
     {
      "layout": "bullets",
-     "title": "Disadvantages (1)",
+     "title": "Advantages of using the Internet (1/4)",
      "bullets": [
-      "Information overload",
-      "Internet addiction",
-      "Low self-esteem",
-      "Fake information"
+      "Fast communication: send messages, photos and videos in seconds.",
+      "Online education: study lessons, notes and videos at any time.",
+      "Access to information: find answers on almost any subject.",
+      "Online shopping: buy goods without travelling to the shop."
      ],
      "diagram": null,
-     "speaker": "Discuss how many hours students spend online each day."
+     "speaker": "Explain each point with a simple local example and ask students for their own examples."
     },
     {
      "layout": "bullets",
-     "title": "Disadvantages (2)",
+     "title": "Advantages of using the Internet (2/4)",
      "bullets": [
-      "Cyberbullying",
-      "Viruses and scams",
-      "Loss of privacy",
-      "Costs and health problems"
+      "Making money online: sell products and do online jobs (freelancing).",
+      "Better healthcare access: read health tips and talk to health workers from far away.",
+      "Personal development: learn new skills, such as sewing, coding or farming."
      ],
      "diagram": null,
-     "speaker": "Link to the last section on responsible use."
+     "speaker": "Explain each point with a simple local example and ask students for their own examples."
+    },
+    {
+     "layout": "bullets",
+     "title": "Advantages of using the Internet (3/4)",
+     "bullets": [
+      "Improves thinking skills: research, puzzles and educational games sharpen the mind.",
+      "Entertainment: music, films, games and sport.",
+      "Online banking and mobile money: pay bills and send money quickly.",
+      "Government services: apply for documents and get notices online."
+     ],
+     "diagram": null,
+     "speaker": "Explain each point with a simple local example and ask students for their own examples."
+    },
+    {
+     "layout": "bullets",
+     "title": "Advantages of using the Internet (4/4)",
+     "bullets": [
+      "Social contact: keep in touch with family and friends far away.",
+      "News and weather: know what is happening around the world.",
+      "Cheaper and faster than letters: no stamps, no waiting for post.",
+      "Cloud storage: keep your files safe and open them anywhere."
+     ],
+     "diagram": null,
+     "speaker": "Explain each point with a simple local example and ask students for their own examples."
+    },
+    {
+     "layout": "bullets",
+     "title": "Disadvantages of using the Internet (1/4)",
+     "bullets": [
+      "Information overload: too much information can confuse you.",
+      "Internet addiction: wasting hours on games and social media.",
+      "Low self-esteem: comparing yourself to other people's perfect photos.",
+      "Wrong or fake information: not everything online is true."
+     ],
+     "diagram": null,
+     "speaker": "Explain each point with a simple local example and ask students for their own examples."
+    },
+    {
+     "layout": "bullets",
+     "title": "Disadvantages of using the Internet (2/4)",
+     "bullets": [
+      "Cyberbullying: people can insult or threaten others online.",
+      "Viruses and malware: harmful programs can damage your device.",
+      "Scams and fraud: criminals trick people to steal money.",
+      "Loss of privacy: personal data can be collected or stolen.",
+      "Harmful content: violent or adult material can reach children."
+     ],
+     "diagram": null,
+     "speaker": "Explain each point with a simple local example and ask students for their own examples."
+    },
+    {
+     "layout": "bullets",
+     "title": "Disadvantages of using the Internet (3/4)",
+     "bullets": [
+      "Cheating in schoolwork: copying instead of learning.",
+      "Health problems: eye strain, poor sleep and lack of exercise.",
+      "Less face-to-face contact: people may talk less with family.",
+      "Cost: data bundles and devices can be expensive.",
+      "Needs electricity and network: it does not work everywhere."
+     ],
+     "diagram": null,
+     "speaker": "Explain each point with a simple local example and ask students for their own examples."
+    },
+    {
+     "layout": "bullets",
+     "title": "Disadvantages of using the Internet (4/4)",
+     "bullets": [
+      "Job losses: some work is now done by online systems."
+     ],
+     "diagram": null,
+     "speaker": "Explain each point with a simple local example and ask students for their own examples."
     },
     {
      "layout": "diagram",
-     "title": "Pros and cons",
+     "title": "Advantages and disadvantages of the Internet at a glance",
      "bullets": [],
      "diagram": "pros-cons",
      "speaker": "Ask students to pick one advantage and one disadvantage and explain it in two sentences."
+    },
+    {
+     "layout": "bullets",
+     "title": "Remember: Disadvantages of using the Internet",
+     "bullets": [
+      "Exam tip: give at least three advantages and three disadvantages, and explain one of each in 2 or 3 sentences."
+     ],
+     "diagram": null,
+     "speaker": "Explain each point with a simple local example and ask students for their own examples."
     }
    ]
   },
@@ -446,80 +569,240 @@
    ],
    "slides": [
     {
-     "layout": "terms",
-     "title": "Key terms (1)",
+     "layout": "bullets",
+     "title": "Basic Internet related concepts",
      "bullets": [
-      "WWW: linked web pages on the Internet",
-      "Web page: one document on the Web",
-      "Website: group of related web pages",
-      "Home page: first page of a website"
+      "To use the Internet well you must know its main terms.",
+      "Learn them one by one."
      ],
      "diagram": null,
-     "speaker": "Open the school or TIE website and point to the home page."
+     "speaker": "Explain each point with a simple local example and ask students for their own examples."
     },
     {
      "layout": "terms",
-     "title": "Key terms (2)",
+     "title": "Basic Internet related concepts (1/3)",
      "bullets": [
-      "Web server: stores websites",
-      "Hyperlink: click to go to another page",
-      "Hypertext: text with hyperlinks",
-      "URL: full address of a web page"
+      "World Wide Web (WWW): Also called the Web. A system of linked documents (web pages) that you open through the Internet. The pages are written in HTML and can have text, pictures, sound and video.",
+      "Web page: One hypertext document on the Web. It is opened with a browser. It can contain text, pictures, audio, video and links."
      ],
      "diagram": null,
-     "speaker": "Move the mouse over a link so students see the pointer change to a hand."
+     "speaker": "Explain each point with a simple local example and ask students for their own examples."
+    },
+    {
+     "layout": "terms",
+     "title": "Basic Internet related concepts (2/3)",
+     "bullets": [
+      "Website: A group of related web pages connected by links, for example a school website. The first page is the home page.",
+      "Home page: The opening page of a website. Every website has one.",
+      "Web server: A powerful computer that stores websites and sends the page you ask for."
+     ],
+     "diagram": null,
+     "speaker": "Explain each point with a simple local example and ask students for their own examples."
+    },
+    {
+     "layout": "terms",
+     "title": "Basic Internet related concepts (3/3)",
+     "bullets": [
+      "Hyperlink: A link that takes you to another page when you click it. The mouse pointer changes from an arrow to a pointing hand.",
+      "Hypertext: Text that contains hyperlinks to other documents.",
+      "URL (Uniform Resource Locator): The full address of a web resource."
+     ],
+     "diagram": null,
+     "speaker": "Explain each point with a simple local example and ask students for their own examples."
+    },
+    {
+     "layout": "bullets",
+     "title": "Basic Internet related concepts",
+     "bullets": [
+      "The Internet and the Web are not the same.",
+      "The Internet is the big network of connected devices.",
+      "The Web is one service that runs on it.",
+      "Email and video calls also use the Internet but are not part of the Web."
+     ],
+     "diagram": null,
+     "speaker": "Explain each point with a simple local example and ask students for their own examples."
     },
     {
      "layout": "diagram",
-     "title": "Internet vs World Wide Web",
+     "title": "The Web is one part of the Internet",
      "bullets": [],
      "diagram": "internet-vs-web",
      "speaker": "Common exam question. The Web is one service on the Internet; email and video calls are other services."
     },
     {
      "layout": "diagram",
-     "title": "Parts of a URL",
+     "title": "A URL tells the browser how, where and what to open",
      "bullets": [],
      "diagram": "url-parts",
      "speaker": "Break https://www.tie.go.tz/publications/ICS.pdf into protocol, domain, path and file name."
     },
     {
+     "layout": "bullets",
+     "title": "Parts of a URL",
+     "bullets": [
+      "Example: https://www.tie.go.tz/publications/ICS.pdf",
+      "Protocol: https, the rule used to transfer the file.",
+      "Domain name: www.tie.go.tz, the name of the computer where the file is.",
+      "Path: /publications/, the folder on that computer.",
+      "File name: ICS.pdf, the exact file."
+     ],
+     "diagram": null,
+     "speaker": "Break https://www.tie.go.tz/publications/ICS.pdf into protocol, domain, path and file name."
+    },
+    {
+     "layout": "bullets",
+     "title": "Web browser",
+     "bullets": [
+      "A web browser is a program used to find, open and view pages on the World Wide Web.",
+      "Examples: Google Chrome, Mozilla Firefox, Microsoft Edge, Safari and Opera."
+     ],
+     "diagram": null,
+     "speaker": "Ask students to point to each part on their own device or the smart board."
+    },
+    {
      "layout": "diagram",
-     "title": "Parts of a web browser",
+     "title": "Some features of a web browser",
      "bullets": [],
      "diagram": "browser-parts",
      "speaker": "Ask students to point to each part on their own device or the smart board."
     },
     {
-     "layout": "bullets",
-     "title": "Browser features",
+     "layout": "terms",
+     "title": "Web browser (1/3)",
      "bullets": [
-      "Address bar, tabs, back and forward",
-      "Refresh, bookmarks, history",
-      "Download manager and settings",
-      "Private (incognito) mode"
+      "Address bar: Type a website address (URL) or search words.",
+      "Back and forward buttons: Go to pages you visited before or return to newer ones.",
+      "Refresh / reload: Load the page again if it did not open well or has changed."
      ],
      "diagram": null,
-     "speaker": "Demonstrate opening a private window and checking that history is not saved."
+     "speaker": "Ask students to point to each part on their own device or the smart board."
+    },
+    {
+     "layout": "terms",
+     "title": "Web browser (2/3)",
+     "bullets": [
+      "Tabs: Open many websites in one window.",
+      "Bookmarks / favourites: Save a website so you can find it easily later.",
+      "History: A list of pages you visited before."
+     ],
+     "diagram": null,
+     "speaker": "Ask students to point to each part on their own device or the smart board."
+    },
+    {
+     "layout": "terms",
+     "title": "Web browser (3/3)",
+     "bullets": [
+      "Download manager: Shows files you downloaded.",
+      "Settings menu: Change privacy, appearance and extensions.",
+      "Private / incognito mode: Browse without saving history, passwords or cookies on that device."
+     ],
+     "diagram": null,
+     "speaker": "Ask students to point to each part on their own device or the smart board."
+    },
+    {
+     "layout": "bullets",
+     "title": "Remember: Web browser",
+     "bullets": [
+      "Private mode hides your history only on your device.",
+      "Your ISP, school or website can still see what you do."
+     ],
+     "diagram": null,
+     "speaker": "Ask students to point to each part on their own device or the smart board."
+    },
+    {
+     "layout": "bullets",
+     "title": "Search engines",
+     "bullets": [
+      "A search engine is a program that searches the Web for the words (keywords) you type.",
+      "The results are shown as a list, called hits.",
+      "Examples: Google, Bing, Yahoo and MSN."
+     ],
+     "diagram": null,
+     "speaker": "Explain each point with a simple local example and ask students for their own examples."
     },
     {
      "layout": "diagram",
-     "title": "How a search engine works",
+     "title": "A search engine crawls, indexes and ranks pages",
      "bullets": [],
      "diagram": "search-engine-work",
      "speaker": "Crawling, indexing, ranking. Compare a spider with a librarian who builds a catalogue."
     },
     {
      "layout": "bullets",
-     "title": "Searching smartly",
+     "title": "How a search engine works",
      "bullets": [
-      "Use short, clear keywords",
-      "Use quotation marks for exact phrases",
-      "Use AND, OR, NOT",
-      "Choose trusted websites (.go.tz, .ac.tz, .org)"
+      "Crawling: a program called a spider or crawler visits pages and follows their links.",
+      "Indexing: the information found is sorted and stored in a very large database.",
+      "Ranking: when you search, the best matching pages are placed first."
      ],
+     "diagram": null,
+     "speaker": "Crawling, indexing, ranking. Compare a spider with a librarian who builds a catalogue."
+    },
+    {
+     "layout": "bullets",
+     "title": "How to search well (1/2)",
+     "bullets": [
+      "Break your topic into short keywords, for example importance of the Internet.",
+      "Use quotation marks for an exact phrase: \"Importance of the Internet\".",
+      "Use AND to find both words, OR to find either, and NOT to leave a word out.",
+      "Read the titles and short descriptions before you click."
+     ],
+     "diagram": null,
+     "speaker": "Explain each point with a simple local example and ask students for their own examples."
+    },
+    {
+     "layout": "bullets",
+     "title": "How to search well (2/2)",
+     "bullets": [
+      "Use the tabs Images, Videos, Maps, News and Books to find other kinds of results.",
+      "Prefer trusted websites ending in .go.tz, .ac.tz, .edu, .gov or .org.",
+      "Avoid personal blogs that give no proof or references.",
+      "Compare two or three sources before you believe a fact."
+     ],
+     "diagram": null,
+     "speaker": "Explain each point with a simple local example and ask students for their own examples."
+    },
+    {
+     "layout": "diagram",
+     "title": "Type keywords, read the results, check the source",
+     "bullets": [],
      "diagram": "search-flow",
-     "speaker": "Live demo: compare a vague search with a clear keyword search."
+     "speaker": "Type keywords, read the results, check the source."
+    },
+    {
+     "layout": "bullets",
+     "title": "How to search well",
+     "bullets": [
+      "Document formats you may find: PDF (.pdf), Word (.doc, .docx), PowerPoint (.ppt, .pptx) and Excel (.xls, .xlsx)."
+     ],
+     "diagram": null,
+     "speaker": "Explain each point with a simple local example and ask students for their own examples."
+    },
+    {
+     "layout": "bullets",
+     "title": "Advantages of search engines",
+     "bullets": [
+      "Find answers in seconds.",
+      "Free to use.",
+      "Give text, pictures, maps and videos in one place.",
+      "Help with homework and research.",
+      "Available all day and night."
+     ],
+     "diagram": null,
+     "speaker": "Explain each point with a simple local example and ask students for their own examples."
+    },
+    {
+     "layout": "bullets",
+     "title": "Disadvantages of search engines",
+     "bullets": [
+      "Some results are wrong or out of date.",
+      "Adverts may appear at the top.",
+      "Harmful websites can appear in results.",
+      "Too many results can confuse you.",
+      "Your searches may be recorded."
+     ],
+     "diagram": null,
+     "speaker": "Explain each point with a simple local example and ask students for their own examples."
     }
    ]
   },
@@ -921,75 +1204,427 @@
    ],
    "slides": [
     {
+     "layout": "bullets",
+     "title": "Internet connectivity",
+     "bullets": [
+      "Internet connectivity means how a device such as a phone, computer or tablet is connected to the Internet.",
+      "Some methods use cables, others use wireless signals.",
+      "The method you use depends on your place, the technology available and cost."
+     ],
+     "diagram": null,
+     "speaker": "Explain each point with a simple local example and ask students for their own examples."
+    },
+    {
      "layout": "diagram",
-     "title": "Ways of connecting",
+     "title": "Wired and wireless ways of connecting",
      "bullets": [],
      "diagram": "connection-types",
      "speaker": "Ask students which one they use most and why."
     },
     {
      "layout": "bullets",
-     "title": "Wi-Fi and mobile data",
+     "title": "Wi-Fi",
      "bullets": [
-      "Wi-Fi: no cables, limited range",
-      "Mobile data: works where there is signal",
-      "Both can be shared as a hotspot",
-      "Bundles and weak signal are limits"
+      "Wi-Fi is wireless technology that connects your phone, tablet or computer to the Internet without cables.",
+      "It uses radio signals from a router to your device, and works only within the signal range.",
+      "You find Wi-Fi at home, school, cafes and libraries."
      ],
      "diagram": null,
      "speaker": "Compare the school Wi-Fi with mobile data."
     },
     {
      "layout": "bullets",
-     "title": "Broadband, fibre and satellite",
+     "title": "Wi-Fi: Advantages",
      "bullets": [
-      "Broadband: fast, always on",
-      "Fibre: light signals, very fast",
-      "Satellite: reaches remote places",
-      "Cost and weather can be problems"
+      "No cables, many devices can connect, easy to move around.",
+      "Cheap to use once the router is installed.",
+      "Fast enough for video and downloads.",
+      "Easy to share with visitors."
      ],
-     "diagram": "satellite-net",
+     "diagram": null,
+     "speaker": "Explain each point with a simple local example and ask students for their own examples."
+    },
+    {
+     "layout": "bullets",
+     "title": "Wi-Fi: Disadvantages",
+     "bullets": [
+      "Signal weakens with distance and walls.",
+      "Can be hacked if the password is weak.",
+      "Public Wi-Fi is risky.",
+      "Needs electricity for the router.",
+      "Speed drops when many people connect.",
+      "Stops working when the router or power fails."
+     ],
+     "diagram": null,
+     "speaker": "Explain each point with a simple local example and ask students for their own examples."
+    },
+    {
+     "layout": "bullets",
+     "title": "Broadband",
+     "bullets": [
+      "Broadband is a high-speed Internet connection that is always on and much faster than old dial-up.",
+      "It can use fibre, cable, radio or satellite to bring the Internet to homes and institutions."
+     ],
+     "diagram": null,
      "speaker": "Which one would a remote village use?"
     },
     {
      "layout": "bullets",
-     "title": "What you need to get online",
+     "title": "Broadband: Advantages",
      "bullets": [
-      "A device (computer or phone)",
-      "A modem or router",
-      "An ISP",
-      "A browser and email program"
+      "Fast, always connected, good for video calls and streaming.",
+      "Many devices can use it at the same time.",
+      "Good for online lessons.",
+      "Does not block phone calls like old dial-up."
      ],
      "diagram": null,
-     "speaker": "Show a real router or modem if available."
+     "speaker": "Explain each point with a simple local example and ask students for their own examples."
+    },
+    {
+     "layout": "bullets",
+     "title": "Broadband: Disadvantages",
+     "bullets": [
+      "Can be costly.",
+      "Not available in all areas.",
+      "Needs a modem or router.",
+      "Monthly fee to pay.",
+      "Poor service in some rural areas."
+     ],
+     "diagram": null,
+     "speaker": "Explain each point with a simple local example and ask students for their own examples."
+    },
+    {
+     "layout": "bullets",
+     "title": "Mobile data",
+     "bullets": [
+      "Mobile data uses cellular networks (3G, 4G or 5G) to connect phones and tablets.",
+      "You can switch it on or off in the quick settings of your phone."
+     ],
+     "diagram": null,
+     "speaker": "Compare the school Wi-Fi with mobile data."
+    },
+    {
+     "layout": "bullets",
+     "title": "Mobile data: Advantages",
+     "bullets": [
+      "Works almost anywhere there is a signal.",
+      "Easy to start with a SIM card.",
+      "You can share it as a hotspot.",
+      "Portable: you carry it in your pocket.",
+      "Uses a phone you already have.",
+      "No cables needed."
+     ],
+     "diagram": null,
+     "speaker": "Explain each point with a simple local example and ask students for their own examples."
+    },
+    {
+     "layout": "bullets",
+     "title": "Mobile data: Disadvantages",
+     "bullets": [
+      "Bundles finish quickly.",
+      "Speed can drop in crowded or remote places.",
+      "Costly for large downloads.",
+      "Drains the phone battery faster.",
+      "Needs a good signal."
+     ],
+     "diagram": null,
+     "speaker": "Explain each point with a simple local example and ask students for their own examples."
+    },
+    {
+     "layout": "bullets",
+     "title": "Satellite Internet",
+     "bullets": [
+      "Satellite Internet uses dishes on the ground and satellites in space.",
+      "It brings the Internet to remote areas, ships and places without cables."
+     ],
+     "diagram": null,
+     "speaker": "Explain each point with a simple local example and ask students for their own examples."
     },
     {
      "layout": "diagram",
-     "title": "The modem",
+     "title": "Devices connected through satellite Internet",
+     "bullets": [],
+     "diagram": "satellite-net",
+     "speaker": "Devices connected through satellite Internet."
+    },
+    {
+     "layout": "bullets",
+     "title": "Satellite Internet: Advantages",
+     "bullets": [
+      "Reaches remote areas.",
+      "Works where there are no cables.",
+      "Good for ships, farms and remote schools.",
+      "Quick to set up in new places."
+     ],
+     "diagram": null,
+     "speaker": "Explain each point with a simple local example and ask students for their own examples."
+    },
+    {
+     "layout": "bullets",
+     "title": "Satellite Internet: Disadvantages",
+     "bullets": [
+      "Expensive equipment and bundles.",
+      "Weather such as heavy rain can disturb the signal.",
+      "Slight delay (latency).",
+      "The dish needs a clear view of the sky."
+     ],
+     "diagram": null,
+     "speaker": "Explain each point with a simple local example and ask students for their own examples."
+    },
+    {
+     "layout": "bullets",
+     "title": "Fibre optic connection",
+     "bullets": [
+      "Fibre optic cable sends light signals through thin strands of glass or plastic.",
+      "It gives very high speed and is more reliable than copper cables."
+     ],
+     "diagram": null,
+     "speaker": "Explain each point with a simple local example and ask students for their own examples."
+    },
+    {
+     "layout": "bullets",
+     "title": "Fibre optic connection: Advantages",
+     "bullets": [
+      "Very fast.",
+      "Stable.",
+      "Can carry a lot of data.",
+      "Not disturbed by electrical interference.",
+      "Good for many users at the same time."
+     ],
+     "diagram": null,
+     "speaker": "Explain each point with a simple local example and ask students for their own examples."
+    },
+    {
+     "layout": "bullets",
+     "title": "Fibre optic connection: Disadvantages",
+     "bullets": [
+      "Installation is costly.",
+      "Cables can break.",
+      "Not yet available in many villages.",
+      "Needs trained technicians.",
+      "Repairs are costly."
+     ],
+     "diagram": null,
+     "speaker": "Explain each point with a simple local example and ask students for their own examples."
+    },
+    {
+     "layout": "bullets",
+     "title": "Internet Service Provider (ISP)",
+     "bullets": [
+      "An ISP is a company that gives you Internet access and related services.",
+      "In Tanzania, mobile network companies and fibre companies work as ISPs."
+     ],
+     "diagram": null,
+     "speaker": "Explain each point with a simple local example and ask students for their own examples."
+    },
+    {
+     "layout": "bullets",
+     "title": "Basic requirements for accessing the Internet",
+     "bullets": [
+      "A computer or mobile device.",
+      "A modem or router (wired or wireless).",
+      "An Internet Service Provider (ISP).",
+      "Software such as a web browser and an email program."
+     ],
+     "diagram": null,
+     "speaker": "Explain each point with a simple local example and ask students for their own examples."
+    },
+    {
+     "layout": "bullets",
+     "title": "Modem",
+     "bullets": [
+      "A modem is a device with two jobs: modulation (changing digital signals into analogue signals to travel on a telephone line) and demodulation (changing analogue signals back into digital signals).",
+      "The word modem comes from modulation + demodulation."
+     ],
+     "diagram": null,
+     "speaker": "Mo + dem = modulation + demodulation."
+    },
+    {
+     "layout": "diagram",
+     "title": "A modem changes digital data to analogue signals and back",
      "bullets": [],
      "diagram": "modem-flow",
      "speaker": "Mo + dem = modulation + demodulation."
     },
     {
+     "layout": "bullets",
+     "title": "Router",
+     "bullets": [
+      "A router shares one Internet connection with many devices, by cable or by Wi-Fi.",
+      "At home, the modem and router are often one box."
+     ],
+     "diagram": null,
+     "speaker": "Explain each point with a simple local example and ask students for their own examples."
+    },
+    {
+     "layout": "bullets",
+     "title": "Remember: Router",
+     "bullets": [
+      "To set up a modem: log in at its IP address (for example 192.168.1.1), change the Wi-Fi name and password, and choose strong security such as WPA3 or WPA2.",
+      "Never keep the default password."
+     ],
+     "diagram": null,
+     "speaker": "Explain each point with a simple local example and ask students for their own examples."
+    },
+    {
+     "layout": "bullets",
+     "title": "Hypertext Transfer Protocol (HTTP)",
+     "bullets": [
+      "HTTP is the protocol that controls how web pages are sent between servers and browsers.",
+      "HTTPS is the secure version: data is encrypted.",
+      "Look for the padlock in the address bar before you type a password or pay."
+     ],
+     "diagram": null,
+     "speaker": "Explain each point with a simple local example and ask students for their own examples."
+    },
+    {
+     "layout": "bullets",
+     "title": "Protocol",
+     "bullets": [
+      "A protocol is a set of rules for communication between computers.",
+      "Both computers must speak the same 'language'."
+     ],
+     "diagram": null,
+     "speaker": "Explain each point with a simple local example and ask students for their own examples."
+    },
+    {
+     "layout": "bullets",
+     "title": "Hypertext Markup Language (HTML)",
+     "bullets": [
+      "HTML is the language used to create web pages.",
+      "It marks which part is a heading, a paragraph, a picture or a link."
+     ],
+     "diagram": null,
+     "speaker": "Explain each point with a simple local example and ask students for their own examples."
+    },
+    {
      "layout": "diagram",
-     "title": "IP and MAC address",
+     "title": "IP address and MAC address",
      "bullets": [],
      "diagram": "ip-mac",
      "speaker": "MAC is who the device is; IP is where it is on the network."
     },
     {
+     "layout": "bullets",
+     "title": "IP address",
+     "bullets": [
+      "An Internet Protocol (IP) address is a number that identifies a device on a network.",
+      "It has four parts, like W.X.Y.Z, and each part goes from 0 to 255.",
+      "Examples: 192.168.5.250 and 10.0.0.20."
+     ],
+     "diagram": null,
+     "speaker": "Explain each point with a simple local example and ask students for their own examples."
+    },
+    {
+     "layout": "bullets",
+     "title": "MAC address",
+     "bullets": [
+      "Every Network Interface Card (NIC) has a unique Media Access Control (MAC) address given at the factory.",
+      "It has six pairs of characters, for example 01:10:11:02:36:84.",
+      "It is like a student's school ID: two students may have the same name, but their ID numbers are different."
+     ],
+     "diagram": null,
+     "speaker": "MAC is who the device is; IP is where it is on the network."
+    },
+    {
+     "layout": "terms",
+     "title": "MAC address (1/2)",
+     "bullets": [
+      "Meaning | Network address of a device | Hardware address of the network card",
+      "Given by | Network or ISP | Manufacturer",
+      "Can change? | Yes | Normally no"
+     ],
+     "diagram": null,
+     "speaker": "MAC is who the device is; IP is where it is on the network."
+    },
+    {
+     "layout": "terms",
+     "title": "MAC address (2/2)",
+     "bullets": [
+      "Example | 192.168.1.10 | 00:1A:2B:3C:4D:5E"
+     ],
+     "diagram": null,
+     "speaker": "MAC is who the device is; IP is where it is on the network."
+    },
+    {
+     "layout": "bullets",
+     "title": "Remember: MAC address",
+     "bullets": [
+      "On Windows, type ipconfig /all in Command Prompt to see your MAC address (Physical Address).",
+      "Type ping www.google.com to see the IP address of a website."
+     ],
+     "diagram": null,
+     "speaker": "MAC is who the device is; IP is where it is on the network."
+    },
+    {
+     "layout": "bullets",
+     "title": "Domain Name System (DNS)",
+     "bullets": [
+      "DNS works like the Internet's phone book.",
+      "People remember names like google.com, but computers use numbers like 74.125.68.102.",
+      "DNS changes the name into the correct IP address so the website can open."
+     ],
+     "diagram": null,
+     "speaker": "Explain each point with a simple local example and ask students for their own examples."
+    },
+    {
      "layout": "diagram",
-     "title": "DNS: the Internet phone book",
+     "title": "How DNS finds a website",
      "bullets": [],
      "diagram": "dns-flow",
      "speaker": "Trace the three steps in the picture."
     },
     {
+     "layout": "bullets",
+     "title": "Client-server communication",
+     "bullets": [
+      "In a client-server network, clients (phones, laptops, apps) send requests, and servers (powerful computers) process them and send back responses."
+     ],
+     "diagram": null,
+     "speaker": "Explain each point with a simple local example and ask students for their own examples."
+    },
+    {
      "layout": "diagram",
-     "title": "Client and server",
+     "title": "Clients send requests and the server responds",
      "bullets": [],
      "diagram": "client-server",
      "speaker": "Request and response. Compare with ordering food in a restaurant."
+    },
+    {
+     "layout": "bullets",
+     "title": "Public Wi-Fi: benefits and drawbacks: Benefits",
+     "bullets": [
+      "Free or cheap Internet in public places.",
+      "Useful when you have no data bundle.",
+      "Saves your mobile data.",
+      "Easy to find in schools, cafes and libraries."
+     ],
+     "diagram": null,
+     "speaker": "Explain each point with a simple local example and ask students for their own examples."
+    },
+    {
+     "layout": "bullets",
+     "title": "Public Wi-Fi: benefits and drawbacks: Drawbacks",
+     "bullets": [
+      "Other people may spy on your data.",
+      "Fake Wi-Fi names can trick you.",
+      "Speed is slow when many people connect.",
+      "Hackers can attack open networks."
+     ],
+     "diagram": null,
+     "speaker": "Explain each point with a simple local example and ask students for their own examples."
+    },
+    {
+     "layout": "bullets",
+     "title": "Public Wi-Fi: benefits and drawbacks: Safety tips",
+     "bullets": [
+      "Avoid banking and passwords on public Wi-Fi.",
+      "Use HTTPS or a VPN.",
+      "Turn off auto-connect.",
+      "Forget the network when you finish."
+     ],
+     "diagram": null,
+     "speaker": "Explain each point with a simple local example and ask students for their own examples."
     }
    ]
   },
@@ -1470,108 +2105,626 @@
    ],
    "slides": [
     {
+     "layout": "bullets",
+     "title": "The Internet services and applications",
+     "bullets": [
+      "The Internet provides many services: email, e-learning, e-commerce, online forums, video conferencing and social media."
+     ],
+     "diagram": null,
+     "speaker": "Explain each point with a simple local example and ask students for their own examples."
+    },
+    {
+     "layout": "bullets",
+     "title": "Electronic mail (email)",
+     "bullets": [
+      "Email is a system for sending and receiving digital messages over computer networks, especially the Internet.",
+      "You need an email account with an email address."
+     ],
+     "diagram": null,
+     "speaker": "Explain each point with a simple local example and ask students for their own examples."
+    },
+    {
      "layout": "diagram",
-     "title": "Email address",
+     "title": "An email address has a user name, the @ sign and a domain",
      "bullets": [],
      "diagram": "email-address",
      "speaker": "Ask students to create a sample address and identify user name and domain."
     },
     {
      "layout": "bullets",
-     "title": "Parts of an email",
+     "title": "Electronic mail (email)",
      "bullets": [
-      "To: the receiver",
-      "Cc: copy, visible to all",
-      "Bcc: hidden copy",
-      "Subject and attachment"
+      "There are two kinds of email addresses:",
+      "Commercial (personal): free addresses from Gmail, Yahoo or Hotmail. Example: kole_mweta@gmail.com",
+      "Organisational: given by an organisation to its staff. Examples: kalumekenge@tie.go.tz, kimizi@udom.ac.tz"
      ],
+     "diagram": null,
+     "speaker": "Explain each point with a simple local example and ask students for their own examples."
+    },
+    {
+     "layout": "bullets",
+     "title": "Creating an email account (1/2)",
+     "bullets": [
+      "Open a browser and go to an email provider, such as gmail.com.",
+      "Click Create account.",
+      "Fill in your name, birth date and phone number.",
+      "Choose your email ID. If it is taken, choose another.",
+      "Create a strong password that is easy for you to remember but hard for others to guess."
+     ],
+     "diagram": null,
+     "speaker": "Explain each point with a simple local example and ask students for their own examples."
+    },
+    {
+     "layout": "bullets",
+     "title": "Creating an email account (2/2)",
+     "bullets": [
+      "Verify with the code sent to your phone by SMS.",
+      "Your inbox is now ready."
+     ],
+     "diagram": null,
+     "speaker": "Explain each point with a simple local example and ask students for their own examples."
+    },
+    {
+     "layout": "terms",
+     "title": "Parts of the email window (1/2)",
+     "bullets": [
+      "To: The email address of the receiver. For many receivers, separate the addresses with commas.",
+      "CC (Carbon Copy): Sends a copy to another person. All receivers can see who got a copy.",
+      "BCC (Blind Carbon Copy): Sends a copy secretly. The main receiver cannot see the BCC addresses."
+     ],
+     "diagram": null,
+     "speaker": "Explain each point with a simple local example and ask students for their own examples."
+    },
+    {
+     "layout": "terms",
+     "title": "Parts of the email window (2/2)",
+     "bullets": [
+      "Subject: A short, clear title, for example 'Assignment Submission'.",
+      "Attachment: A file sent with the email. Click the paperclip icon, choose the file and click Open."
+     ],
+     "diagram": null,
+     "speaker": "Explain each point with a simple local example and ask students for their own examples."
+    },
+    {
+     "layout": "diagram",
+     "title": "To, Cc and Bcc",
+     "bullets": [],
      "diagram": "cc-bcc",
-     "speaker": "Explain Cc and Bcc with a school example, such as a notice to parents."
+     "speaker": "To, Cc and Bcc."
     },
     {
      "layout": "bullets",
-     "title": "Email: advantages",
+     "title": "Parts of the email window (1/2)",
      "bullets": [
-      "Fast and cheap",
-      "Send files, photos and videos",
-      "Reliable delivery",
-      "Easy to keep and find old messages"
+      "Email folders: Inbox (received), Sent (sent), Drafts (written but not sent), Spam (suspicious mail) and Trash (deleted mail).",
+      "Sending an email: click Compose, type the address, write a clear subject, attach the file if needed, write a short polite message, then click Send."
      ],
      "diagram": null,
-     "speaker": "Ask: when did email save you time?"
+     "speaker": "Explain each point with a simple local example and ask students for their own examples."
     },
     {
      "layout": "bullets",
-     "title": "Email: disadvantages",
+     "title": "Parts of the email window (2/2)",
      "bullets": [
-      "Spam and scams",
-      "Viruses in attachments",
-      "Attachment size limits",
-      "Needs basic computer skills"
+      "Reading and replying: open the Inbox, click the subject, read, then choose Reply, Reply All, Forward or Delete.",
+      "Signing out: always sign out on a shared computer so that no one else can read your mail."
      ],
      "diagram": null,
-     "speaker": "Show the signs of a scam email."
+     "speaker": "Explain each point with a simple local example and ask students for their own examples."
+    },
+    {
+     "layout": "diagram",
+     "title": "How an email travels from sender to receiver",
+     "bullets": [],
+     "diagram": "email-flow",
+     "speaker": "How an email travels from sender to receiver."
+    },
+    {
+     "layout": "bullets",
+     "title": "Advantages of email (1/2)",
+     "bullets": [
+      "Easy to send and to manage contacts.",
+      "Arrives in seconds anywhere in the world.",
+      "Cheaper than posting letters.",
+      "Reliable: you often get a message if delivery fails.",
+      "Longer messages than SMS.",
+      "You can attach documents, pictures and videos."
+     ],
+     "diagram": null,
+     "speaker": "Explain each point with a simple local example and ask students for their own examples."
+    },
+    {
+     "layout": "bullets",
+     "title": "Advantages of email (2/2)",
+     "bullets": [
+      "Old messages are easy to find.",
+      "Works on phones and computers.",
+      "Can be formatted with bold, colours and lists.",
+      "Can be sent to many people at once."
+     ],
+     "diagram": null,
+     "speaker": "Explain each point with a simple local example and ask students for their own examples."
+    },
+    {
+     "layout": "bullets",
+     "title": "Disadvantages of email (1/2)",
+     "bullets": [
+      "Feelings are hard to show in typed text.",
+      "You need basic computer skills.",
+      "Attachments have size limits (for example about 25 MB).",
+      "Spam fills your inbox.",
+      "Attachments can carry viruses.",
+      "Hackers can try to read mail (phishing)."
+     ],
+     "diagram": null,
+     "speaker": "Explain each point with a simple local example and ask students for their own examples."
+    },
+    {
+     "layout": "bullets",
+     "title": "Disadvantages of email (2/2)",
+     "bullets": [
+      "Needs Internet and electricity.",
+      "Easy to send to the wrong person by mistake."
+     ],
+     "diagram": null,
+     "speaker": "Explain each point with a simple local example and ask students for their own examples."
+    },
+    {
+     "layout": "bullets",
+     "title": "Remember: Disadvantages of email",
+     "bullets": [
+      "Spam and scam signs: an unknown sender, 'you have won a prize', a link asking you to click, a request for your password or personal details, and bad spelling.",
+      "Do not click.",
+      "Delete or report it."
+     ],
+     "diagram": null,
+     "speaker": "Explain each point with a simple local example and ask students for their own examples."
     },
     {
      "layout": "bullets",
      "title": "Social media",
      "bullets": [
-      "Share messages, photos and videos",
-      "Good for news, groups and business",
-      "Risks: addiction, fake news, bullying",
-      "Protect your privacy settings"
+      "Social media are websites and apps where people send messages, share photos and videos, talk by voice or live video, create content and keep personal profiles.",
+      "Examples: WhatsApp, Facebook, Instagram, TikTok, YouTube, LinkedIn and X (Twitter)."
      ],
      "diagram": null,
      "speaker": "Discuss age limits and privacy settings."
     },
     {
+     "layout": "bullets",
+     "title": "Social media: Advantages (1/2)",
+     "bullets": [
+      "Easy and cheap communication.",
+      "Share ideas quickly.",
+      "Groups for study and work.",
+      "Businesses find customers.",
+      "News spreads quickly.",
+      "Helps you find old friends."
+     ],
+     "diagram": null,
+     "speaker": "Discuss age limits and privacy settings."
+    },
+    {
+     "layout": "bullets",
+     "title": "Social media: Advantages (2/2)",
+     "bullets": [
+      "Free learning videos and tutorials.",
+      "Share school and community events."
+     ],
+     "diagram": null,
+     "speaker": "Discuss age limits and privacy settings."
+    },
+    {
+     "layout": "bullets",
+     "title": "Social media: Disadvantages (1/2)",
+     "bullets": [
+      "Time wasting and addiction.",
+      "Cyberbullying.",
+      "Fake news.",
+      "Loss of privacy.",
+      "Harmful content.",
+      "Comparing yourself to others."
+     ],
+     "diagram": null,
+     "speaker": "Discuss age limits and privacy settings."
+    },
+    {
+     "layout": "bullets",
+     "title": "Social media: Disadvantages (2/2)",
+     "bullets": [
+      "Fake accounts.",
+      "Pressure to follow trends.",
+      "Less time for study and sleep."
+     ],
+     "diagram": null,
+     "speaker": "Discuss age limits and privacy settings."
+    },
+    {
+     "layout": "bullets",
+     "title": "Remember: Social media",
+     "bullets": [
+      "Follow the age limits and rules of each platform."
+     ],
+     "diagram": null,
+     "speaker": "Discuss age limits and privacy settings."
+    },
+    {
+     "layout": "bullets",
+     "title": "Cloud computing and storage",
+     "bullets": [
+      "Cloud computing means using the Internet to store, manage and open data and programs on big remote computers (servers) instead of on your own phone or computer.",
+      "Examples: Google Drive, OneDrive and Dropbox."
+     ],
+     "diagram": null,
+     "speaker": "Explain each point with a simple local example and ask students for their own examples."
+    },
+    {
      "layout": "diagram",
-     "title": "Cloud storage",
+     "title": "Files kept in the cloud can be opened from any device",
      "bullets": [],
      "diagram": "cloud-storage",
      "speaker": "Demo: upload a file on one device and open it on another."
     },
     {
      "layout": "bullets",
-     "title": "E-learning",
+     "title": "Cloud computing and storage: Benefits (1/2)",
      "bullets": [
-      "Flexible time and place",
-      "Saves transport cost",
-      "Needs Internet and self-discipline",
-      "Less face-to-face contact"
+      "Open files from any device.",
+      "Data backup if your device breaks.",
+      "Easy sharing by link.",
+      "Work together on one document.",
+      "Saves space on your device.",
+      "Automatic updates."
+     ],
+     "diagram": null,
+     "speaker": "Explain each point with a simple local example and ask students for their own examples."
+    },
+    {
+     "layout": "bullets",
+     "title": "Cloud computing and storage: Benefits (2/2)",
+     "bullets": [
+      "Share large files without email size limits.",
+      "Deleted files can often be restored."
+     ],
+     "diagram": null,
+     "speaker": "Explain each point with a simple local example and ask students for their own examples."
+    },
+    {
+     "layout": "bullets",
+     "title": "Cloud computing and storage: Disadvantages (1/2)",
+     "bullets": [
+      "Needs Internet.",
+      "Free space is limited.",
+      "If your password is stolen, your files are at risk.",
+      "Depends on the company running the service.",
+      "Monthly fee for extra space.",
+      "Slow upload on weak Internet."
+     ],
+     "diagram": null,
+     "speaker": "Explain each point with a simple local example and ask students for their own examples."
+    },
+    {
+     "layout": "bullets",
+     "title": "Cloud computing and storage: Disadvantages (2/2)",
+     "bullets": [
+      "The company may change its rules."
+     ],
+     "diagram": null,
+     "speaker": "Explain each point with a simple local example and ask students for their own examples."
+    },
+    {
+     "layout": "bullets",
+     "title": "E-learning and online education",
+     "bullets": [
+      "E-learning means using electronic technology to learn outside a normal classroom.",
+      "Online education is e-learning done over the Internet.",
+      "It uses recorded lessons, notes, quizzes and virtual classes."
      ],
      "diagram": null,
      "speaker": "Ask students if they have used any online lessons."
     },
     {
      "layout": "bullets",
-     "title": "E-commerce",
+     "title": "E-learning and online education: Advantages (1/2)",
      "bullets": [
-      "Buying and selling online",
-      "Online marketing, auctions and finance",
-      "Fast and convenient",
-      "Risks: scams and delays"
+      "Flexible time and pace.",
+      "Learn from any place.",
+      "Saves transport costs.",
+      "Supports blended learning (online plus classroom).",
+      "Can repeat lessons.",
+      "Wide choice of subjects."
+     ],
+     "diagram": null,
+     "speaker": "Ask students if they have used any online lessons."
+    },
+    {
+     "layout": "bullets",
+     "title": "E-learning and online education: Advantages (2/2)",
+     "bullets": [
+      "Learn from the best teachers.",
+      "Often cheaper than classroom courses.",
+      "Track your own progress.",
+      "Lessons can be replayed."
+     ],
+     "diagram": null,
+     "speaker": "Ask students if they have used any online lessons."
+    },
+    {
+     "layout": "bullets",
+     "title": "E-learning and online education: Disadvantages (1/2)",
+     "bullets": [
+      "Less face-to-face contact.",
+      "Needs stable and costly Internet.",
+      "Needs strong self-motivation.",
+      "Many distractions.",
+      "Practical subjects are harder to learn.",
+      "Some courses are fake or poor quality."
+     ],
+     "diagram": null,
+     "speaker": "Ask students if they have used any online lessons."
+    },
+    {
+     "layout": "bullets",
+     "title": "E-learning and online education: Disadvantages (2/2)",
+     "bullets": [
+      "Eye strain from long screen time.",
+      "Cheating in online tests.",
+      "No lab or practical work."
+     ],
+     "diagram": null,
+     "speaker": "Ask students if they have used any online lessons."
+    },
+    {
+     "layout": "bullets",
+     "title": "Electronic commerce (e-commerce) (1/3)",
+     "bullets": [
+      "E-commerce is buying and selling goods and services over the Internet.",
+      "Examples: Jumia, Kupatana, Kikuu, Amazon, eBay and Alibaba.",
+      "It is often faster, cheaper and more convenient than normal trade."
      ],
      "diagram": null,
      "speaker": "Mention local examples: Jumia, mobile money."
     },
     {
      "layout": "bullets",
-     "title": "Forums and video conferencing",
+     "title": "Electronic commerce (e-commerce) (2/3)",
      "bullets": [
-      "Forums: discuss in writing",
-      "Video conferencing: meet in real time",
-      "Zoom, Google Meet, Teams",
-      "Need good Internet"
+      "Online marketing: advertising and collecting customer information, for example Google Ads and YouTube adverts.",
+      "Online auctions: buyers bid, and the highest bidder pays. Goods are sent by courier such as EMS, DHL or Post Cargo.",
+      "Online finance: e-banking, mobile money and online stock trading."
+     ],
+     "diagram": null,
+     "speaker": "Mention local examples: Jumia, mobile money."
+    },
+    {
+     "layout": "bullets",
+     "title": "Electronic commerce (e-commerce) (3/3)",
+     "bullets": [
+      "Manufacturing: companies manage supplies and stock electronically."
+     ],
+     "diagram": null,
+     "speaker": "Mention local examples: Jumia, mobile money."
+    },
+    {
+     "layout": "bullets",
+     "title": "Electronic commerce (e-commerce): Advantages (1/2)",
+     "bullets": [
+      "Shop at any time.",
+      "Compare prices easily.",
+      "Wider choice.",
+      "Saves travel time.",
+      "Businesses reach more customers.",
+      "Read reviews from other buyers."
+     ],
+     "diagram": null,
+     "speaker": "Mention local examples: Jumia, mobile money."
+    },
+    {
+     "layout": "bullets",
+     "title": "Electronic commerce (e-commerce): Advantages (2/2)",
+     "bullets": [
+      "Home delivery.",
+      "Open 24 hours a day.",
+      "Prices can be lower."
+     ],
+     "diagram": null,
+     "speaker": "Mention local examples: Jumia, mobile money."
+    },
+    {
+     "layout": "bullets",
+     "title": "Electronic commerce (e-commerce): Disadvantages (1/2)",
+     "bullets": [
+      "Scams and fake sellers.",
+      "You cannot touch or test goods.",
+      "Delivery delays.",
+      "Payment details can be stolen.",
+      "Needs Internet.",
+      "Returning goods can be hard."
+     ],
+     "diagram": null,
+     "speaker": "Mention local examples: Jumia, mobile money."
+    },
+    {
+     "layout": "bullets",
+     "title": "Electronic commerce (e-commerce): Disadvantages (2/2)",
+     "bullets": [
+      "Hidden delivery costs.",
+      "Fake reviews.",
+      "Colour or size may differ from the picture."
+     ],
+     "diagram": null,
+     "speaker": "Mention local examples: Jumia, mobile money."
+    },
+    {
+     "layout": "bullets",
+     "title": "Online forums",
+     "bullets": [
+      "An online forum is a place where people discuss a subject by writing messages.",
+      "You may need to register with an email address.",
+      "Examples: Quora and SlideShare.",
+      "They are used for school and social purposes."
+     ],
+     "diagram": null,
+     "speaker": "Explain each point with a simple local example and ask students for their own examples."
+    },
+    {
+     "layout": "bullets",
+     "title": "Online forums: Advantages (1/2)",
+     "bullets": [
+      "Get answers from experts.",
+      "Share ideas.",
+      "Free.",
+      "See many points of view.",
+      "Help others and build knowledge.",
+      "Join groups with the same interest."
+     ],
+     "diagram": null,
+     "speaker": "Explain each point with a simple local example and ask students for their own examples."
+    },
+    {
+     "layout": "bullets",
+     "title": "Online forums: Advantages (2/2)",
+     "bullets": [
+      "Old answers can be searched later."
+     ],
+     "diagram": null,
+     "speaker": "Explain each point with a simple local example and ask students for their own examples."
+    },
+    {
+     "layout": "bullets",
+     "title": "Online forums: Disadvantages",
+     "bullets": [
+      "Some answers are wrong.",
+      "Rude people.",
+      "Time wasting.",
+      "Strangers may lie about who they are.",
+      "Arguments and rude comments.",
+      "Spam and adverts."
+     ],
+     "diagram": null,
+     "speaker": "Explain each point with a simple local example and ask students for their own examples."
+    },
+    {
+     "layout": "bullets",
+     "title": "Video conferencing",
+     "bullets": [
+      "Video conferencing lets people in different places meet in real time.",
+      "Platforms such as Zoom, Google Meet and Microsoft Teams offer screen sharing, file sharing, chat, whiteboards and recording.",
+      "A teacher can hold a virtual class for 50 students."
      ],
      "diagram": null,
      "speaker": "Ask: what are good rules for an online class?"
     },
     {
+     "layout": "bullets",
+     "title": "Video conferencing: Advantages (1/2)",
+     "bullets": [
+      "Saves travel time and money.",
+      "Meet from anywhere.",
+      "Can record the meeting.",
+      "Share screens.",
+      "Many people can join at once.",
+      "Share documents live."
+     ],
+     "diagram": null,
+     "speaker": "Explain each point with a simple local example and ask students for their own examples."
+    },
+    {
+     "layout": "bullets",
+     "title": "Video conferencing: Advantages (2/2)",
+     "bullets": [
+      "Students can join from home."
+     ],
+     "diagram": null,
+     "speaker": "Explain each point with a simple local example and ask students for their own examples."
+    },
+    {
+     "layout": "bullets",
+     "title": "Video conferencing: Disadvantages (1/2)",
+     "bullets": [
+      "Needs good Internet.",
+      "Poor sound or video.",
+      "Technical problems.",
+      "Less personal.",
+      "Time and network problems.",
+      "Background noise."
+     ],
+     "diagram": null,
+     "speaker": "Explain each point with a simple local example and ask students for their own examples."
+    },
+    {
+     "layout": "bullets",
+     "title": "Video conferencing: Disadvantages (2/2)",
+     "bullets": [
+      "Privacy risk when sharing the screen.",
+      "Needs a camera and microphone."
+     ],
+     "diagram": null,
+     "speaker": "Explain each point with a simple local example and ask students for their own examples."
+    },
+    {
+     "layout": "bullets",
+     "title": "Internet of Things (IoT)",
+     "bullets": [
+      "IoT is a system of smart devices that connect to the Internet and talk to each other without human help.",
+      "They have sensors and software to collect and share data.",
+      "The data is usually stored and processed in the cloud."
+     ],
+     "diagram": null,
+     "speaker": "Give examples from home, farm, hospital and traffic."
+    },
+    {
      "layout": "diagram",
-     "title": "Internet of Things",
+     "title": "Smart devices connected through the Internet",
      "bullets": [],
      "diagram": "iot-hub",
+     "speaker": "Give examples from home, farm, hospital and traffic."
+    },
+    {
+     "layout": "bullets",
+     "title": "Internet of Things (IoT): Uses",
+     "bullets": [
+      "Smart homes (lights, locks, CCTV), smart farming (soil sensors), health (fitness watches), transport (vehicle tracking), smart cities."
+     ],
+     "diagram": null,
+     "speaker": "Give examples from home, farm, hospital and traffic."
+    },
+    {
+     "layout": "bullets",
+     "title": "Internet of Things (IoT): Advantages",
+     "bullets": [
+      "Convenience.",
+      "Saves energy and time.",
+      "Better decisions from real-time data.",
+      "Control devices from your phone.",
+      "Early warnings for fire or water leaks.",
+      "Better farming and less water waste."
+     ],
+     "diagram": null,
+     "speaker": "Give examples from home, farm, hospital and traffic."
+    },
+    {
+     "layout": "bullets",
+     "title": "Internet of Things (IoT): Disadvantages (1/2)",
+     "bullets": [
+      "Privacy risk.",
+      "Can be hacked.",
+      "Costly.",
+      "Needs constant Internet.",
+      "Many devices have weak passwords.",
+      "Need regular updates."
+     ],
+     "diagram": null,
+     "speaker": "Give examples from home, farm, hospital and traffic."
+    },
+    {
+     "layout": "bullets",
+     "title": "Internet of Things (IoT): Disadvantages (2/2)",
+     "bullets": [
+      "They collect data about you.",
+      "May stop working when the Internet fails."
+     ],
+     "diagram": null,
      "speaker": "Give examples from home, farm, hospital and traffic."
     }
    ]
@@ -1771,96 +2924,217 @@
    ],
    "slides": [
     {
+     "layout": "bullets",
+     "title": "Ethical and responsible use of the Internet",
+     "bullets": [
+      "The Internet is a very useful tool for communication, education, business, entertainment and socialising.",
+      "With this power comes responsibility.",
+      "Ethical use means respect, fairness and obeying the law.",
+      "Everything you post becomes part of your digital footprint, so make it positive."
+     ],
+     "diagram": null,
+     "speaker": "Explain each point with a simple local example and ask students for their own examples."
+    },
+    {
      "layout": "diagram",
-     "title": "Ethical use of the Internet",
+     "title": "Key ethical principles for using the Internet",
      "bullets": [],
      "diagram": "ethics-map",
      "speaker": "Take each branch and ask for an example."
     },
     {
      "layout": "bullets",
-     "title": "Digital citizenship",
+     "title": "Ethical and responsible use of the Internet",
      "bullets": [
-      "Safe, respectful, responsible",
-      "Protect passwords and privacy",
-      "Respect other people's rights",
-      "Balance screen time"
+      "Protect privacy: keep personal information safe.",
+      "Be respectful: use polite language (netiquette).",
+      "Use reliable sources: check before you believe or share.",
+      "Respect intellectual property: give credit and do not copy.",
+      "Think before you post: a post can stay for years."
+     ],
+     "diagram": null,
+     "speaker": "Explain each point with a simple local example and ask students for their own examples."
+    },
+    {
+     "layout": "bullets",
+     "title": "Digital citizenship (1/2)",
+     "bullets": [
+      "A digital citizen uses the Internet in a safe, respectful and responsible way.",
+      "Be kind and polite.",
+      "Protect your passwords.",
+      "Respect other people's rights.",
+      "Report bad behaviour.",
+      "Do not spread rumours."
      ],
      "diagram": null,
      "speaker": "Ask: what makes a good digital citizen?"
     },
     {
      "layout": "bullets",
-     "title": "Netiquette",
+     "title": "Digital citizenship (2/2)",
      "bullets": [
-      "Do not shout in CAPITALS",
-      "Be polite and kind",
-      "Respect opinions",
-      "Ask before posting photos"
+      "Balance screen time with study, rest and family."
+     ],
+     "diagram": null,
+     "speaker": "Ask: what makes a good digital citizen?"
+    },
+    {
+     "layout": "bullets",
+     "title": "Netiquette (good manners online)",
+     "bullets": [
+      "Do not WRITE IN CAPITAL LETTERS (it looks like shouting).",
+      "Greet and thank people.",
+      "Do not use insults or bad language.",
+      "Respect other people's opinions.",
+      "Do not send chain messages or spam.",
+      "Ask permission before posting someone's photo."
      ],
      "diagram": null,
      "speaker": "Show a good and a bad chat message."
     },
     {
      "layout": "bullets",
-     "title": "Copyright and plagiarism",
+     "title": "Copyright and intellectual property (1/2)",
      "bullets": [
-      "Creators own their work",
-      "Do not copy without permission",
-      "Give credit to the owner",
-      "Pirated downloads break the law"
+      "Intellectual property rights protect creations of the mind such as music, books, inventions, pictures and software.",
+      "Copyright stops others from using your work without permission.",
+      "Using someone's work without permission is copyright infringement (piracy)."
      ],
      "diagram": null,
-     "speaker": "Explain fair use with a school example."
+     "speaker": "Explain each point with a simple local example and ask students for their own examples."
+    },
+    {
+     "layout": "bullets",
+     "title": "Copyright and intellectual property (2/2)",
+     "bullets": [
+      "Fair use is limited use for study or news with credit to the owner.",
+      "Downloading pirated films, music or software can bring a fine or jail.",
+      "Copying text and calling it yours is plagiarism."
+     ],
+     "diagram": null,
+     "speaker": "Explain each point with a simple local example and ask students for their own examples."
     },
     {
      "layout": "bullets",
      "title": "Cyberbullying",
      "bullets": [
-      "Signs: sadness, fear, avoiding school",
-      "Do not reply; keep proof",
-      "Block and report",
-      "Tell a teacher or parent"
+      "Cyberbullying is using digital platforms to harm, scare or threaten someone."
      ],
      "diagram": null,
      "speaker": "Role-play how to help a friend who is being bullied."
     },
     {
      "layout": "bullets",
-     "title": "Laws that protect you",
+     "title": "Cyberbullying: Signs",
      "bullets": [
-      "Cybercrimes Act (2015)",
-      "Personal Data Protection Act (2022)",
-      "Terms of service of apps",
-      "GDPR shows world standards"
+      "The victim is sad or afraid after using a phone.",
+      "Avoids school or friends.",
+      "Stops using the Internet suddenly.",
+      "Has low marks or sleeps poorly."
      ],
      "diagram": null,
-     "speaker": "Keep this simple. Focus on why laws exist."
+     "speaker": "Role-play how to help a friend who is being bullied."
+    },
+    {
+     "layout": "bullets",
+     "title": "Cyberbullying: Effects",
+     "bullets": [
+      "Stress, fear, low self-esteem and poor school results."
+     ],
+     "diagram": null,
+     "speaker": "Role-play how to help a friend who is being bullied."
+    },
+    {
+     "layout": "bullets",
+     "title": "Cyberbullying: What to do",
+     "bullets": [
+      "Do not reply.",
+      "Keep proof (screenshots).",
+      "Block the person.",
+      "Tell a teacher or parent.",
+      "Report on the platform."
+     ],
+     "diagram": null,
+     "speaker": "Role-play how to help a friend who is being bullied."
+    },
+    {
+     "layout": "bullets",
+     "title": "Legal and ethical issues related to Internet use (1/2)",
+     "bullets": [
+      "Online privacy and personal data: your name, phone number, address and photos must be protected. Tanzania has a Personal Data Protection Act (2022).",
+      "Cybercrimes Act (2015): harassment, spreading false information and illegal access to accounts are crimes in Tanzania."
+     ],
+     "diagram": null,
+     "speaker": "Explain each point with a simple local example and ask students for their own examples."
+    },
+    {
+     "layout": "bullets",
+     "title": "Legal and ethical issues related to Internet use (2/2)",
+     "bullets": [
+      "Data protection laws such as the European GDPR show how organisations must handle personal data.",
+      "Terms of service: rules of a website or app. Read and follow them."
+     ],
+     "diagram": null,
+     "speaker": "Explain each point with a simple local example and ask students for their own examples."
+    },
+    {
+     "layout": "terms",
+     "title": "Do and don't (1/3)",
+     "bullets": [
+      "Do: Be respectful and polite  |  Don't: Bully, insult or threaten others",
+      "Do: Check facts before sharing  |  Don't: Spread false news or rumours",
+      "Do: Give credit to the owner of the work  |  Don't: Copy and claim it as yours"
+     ],
+     "diagram": null,
+     "speaker": "Explain each point with a simple local example and ask students for their own examples."
+    },
+    {
+     "layout": "terms",
+     "title": "Do and don't (2/3)",
+     "bullets": [
+      "Do: Keep passwords and personal information private  |  Don't: Share passwords or private photos",
+      "Do: Report harmful content  |  Don't: Visit or share harmful or illegal content",
+      "Do: Check privacy settings on social media  |  Don't: Accept friend requests from strangers"
+     ],
+     "diagram": null,
+     "speaker": "Explain each point with a simple local example and ask students for their own examples."
+    },
+    {
+     "layout": "terms",
+     "title": "Do and don't (3/3)",
+     "bullets": [
+      "Do: Limit your screen time  |  Don't: Let the Internet replace sleep and study"
+     ],
+     "diagram": null,
+     "speaker": "Explain each point with a simple local example and ask students for their own examples."
     },
     {
      "layout": "bullets",
      "title": "Think before you post",
      "bullets": [
-      "Is it true?",
+      "Before sharing a message or photo, ask: Is it true?",
       "Is it kind?",
       "Can it harm someone?",
-      "Would my teacher or parent be happy to see it?"
-     ],
-     "diagram": "responsible-use",
-     "speaker": "Pause on each question and let students respond."
-    },
-    {
-     "layout": "summary",
-     "title": "Chapter summary",
-     "bullets": [
-      "The Internet is a network of networks using TCP/IP",
-      "The Web, email and others are services on the Internet",
-      "We connect through an ISP: Wi-Fi, mobile data, fibre, satellite",
-      "IP, MAC, DNS and client-server make communication work",
-      "Use the Internet ethically and responsibly"
+      "Would I be happy if my teacher or parent saw it?"
      ],
      "diagram": null,
-     "speaker": "Ask students to explain each point in their own words."
+     "speaker": "Explain each point with a simple local example and ask students for their own examples."
+    },
+    {
+     "layout": "diagram",
+     "title": "Four questions before you post",
+     "bullets": [],
+     "diagram": "responsible-use",
+     "speaker": "Four questions before you post."
+    },
+    {
+     "layout": "bullets",
+     "title": "Remember: Do and don't",
+     "bullets": [
+      "What you post online can stay there for a very long time."
+     ],
+     "diagram": null,
+     "speaker": "Explain each point with a simple local example and ask students for their own examples."
     }
    ]
   }
