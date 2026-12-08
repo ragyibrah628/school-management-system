@@ -111,8 +111,8 @@ function printChapter(ch: Chapter, schoolName: string, withAnswers: boolean, inf
     <div class="kind">${withAnswers ? "Teacher's copy (with answers)" : 'Student notes'}</div>${letterheadClose(getSchoolLogo())}</div>
   <table class="info"><tr><td class="k">Subject</td><td>${esc(ch.subject)}</td><td class="k">Class</td><td>${esc(info.className || formName(ch.form))}</td></tr>
   <tr><td class="k">Teacher</td><td>${esc(info.teacher) || '&nbsp;'}</td><td class="k">Date</td><td>${today}</td></tr></table>
-  <h1>Chapter ${ch.topicNo}: ${esc(ch.title)}</h1><p class="intro">${esc(ch.intro)}</p>
-  ${ch.sections.map(s => `<h2>${esc(s.title)}</h2><div class="obj"><b>By the end of this section you should be able to:</b><ul>${s.objectives.map(o => `<li>${esc(o)}</li>`).join('')}</ul></div>${s.blocks.map(blockHtml).join('')}`).join('')}
+  <h1>Chapter ${ch.topicNo}: ${esc(ch.title)}</h1>
+  ${ch.sections.map(s => `<h2>${esc(s.title)}</h2>${s.blocks.map(blockHtml).join('')}`).join('')}
   <h2>Test yourself: choose the correct answer</h2>
   ${ch.quiz.map((q, i) => `<div class="q"><b>${i + 1}. ${esc(q.q)}</b><div class="opts">${q.opts.map((o, j) => `<div>${letters[j]}. ${esc(o)}</div>`).join('')}</div>${withAnswers ? `<div class="ans">Answer: ${letters[q.a]}</div><div style="font-size:9.5pt;color:#334155">${esc(q.why)}</div>` : ''}</div>`).join('')}
   <h2>Short questions</h2>
@@ -182,9 +182,13 @@ interface Frame { kind: 'title' | 'bullets' | 'diagram' | 'quiz' | 'end'; title:
 function buildFrames(ch: Chapter, schoolName: string): Frame[] {
   const f: Frame[] = [];
   f.push({ kind: 'title', title: ch.title, bullets: [], sub: `${ch.subject} | ${formName(ch.form)} | Chapter ${ch.topicNo}`, speaker: `${schoolName}. Greet the class and tell them what they will learn today.` });
+  if (ch.intro) f.push({ kind: 'bullets', title: 'About this chapter', bullets: [ch.intro], speaker: 'Read the introduction to the class.' });
   f.push({ kind: 'bullets', title: 'What you will learn', bullets: ch.sections.flatMap(s => s.objectives), speaker: 'Read the objectives with the class. Come back to them at the end of the lesson.' });
-  ch.sections.forEach(s => s.slides.forEach(sl => f.push({
-    kind: sl.layout === 'diagram' ? 'diagram' : 'bullets', title: sl.title, bullets: sl.bullets || [], diagram: sl.diagram, speaker: sl.speaker })));
+  ch.sections.forEach(s => {
+    if (s.objectives.length) f.push({ kind: 'bullets', title: 'Objectives: ' + s.title.replace(/^\d+\.\s*/, ''), bullets: s.objectives, speaker: 'Read the objectives for this section.' });
+    s.slides.forEach(sl => f.push({
+    kind: sl.layout === 'diagram' ? 'diagram' : 'bullets', title: sl.title, bullets: sl.bullets || [], diagram: sl.diagram, speaker: sl.speaker }));
+  });
   ch.quiz.slice(0, 6).forEach((q, i) => f.push({ kind: 'quiz', title: `Quick check ${i + 1}`, bullets: [], mcq: q, speaker: 'Let students answer first (hands up or on paper). Press the next key to reveal the answer.' }));
   f.push({ kind: 'end', title: 'Questions?', bullets: ['Revise your notes', 'Try the self-test questions'], sub: schoolName });
   return f;
@@ -367,12 +371,10 @@ export function NotesSlides({ schoolName, teacherName = '' }: { schoolName: stri
           </div>
           {tab === 'notes' ? (
             <article className="space-y-6">
-              <header><h3 className="text-xl font-extrabold text-slate-800">Chapter {chapter.topicNo}: {chapter.title}</h3><p className="mt-1 text-sm text-slate-600">{chapter.intro}</p></header>
+              <header><h3 className="text-xl font-extrabold text-slate-800">Chapter {chapter.topicNo}: {chapter.title}</h3></header>
               {chapter.sections.map(s => (
                 <section key={s.id} className="space-y-3">
                   <h4 className="border-b-2 border-indigo-500 pb-1 text-base font-extrabold text-indigo-800">{s.title}</h4>
-                  <div className="rounded-xl bg-indigo-50 p-3"><p className="text-xs font-bold uppercase text-indigo-700">By the end of this section you should be able to</p>
-                    <ul className="mt-1 list-disc pl-5 text-sm text-slate-700">{s.objectives.map((o, i) => <li key={i}>{o}</li>)}</ul></div>
                   {s.blocks.map((b, i) => <BlockView key={i} b={b} />)}
                 </section>))}
             </article>
