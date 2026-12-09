@@ -22,10 +22,28 @@ interface Chapter { subject: string; form: number; topicNo: number; title: strin
 interface IndexFile { subjects: { subject: string; forms: { form: number; chapters: { no: number; title: string; file: string }[] }[] }[] }
 
 const BASE = ((import.meta as any).env?.BASE_URL as string) || '/';
-const fetchJson = async (path: string) => {
-  const res = await fetch(`${BASE}notes/${path}`, { cache: 'no-cache' });
-  if (!res.ok) throw new Error(`${res.status}`);
-  return res.json();
+// Fast loading: files are kept in memory and in localStorage. A saved copy opens at once, and a fresh copy is
+// checked in the background (so changes you push to the site still appear on the next visit).
+const NOTES_LS = 'sms_notes_cache_v2:';
+const memCache = new Map<string, string>();
+const readSaved = (path: string): string | null => {
+  if (memCache.has(path)) return memCache.get(path)!;
+  try { const t = localStorage.getItem(NOTES_LS + path); if (t) { memCache.set(path, t); return t; } } catch { /* ignore */ }
+  return null;
+};
+const fetchJson = async (path: string, onUpdate?: (d: any) => void): Promise<any> => {
+  const saved = readSaved(path);
+  const net = fetch(`${BASE}notes/${path}`, { cache: 'no-cache' })
+    .then(res => { if (!res.ok) throw new Error(`${res.status}`); return res.text(); })
+    .then(txt => {
+      const changed = txt !== saved;
+      memCache.set(path, txt);
+      try { localStorage.setItem(NOTES_LS + path, txt); } catch { /* ignore */ }
+      if (saved && changed && onUpdate) onUpdate(JSON.parse(txt));
+      return txt;
+    });
+  if (saved) { net.catch(() => { /* offline: keep saved copy */ }); return JSON.parse(saved); }
+  return JSON.parse(await net);
 };
 const formName = (n: number) => ['', 'Form I', 'Form II', 'Form III', 'Form IV'][n] || `Form ${n}`;
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -183,7 +201,7 @@ function buildFrames(ch: Chapter, schoolName: string): Frame[] {
   const f: Frame[] = [];
   f.push({ kind: 'title', title: ch.title, bullets: [], sub: `${ch.subject} | ${formName(ch.form)} | Chapter ${ch.topicNo}`, speaker: `${schoolName}. Greet the class and tell them what they will learn today.` });
   if (ch.intro) f.push({ kind: 'bullets', title: 'About this chapter', bullets: [ch.intro], speaker: 'Read the introduction to the class.' });
-  f.push({ kind: 'bullets', title: 'What you will learn', bullets: ch.sections.flatMap(s => s.objectives), speaker: 'Read the objectives with the class. Come back to them at the end of the lesson.' });
+  f.push({ kind: 'bullets', title: 'What you will learn', bullets: ch.sections.map(s => s.title.replace(/^\d+\.\s*/, '')), speaker: 'Read the topics with the class; the detailed objectives come at the start of each section. Come back to them at the end of the lesson.' });
   ch.sections.forEach(s => {
     if (s.objectives.length) f.push({ kind: 'bullets', title: 'Objectives: ' + s.title.replace(/^\d+\.\s*/, ''), bullets: s.objectives, speaker: 'Read the objectives for this section.' });
     s.slides.forEach(sl => f.push({
@@ -313,16 +331,25 @@ export function NotesSlides({ schoolName, teacherName = '' }: { schoolName: stri
   const saveInfo = (k: string, v: string) => { try { localStorage.setItem(k, v); } catch { /* ignore */ } };
   const printInfo = (): PrintInfo => ({ className: printClass.trim() || (chapter ? formName(chapter.form) : ''), teacher: printTeacher.trim() || teacherName });
 
+  const fileRef = useRef('');
+  useEffect(() => { fileRef.current = file; }, [file]);
   useEffect(() => {
-    fetchJson('index.json').then((d: IndexFile) => { setIndex(d); const s = d.subjects[0]; if (s) { setSubject(s.subject); setForm(s.forms[0]?.form || 0); } })
-      .catch(() => setError('Notes could not be loaded. Check that the folder public/notes is on the site.'));
+    let alive = true;
+    fetchJson('index.json', (d: IndexFile) => { if (alive) setIndex(d); }).then((d: IndexFile) => {
+      if (!alive) return;
+      setIndex(d); const s = d.subjects[0]; if (s) { setSubject(s.subject); setForm(s.forms[0]?.form || 0); }
+      // download the chapters quietly in the background so that they open at once
+      const files = d.subjects.flatMap(x => x.forms.flatMap(f => f.chapters.map(c => c.file)));
+      files.forEach((f, i) => setTimeout(() => { if (alive) fetchJson(f).catch(() => { /* ignore */ }); }, 600 + i * 400));
+    }).catch(() => { if (alive) setError('Notes could not be loaded. Check that the folder public/notes is on the site.'); });
+    return () => { alive = false; };
   }, []);
   const subj = index?.subjects.find(s => s.subject === subject);
   const chapters = subj?.forms.find(f => f.form === form)?.chapters || [];
   useEffect(() => { setFile(''); setChapter(null); }, [subject, form]);
   const open = async (path: string) => {
     setFile(path); setLoading(true); setChapter(null); setError(''); setTab('notes');
-    try { setChapter(await fetchJson(path)); } catch { setError('This chapter could not be opened.'); } finally { setLoading(false); }
+    try { setChapter(await fetchJson(path, (d: Chapter) => { if (fileRef.current === path) setChapter(d); })); } catch { setError('This chapter could not be opened.'); } finally { setLoading(false); }
   };
 
   return (
@@ -331,6 +358,12 @@ export function NotesSlides({ schoolName, teacherName = '' }: { schoolName: stri
         <h2 className="text-lg font-extrabold">Notes &amp; Slides</h2>
         <p className="text-xs text-blue-100 mt-1">Simple notes with diagrams, self-test questions and a classroom slideshow for each chapter.</p>
       </div>
+      {!index && !error && (
+        <div className="rounded-2xl border border-slate-200 bg-white p-4 space-y-3 animate-pulse" aria-busy="true">
+          <p className="text-sm text-slate-500">Loading notes...</p>
+          <div className="flex gap-2"><div className="h-9 w-40 rounded-xl bg-slate-200" /><div className="h-9 w-28 rounded-xl bg-slate-200" /></div>
+          <div className="grid gap-2 sm:grid-cols-2"><div className="h-14 rounded-xl bg-slate-100" /><div className="h-14 rounded-xl bg-slate-100" /></div>
+        </div>)}
       {error && <p className="rounded-xl bg-rose-50 p-3 text-sm text-rose-700">{error}</p>}
       {index && (
         <div className="rounded-2xl border border-slate-200 bg-white p-4 space-y-3">
@@ -350,7 +383,7 @@ export function NotesSlides({ schoolName, teacherName = '' }: { schoolName: stri
             {chapters.length === 0 && <p className="text-sm text-slate-500">No chapters are available for this class yet.</p>}
           </div>
         </div>)}
-      {loading && <p className="text-sm text-slate-500">Loading chapter...</p>}
+      {loading && <div className="space-y-2 animate-pulse" aria-busy="true"><p className="text-sm text-slate-500">Opening chapter...</p><div className="h-10 w-48 rounded-xl bg-slate-200" /><div className="h-24 rounded-xl bg-slate-100" /></div>}
       {chapter && (
         <div className="space-y-4">
           <div className="flex flex-wrap items-center gap-2">

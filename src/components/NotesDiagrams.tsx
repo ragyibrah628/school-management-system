@@ -419,6 +419,293 @@ const ModemFlow = () => (
   </Svg>
 );
 
+// ---------------------------------------------------------------- Chapter 2: Cybersecurity
+const T = ({ x, y, s = 13, w = 600, c = INK, a = 'middle', children }: { x: number; y: number; s?: number; w?: number; c?: string; a?: 'middle' | 'start' | 'end'; children: React.ReactNode }) => (
+  <text x={x} y={y} textAnchor={a} fontSize={s} fontWeight={w} fill={c}>{children}</text>
+);
+const Tile = ({ x, y, w, h, lines, fill = LIGHT, stroke = BLUE, s = 13, tc = INK }: { x: number; y: number; w: number; h: number; lines: string[]; fill?: string; stroke?: string; s?: number; tc?: string }) => (
+  <g>
+    <rect x={x} y={y} width={w} height={h} rx="12" fill={fill} stroke={stroke} strokeWidth="2" />
+    {lines.map((l, i) => <text key={i} x={x + w / 2} y={y + h / 2 + (i - (lines.length - 1) / 2) * (s + 4) + s / 3} textAnchor="middle" fontSize={i === 0 ? s : s - 1} fontWeight={i === 0 ? 700 : 500} fill={i === 0 ? tc : SLATE}>{l}</text>)}
+  </g>
+);
+
+const CiaTriad = () => (
+  <Svg h={320} label="Confidentiality, integrity and availability">
+    {[[320, 62], [150, 225], [490, 225]].map(([x, y], i) => <line key={i} x1={320} y1={165} x2={x} y2={y} stroke={SLATE} strokeWidth="3" strokeDasharray="6 5" />)}
+    <circle cx="320" cy="165" r="42" fill={BLUE} />
+    <T x={320} y={161} s={14} w={800} c="#fff">SAFE</T><T x={320} y={179} s={14} w={800} c="#fff">DATA</T>
+    <circle cx="320" cy="62" r="46" fill="#ede9fe" stroke="#7c3aed" strokeWidth="3" /><T x={320} y={58} s={12} w={800}>Confiden-</T><T x={320} y={73} s={12} w={800}>tiality</T>
+    <T x={378} y={52} s={12} w={500} c={SLATE} a="start">Only authorised</T><T x={378} y={68} s={12} w={500} c={SLATE} a="start">people can see it</T>
+    <circle cx="150" cy="225" r="46" fill="#dcfce7" stroke={GREEN} strokeWidth="3" /><T x={150} y={230} s={14} w={800}>Integrity</T>
+    <T x={150} y={288} s={12} w={500} c={SLATE}>Data is correct and not changed</T>
+    <circle cx="490" cy="225" r="46" fill="#fef3c7" stroke={AMBER} strokeWidth="3" /><T x={490} y={222} s={12} w={800}>Availa-</T><T x={490} y={237} s={12} w={800}>bility</T>
+    <T x={490} y={288} s={12} w={500} c={SLATE}>Ready to use when needed</T>
+  </Svg>
+);
+
+const CyberWords = () => (
+  <Svg h={190} label="From cyber to cybersecurity">
+    <Tile x={5} y={45} w={130} h={80} lines={['Cyber', 'computers and', 'the Internet']} />
+    <Tile x={170} y={45} w={130} h={80} lines={['Cyberspace', 'the online', 'virtual world']} fill="#dcfce7" stroke={GREEN} />
+    <Tile x={335} y={45} w={130} h={80} lines={['Cybercrime', 'crime done', 'online']} fill="#ffe4e6" stroke={ROSE} />
+    <Tile x={500} y={45} w={135} h={80} lines={['Cybersecurity', 'keeping data', 'and systems safe']} fill="#fef3c7" stroke={AMBER} />
+    <Arrow x1={137} y1={85} x2={168} y2={85} /><Arrow x1={302} y1={85} x2={333} y2={85} /><Arrow x1={467} y1={85} x2={498} y2={85} />
+    <T x={320} y={165} s={12} w={500} c={SLATE}>Cyberspace has risks (cybercrime), so we need cybersecurity.</T>
+  </Svg>
+);
+
+const ThreatTypes = () => (
+  <Svg h={310} label="Natural and manmade cyber threats">
+    <Box x={220} y={8} w={200} h={40} text="Cyber threats" />
+    <Arrow x1={290} y1={50} x2={170} y2={88} /><Arrow x1={350} y1={50} x2={470} y2={88} />
+    <rect x={20} y={90} width={290} height={210} rx="12" fill="#ecfdf5" stroke={GREEN} strokeWidth="2" />
+    <T x={165} y={116} s={15} w={800} c={GREEN}>Natural threats</T>
+    {['Floods, fires, earthquakes', 'Lightning strikes', 'Dust and humidity', 'Extreme temperature', 'Solar flares (magnetic storms)'].map((t, i) => <T key={t} x={40} y={150 + i * 30} s={13} w={500} a="start">• {t}</T>)}
+    <rect x={330} y={90} width={290} height={210} rx="12" fill="#fff1f2" stroke={ROSE} strokeWidth="2" />
+    <T x={475} y={116} s={15} w={800} c={ROSE}>Manmade threats</T>
+    {['Theft of computers or data', 'Viruses, worms, trojans', 'Spyware', 'Social engineering', 'Accidental deleting of data', 'Accidental damage to hardware'].map((t, i) => <T key={t} x={350} y={146 + i * 25} s={13} w={500} a="start">• {t}</T>)}
+  </Svg>
+);
+
+const ThreatVsAttack = () => (
+  <Svg h={230} label="Threat, attack and impact">
+    <Tile x={10} y={30} w={170} h={80} lines={['THREAT', 'a possible danger', 'not yet happened']} fill="#fef3c7" stroke={AMBER} />
+    <Tile x={235} y={30} w={170} h={80} lines={['ATTACK', 'the harmful action', 'is carried out']} fill="#ffe4e6" stroke={ROSE} />
+    <Tile x={460} y={30} w={170} h={80} lines={['IMPACT', 'damage, loss of', 'data or money']} fill="#e2e8f0" stroke={SLATE} />
+    <Arrow x1={182} y1={70} x2={233} y2={70} /><Arrow x1={407} y1={70} x2={458} y2={70} />
+    <T x={95} y={140} s={12} c={SLATE} w={500}>Example:</T><T x={95} y={158} s={12} w={600}>outdated software</T>
+    <T x={320} y={140} s={12} c={SLATE} w={500}>Example:</T><T x={320} y={158} s={12} w={600}>ransomware locks files</T>
+    <T x={545} y={140} s={12} c={SLATE} w={500}>Example:</T><T x={545} y={158} s={12} w={600}>school records lost</T>
+    <T x={320} y={205} s={13} w={500} c={SLATE}>A threat is a risk. An attack is the risk becoming real.</T>
+  </Svg>
+);
+
+const HackerHats = () => (
+  <Svg h={240} label="Black, white and grey hat hackers">
+    {[{ x: 110, f: '#1e293b', s: '#0f172a', t: 'Black hat', l: ['Breaks in to steal', 'data or cause harm', 'Illegal'], tc: '#fff' }, { x: 320, f: '#ffffff', s: '#64748b', t: 'White hat', l: ['Ethical hacker', 'Finds and fixes', 'weak points. Legal'], tc: INK }, { x: 530, f: '#94a3b8', s: '#475569', t: 'Grey hat', l: ['Hacks without permission', 'but no bad intent;', 'reports the weakness'], tc: INK }].map(h => (
+      <g key={h.t}>
+        <circle cx={h.x} cy={65} r={42} fill={h.f} stroke={h.s} strokeWidth="3" />
+        <path d={`M${h.x - 28},62 q28,-34 56,0 z`} fill={h.t === 'White hat' ? '#e2e8f0' : h.t === 'Grey hat' ? '#64748b' : '#000'} stroke={h.s} strokeWidth="1.5" />
+        <T x={h.x} y={86} s={22}>🙂</T>
+        <T x={h.x} y={140} s={15} w={800}>{h.t}</T>
+        {h.l.map((l, i) => <T key={i} x={h.x} y={162 + i * 18} s={12} w={500} c={SLATE}>{l}</T>)}
+      </g>))}
+  </Svg>
+);
+
+const PhishingFlow = () => (
+  <Svg h={250} label="How phishing works">
+    <Tile x={5} y={30} w={135} h={80} lines={['1. Attacker', 'sends a fake', 'email or SMS']} fill="#ffe4e6" stroke={ROSE} />
+    <Tile x={170} y={30} w={135} h={80} lines={['2. Victim', 'believes it and', 'clicks the link']} />
+    <Tile x={335} y={30} w={135} h={80} lines={['3. Fake website', 'asks for password', 'or PIN']} fill="#fef3c7" stroke={AMBER} />
+    <Tile x={500} y={30} w={135} h={80} lines={['4. Attacker', 'steals money', 'or identity']} fill="#ffe4e6" stroke={ROSE} />
+    <Arrow x1={142} y1={70} x2={168} y2={70} /><Arrow x1={307} y1={70} x2={333} y2={70} /><Arrow x1={472} y1={70} x2={498} y2={70} />
+    <rect x={10} y={140} width={620} height={90} rx="12" fill="#fffbeb" stroke={AMBER} strokeWidth="2" />
+    <T x={320} y={164} s={14} w={800} c="#b45309">Warning signs of phishing</T>
+    <T x={180} y={190} s={12} w={500}>• Unknown sender</T><T x={320} y={190} s={12} w={500}>• Urgent or scary message</T><T x={470} y={190} s={12} w={500}>• Strange link</T>
+    <T x={180} y={212} s={12} w={500}>• Asks for password / PIN</T><T x={320} y={212} s={12} w={500}>• Promises a prize</T><T x={470} y={212} s={12} w={500}>• Spelling mistakes</T>
+  </Svg>
+);
+
+const RansomwareFlow = () => (
+  <Svg h={230} label="How ransomware works">
+    <Tile x={10} y={25} w={180} h={80} lines={['1. Infection', 'bad email attachment', 'or fake download']} fill="#fef3c7" stroke={AMBER} />
+    <Tile x={230} y={25} w={180} h={80} lines={['2. Files locked', 'data is encrypted', 'and unreadable']} fill="#ffe4e6" stroke={ROSE} />
+    <Tile x={450} y={25} w={180} h={80} lines={['3. Demand', 'pay money to', 'get the key']} fill="#e2e8f0" stroke={SLATE} />
+    <Arrow x1={192} y1={65} x2={228} y2={65} /><Arrow x1={412} y1={65} x2={448} y2={65} />
+    <rect x={10} y={135} width={620} height={80} rx="12" fill="#dcfce7" stroke={GREEN} strokeWidth="2" />
+    <T x={320} y={160} s={14} w={800} c="#166534">Best defence</T>
+    <T x={320} y={185} s={13} w={500}>Back up files • update software • do not open unknown attachments • use antivirus</T>
+    <T x={320} y={204} s={12} w={500} c={SLATE}>Paying does not guarantee that you will get your files back.</T>
+  </Svg>
+);
+
+const DdosAttack = () => (
+  <Svg h={260} label="Denial of service attack">
+    {[40, 85, 130, 175, 220].map((y, i) => (
+      <g key={y}><rect x={30} y={y - 14} width={46} height={30} rx="4" fill="#ffe4e6" stroke={ROSE} strokeWidth="2" /><T x={53} y={y + 6} s={11}>bot</T><Arrow x1={80} y1={y} x2={380} y2={130} color={ROSE} /></g>))}
+    <T x={190} y={20} s={12} c={ROSE} w={700}>Thousands of fake requests</T>
+    <rect x={385} y={85} width={130} height={90} rx="10" fill="#e2e8f0" stroke={SLATE} strokeWidth="2" />
+    <T x={450} y={124} s={14} w={800}>Web server</T><T x={450} y={146} s={12} c={ROSE} w={700}>overloaded!</T>
+    <rect x={545} y={95} width={80} height={36} rx="8" fill="#dcfce7" stroke={GREEN} strokeWidth="2" /><T x={585} y={118} s={12}>Real user</T>
+    <Arrow x1={545} y1={113} x2={520} y2={113} color={GREEN} dashed />
+    <T x={585} y={152} s={12} c={ROSE} w={700}>✗ blocked</T>
+    <T x={320} y={248} s={12} c={SLATE} w={500}>DoS = one source. DDoS = many computers attacking at the same time.</T>
+  </Svg>
+);
+
+const MitmAttack = () => (
+  <Svg h={210} label="Man in the middle attack">
+    <Tile x={5} y={70} w={120} h={70} lines={['You', 'phone / laptop']} />
+    <Tile x={260} y={70} w={120} h={70} lines={['Hacker', 'in the middle']} fill="#ffe4e6" stroke={ROSE} />
+    <Tile x={515} y={70} w={120} h={70} lines={['Website', 'or friend']} fill="#dcfce7" stroke={GREEN} />
+    <Arrow x1={127} y1={95} x2={258} y2={95} dashed /><Arrow x1={382} y1={95} x2={513} y2={95} dashed />
+    <Arrow x1={513} y1={120} x2={382} y2={120} dashed /><Arrow x1={258} y1={120} x2={127} y2={120} dashed />
+    <T x={320} y={40} s={14} w={700} c={ROSE}>Unsafe public Wi-Fi</T>
+    <T x={320} y={180} s={12} c={SLATE} w={500}>The hacker reads and may change your messages. Use a VPN and https.</T>
+  </Svg>
+);
+
+const CybercrimeClasses = () => (
+  <Svg h={350} label="Classification of cybercrime">
+    {[[105, 38], [535, 38], [105, 178], [535, 178], [320, 300]].map(([x, y], i) => <line key={i} x1={320} y1={175} x2={x} y2={y} stroke={SLATE} strokeWidth="2.5" strokeDasharray="6 5" />)}
+    <circle cx="320" cy="175" r="52" fill={ROSE} /><T x={320} y={171} s={15} w={800} c="#fff">Cyber-</T><T x={320} y={189} s={15} w={800} c="#fff">crime</T>
+    <Tile x={10} y={10} w={190} h={56} lines={['Against individuals', 'identity theft, phishing']} />
+    <Tile x={440} y={10} w={190} h={56} lines={['Against organisations', 'data breach, ransomware']} fill="#dcfce7" stroke={GREEN} />
+    <Tile x={10} y={150} w={190} h={56} lines={['Against government', 'cyberterrorism, warfare']} fill="#fef3c7" stroke={AMBER} />
+    <Tile x={440} y={150} w={190} h={56} lines={['Against property', 'card fraud, IP theft']} fill="#ede9fe" stroke="#7c3aed" />
+    <Tile x={225} y={274} w={190} h={56} lines={['Against society', 'child abuse, false news']} fill="#e2e8f0" stroke={SLATE} />
+  </Svg>
+);
+
+const PasswordRules = () => {
+  const tiles: [string, string, string, string][] = [
+    ['1', 'Make it 12', 'characters or longer', BLUE], ['2', 'Mix letters,', 'numbers, symbols', GREEN], ['3', 'No personal data', '(name, birthday)', ROSE], ['4', 'Combine', 'unrelated words', '#7c3aed'],
+    ['5', 'Avoid words', 'found in a dictionary', AMBER], ['6', 'Change it', 'regularly', '#0891b2'], ['7', 'Use a', 'password manager', '#334155']];
+  return (
+    <Svg h={300} label="Seven rules for a strong password">
+      {tiles.map(([n, a, b, c], i) => {
+        const row = i < 4 ? 0 : 1; const col = i < 4 ? i : i - 4; const x = (row === 0 ? 10 : 85) + col * 155; const y = 10 + row * 112;
+        return (<g key={n}><rect x={x} y={y} width={145} height={100} rx="12" fill={c} /><circle cx={x + 24} cy={y + 24} r={15} fill="#fff" /><T x={x + 24} y={y + 30} s={16} w={800} c={c}>{n}</T><T x={x + 72} y={y + 62} s={13} w={700} c="#fff">{a}</T><T x={x + 72} y={y + 80} s={12} w={600} c="#fff">{b}</T></g>);
+      })}
+      <rect x={10} y={236} width={620} height={54} rx="10" fill="#f1f5f9" stroke="#cbd5e1" strokeWidth="2" />
+      <T x={30} y={258} s={13} w={700} c={ROSE} a="start">Weak: 1234 • password • amina2008</T>
+      <T x={30} y={278} s={13} w={700} c={GREEN} a="start">Strong: Mv!7-Bamboo$Kite#42</T>
+    </Svg>
+  );
+};
+
+const AuthFactors = () => (
+  <Svg h={220} label="Ways of proving who you are">
+    <Tile x={5} y={30} w={148} h={110} lines={['Something', 'you KNOW', 'password, PIN']} />
+    <Tile x={170} y={30} w={148} h={110} lines={['Something', 'you HAVE', 'phone, SIM, token']} fill="#dcfce7" stroke={GREEN} />
+    <Tile x={335} y={30} w={148} h={110} lines={['Something', 'you ARE', 'fingerprint, face']} fill="#fef3c7" stroke={AMBER} />
+    <Tile x={500} y={30} w={135} h={110} lines={['How you', 'BEHAVE', 'typing, swiping']} fill="#ede9fe" stroke="#7c3aed" />
+    <T x={320} y={175} s={13} w={700} c={SLATE}>Two or more of these together make strong security.</T>
+    <T x={320} y={196} s={12} w={500} c={SLATE}>Example: password (know) + code sent to your phone (have) = 2FA</T>
+  </Svg>
+);
+
+const TwoFaFlow = () => (
+  <Svg h={240} label="Two-factor authentication">
+    <Tile x={5} y={30} w={170} h={80} lines={['1. Password', 'something you know']} />
+    <Tile x={235} y={30} w={170} h={80} lines={['2. Code to phone', 'something you have']} fill="#fef3c7" stroke={AMBER} />
+    <Tile x={465} y={30} w={170} h={80} lines={['3. Access ✓', 'you are logged in']} fill="#dcfce7" stroke={GREEN} />
+    <Arrow x1={177} y1={70} x2={233} y2={70} /><Arrow x1={407} y1={70} x2={463} y2={70} />
+    <rect x={150} y={150} width={340} height={70} rx="12" fill="#ffe4e6" stroke={ROSE} strokeWidth="2" />
+    <T x={320} y={176} s={13} w={700} c={ROSE}>Hacker knows your password only</T>
+    <T x={320} y={198} s={13} w={600}>✗ has no code from your phone: blocked</T>
+    <Arrow x1={320} y1={148} x2={320} y2={112} color={ROSE} dashed />
+  </Svg>
+);
+
+const EncryptionFlow = () => (
+  <Svg h={240} label="Encryption and decryption">
+    <Tile x={10} y={55} w={120} h={70} lines={['FALU', 'plain message']} />
+    <Tile x={260} y={55} w={120} h={70} lines={['7214', 'secret code']} fill="#ffe4e6" stroke={ROSE} />
+    <Tile x={510} y={55} w={120} h={70} lines={['FALU', 'read again']} fill="#dcfce7" stroke={GREEN} />
+    <Arrow x1={132} y1={90} x2={258} y2={90} /><Arrow x1={382} y1={90} x2={508} y2={90} />
+    <T x={195} y={72} s={13} w={700} c={BLUE}>🔑 Encrypt</T><T x={445} y={72} s={13} w={700} c={BLUE}>🔑 Decrypt</T>
+    <T x={70} y={150} s={12} c={SLATE} w={500}>Sender</T><T x={320} y={150} s={12} c={SLATE} w={500}>Sent over the Internet</T><T x={570} y={150} s={12} c={SLATE} w={500}>Receiver</T>
+    <rect x={110} y={175} width={420} height={50} rx="10" fill="#f1f5f9" stroke="#cbd5e1" strokeWidth="2" />
+    <T x={320} y={197} s={13} w={600}>A hacker who catches the message sees only 7214.</T>
+    <T x={320} y={215} s={12} w={500} c={SLATE}>Without the key it cannot be read.</T>
+  </Svg>
+);
+
+const DigitalSignature = () => (
+  <Svg h={220} label="Digital signature">
+    <Tile x={5} y={35} w={180} h={90} lines={['1. Sender signs', 'a unique code is', 'attached to the file']} />
+    <Tile x={230} y={35} w={180} h={90} lines={['2. Sent', 'by email or', 'online transaction']} fill="#fef3c7" stroke={AMBER} />
+    <Tile x={455} y={35} w={180} h={90} lines={['3. Receiver checks', 'genuine and not', 'changed ✓']} fill="#dcfce7" stroke={GREEN} />
+    <Arrow x1={187} y1={80} x2={228} y2={80} /><Arrow x1={412} y1={80} x2={453} y2={80} />
+    <T x={320} y={165} s={13} w={600}>Works like a handwritten signature, but in digital form.</T>
+    <T x={320} y={188} s={12} c={SLATE} w={500}>It stops fraud and protects the integrity of information.</T>
+  </Svg>
+);
+
+const FirewallDiagram = () => (
+  <Svg h={270} label="A firewall protects a network">
+    <rect x={10} y={60} width={170} height={150} rx="12" fill="#dbeafe" stroke={BLUE} strokeWidth="2" />
+    <T x={95} y={82} s={13} w={800} c={BLUE}>Your network (LAN)</T>
+    {[0, 1, 2].map(i => <g key={i}><rect x={30 + i * 50} y={110} width={38} height={28} rx="3" fill="#fff" stroke={BLUE} strokeWidth="2" /><rect x={42 + i * 50} y={140} width={14} height={6} fill={BLUE} /></g>)}
+    <T x={95} y={180} s={12} w={500} c={SLATE}>School computers</T>
+    <rect x={265} y={30} width={60} height={210} rx="4" fill="#e11d48" />
+    {[0, 1, 2, 3, 4, 5, 6].map(i => <line key={i} x1={265} y1={30 + i * 30} x2={325} y2={30 + i * 30} stroke="#fecdd3" strokeWidth="2" />)}
+    <line x1={295} y1={30} x2={295} y2={240} stroke="#fecdd3" strokeWidth="2" />
+    <T x={295} y={260} s={14} w={800} c={ROSE}>FIREWALL</T>
+    <ellipse cx="545" cy="135" rx="90" ry="90" fill="#f1f5f9" stroke={SLATE} strokeWidth="2" />
+    <T x={545} y={135} s={15} w={800}>INTERNET</T><T x={545} y={155} s={12} w={500} c={SLATE}>(WAN)</T>
+    <Arrow x1={455} y1={95} x2={330} y2={95} color={ROSE} /><T x={392} y={84} s={12} w={700} c={ROSE}>✗ hackers</T>
+    <Arrow x1={455} y1={175} x2={185} y2={175} color={GREEN} /><T x={392} y={196} s={12} w={700} c={GREEN}>✓ safe traffic</T>
+  </Svg>
+);
+
+const BackupRule = () => (
+  <Svg h={210} label="The 3-2-1 backup rule">
+    {([['3', 'copies of your', 'important data', LIGHT, BLUE, 10], ['2', 'different devices', '(PC + flash disk)', '#dcfce7', GREEN, 222], ['1', 'copy in another place', 'or in the cloud', '#fef3c7', AMBER, 435]] as [string, string, string, string, string, number][]).map(([n, a, b, f, st, x]) => (
+      <g key={n}><rect x={x} y={25} width={195} height={110} rx="12" fill={f} stroke={st} strokeWidth="2" /><T x={x + 97} y={72} s={38} w={800} c={st}>{n}</T><T x={x + 97} y={97} s={13} w={700}>{a}</T><T x={x + 97} y={116} s={12} w={500} c={SLATE}>{b}</T></g>))}
+    <T x={320} y={172} s={13} w={600}>If a flood, fire or ransomware destroys one copy, the others are safe.</T>
+    <T x={320} y={193} s={12} c={SLATE} w={500}>Back up regularly, not only once.</T>
+  </Svg>
+);
+
+const HttpsCheck = () => (
+  <Svg h={250} label="How to recognise a secure website">
+    <rect x={10} y={15} width={620} height={46} rx="23" fill="#f0fdf4" stroke={GREEN} strokeWidth="3" />
+    <T x={42} y={44} s={18}>🔒</T><T x={75} y={44} s={16} w={700} a="start" c={GREEN}>https://</T><T x={150} y={44} s={16} w={500} a="start">www.mybank.co.tz</T><T x={600} y={44} s={18} c={GREEN}>✓</T>
+    <rect x={10} y={72} width={620} height={46} rx="23" fill="#fff1f2" stroke={ROSE} strokeWidth="3" />
+    <T x={42} y={101} s={16}>⚠</T><T x={75} y={101} s={16} w={700} a="start" c={ROSE}>http://</T><T x={142} y={101} s={16} w={500} a="start">www.my-b4nk-login.xyz</T><T x={600} y={101} s={18} c={ROSE}>✗</T>
+    <Tile x={10} y={135} w={148} h={95} lines={['https', 'the s means', 'secure (SSL)']} s={13} fill="#dcfce7" stroke={GREEN} />
+    <Tile x={170} y={135} w={148} h={95} lines={['Padlock', 'click it to see', 'security details']} s={13} />
+    <Tile x={330} y={135} w={148} h={95} lines={['Spelling', 'domain name is', 'correct and normal']} s={13} fill="#fef3c7" stroke={AMBER} />
+    <Tile x={490} y={135} w={140} h={95} lines={['Who is', 'search to see', 'who owns it']} s={13} fill="#ede9fe" stroke="#7c3aed" />
+  </Svg>
+);
+
+const ForensicsSteps = () => {
+  const st = ['Identification', 'Preservation', 'Collection', 'Examination', 'Analysis', 'Documentation', 'Presentation', 'Response and prevention'];
+  const sub = ['find the devices', 'make forensic copies', 'gather the evidence', 'look for clues', 'how it happened', 'write the report', 'show in court', 'stop it happening again'];
+  return (
+    <Svg h={250} label="Steps of computer forensics">
+      {st.map((s, i) => {
+        const x = 10 + (i % 4) * 158; const y = 20 + Math.floor(i / 4) * 110; const col = i < 4 ? BLUE : GREEN;
+        return (<g key={s}><rect x={x} y={y} width={148} height={84} rx="12" fill={i < 4 ? LIGHT : '#dcfce7'} stroke={col} strokeWidth="2" /><circle cx={x + 18} cy={y + 18} r={12} fill={col} /><T x={x + 18} y={y + 23} s={13} w={800} c="#fff">{i + 1}</T><T x={x + 74} y={y + 48} s={12} w={800}>{s.length > 16 ? 'Response and' : s}</T><T x={x + 74} y={y + (s.length > 16 ? 64 : 66)} s={11} w={500} c={SLATE}>{s.length > 16 ? 'prevention' : sub[i]}</T></g>);
+      })}
+      {[0, 1, 2].map(i => <Arrow key={i} x1={160 + i * 158} y1={62} x2={168 + i * 158} y2={62} />)}
+      {[4, 5, 6].map((_, i) => <Arrow key={i} x1={160 + i * 158} y1={172} x2={168 + i * 158} y2={172} />)}
+      <T x={320} y={242} s={12} w={500} c={SLATE}>Computer forensics = investigating digital devices to find evidence of cybercrime.</T>
+    </Svg>
+  );
+};
+
+const CloudThreats = () => (
+  <Svg h={340} label="Security challenges in the cloud">
+    {[[100, 40], [100, 170], [100, 300], [540, 40], [540, 170], [540, 300]].map(([x, y], i) => <line key={i} x1={320} y1={170} x2={x} y2={y} stroke={SLATE} strokeWidth="2.5" strokeDasharray="6 5" />)}
+    <ellipse cx="320" cy="170" rx="85" ry="55" fill={BLUE} /><T x={320} y={166} s={17} w={800} c="#fff">CLOUD</T><T x={320} y={186} s={12} w={500} c="#bfdbfe">remote servers</T>
+    <Tile x={5} y={12} w={190} h={56} lines={['Data breaches', 'and data loss']} fill="#ffe4e6" stroke={ROSE} />
+    <Tile x={5} y={142} w={190} h={56} lines={['Unauthorised access', 'stolen logins']} fill="#fef3c7" stroke={AMBER} />
+    <Tile x={5} y={272} w={190} h={56} lines={['Insider threats', 'careless or angry staff']} fill="#ede9fe" stroke="#7c3aed" />
+    <Tile x={445} y={12} w={190} h={56} lines={['Insecure APIs', 'weak interfaces']} fill="#dcfce7" stroke={GREEN} />
+    <Tile x={445} y={142} w={190} h={56} lines={['Compliance and', 'legal issues']} />
+    <Tile x={445} y={272} w={190} h={56} lines={['Denial of Service', 'too much traffic']} fill="#e2e8f0" stroke={SLATE} />
+  </Svg>
+);
+
+const CaseTimeline = () => {
+  const ev = [['2010', 'Stuxnet', 'cyber warfare worm'], ['2013-14', 'Yahoo', '3 billion accounts'], ['2017', 'WannaCry', 'ransomware'], ['2017', 'Equifax', '147 million people'], ['2020-21', 'SolarWinds', 'supply chain'], ['2021', 'Colonial Pipeline', 'ransomware']];
+  return (
+    <Svg h={250} label="Major cyber attacks timeline">
+      <line x1={20} y1={125} x2={620} y2={125} stroke={SLATE} strokeWidth="4" />
+      {ev.map(([y, n, t], i) => {
+        const x = 55 + i * 106; const up = i % 2 === 0;
+        return (<g key={n}><circle cx={x} cy={125} r={9} fill={ROSE} stroke="#fff" strokeWidth="3" /><line x1={x} y1={up ? 116 : 134} x2={x} y2={up ? 85 : 165} stroke={ROSE} strokeWidth="2" /><T x={x} y={up ? 40 : 190} s={13} w={800} c={ROSE}>{y}</T><T x={x} y={up ? 60 : 210} s={13} w={700}>{n}</T><T x={x} y={up ? 77 : 227} s={11} w={500} c={SLATE}>{t}</T></g>);
+      })}
+    </Svg>
+  );
+};
+
 export const DIAGRAMS: Record<string, React.FC> = {
   'network-of-networks': NetworkOfNetworks,
   'timeline': Timeline,
@@ -443,6 +730,27 @@ export const DIAGRAMS: Record<string, React.FC> = {
   'iot-hub': IotHub,
   'ethics-map': EthicsMap,
   'modem-flow': ModemFlow,
+  'cia-triad': CiaTriad,
+  'cyber-words': CyberWords,
+  'threat-types': ThreatTypes,
+  'threat-vs-attack': ThreatVsAttack,
+  'hacker-hats': HackerHats,
+  'phishing-flow': PhishingFlow,
+  'ransomware-flow': RansomwareFlow,
+  'ddos-attack': DdosAttack,
+  'mitm-attack': MitmAttack,
+  'cybercrime-classes': CybercrimeClasses,
+  'password-rules': PasswordRules,
+  'auth-factors': AuthFactors,
+  'twofa-flow': TwoFaFlow,
+  'encryption-flow': EncryptionFlow,
+  'digital-signature': DigitalSignature,
+  'firewall-diagram': FirewallDiagram,
+  'backup-rule': BackupRule,
+  'https-check': HttpsCheck,
+  'forensics-steps': ForensicsSteps,
+  'cloud-threats': CloudThreats,
+  'case-timeline': CaseTimeline,
 };
 
 export const Diagram = ({ id }: { id: string }) => {

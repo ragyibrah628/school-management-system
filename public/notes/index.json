@@ -1,16 +1,25 @@
 {
-  "version": 1,
-  "subjects": [
+ "version": 1,
+ "subjects": [
+  {
+   "subject": "Computer Science",
+   "forms": [
     {
-      "subject": "Computer Science",
-      "forms": [
-        {
-          "form": 2,
-          "chapters": [
-            { "no": 1, "title": "The Internet", "file": "computer-science/form-2/internet.json" }
-          ]
-        }
-      ]
+     "form": 2,
+     "chapters": [
+      {
+       "no": 1,
+       "title": "The Internet",
+       "file": "computer-science/form-2/internet.json"
+      },
+      {
+       "no": 2,
+       "title": "Cybersecurity",
+       "file": "computer-science/form-2/cybersecurity.json"
+      }
+     ]
     }
-  ]
+   ]
+  }
+ ]
 }
