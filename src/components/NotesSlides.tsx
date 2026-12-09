@@ -252,6 +252,19 @@ const Slideshow = ({ ch, schoolName, onClose }: { ch: Chapter; schoolName: strin
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
   }, [next, prev, onClose]);
+  // mouse wheel: scroll down = next, scroll up = back (one step per scroll, so a fast wheel does not skip slides)
+  const lastWheel = useRef(0);
+  useEffect(() => {
+    const onWheel = (e: WheelEvent) => {
+      e.preventDefault();
+      const now = Date.now();
+      if (Math.abs(e.deltaY) < 4 || now - lastWheel.current < 380) return;
+      lastWheel.current = now;
+      if (e.deltaY > 0) next(); else prev();
+    };
+    window.addEventListener('wheel', onWheel, { passive: false });
+    return () => window.removeEventListener('wheel', onWheel);
+  }, [next, prev]);
   useEffect(() => () => { if (document.fullscreenElement) document.exitFullscreen?.(); }, []);
   const tr = `ns-t${idx % 4}`;
   const pct = ((idx + (maxStep ? step / (maxStep + 1) : 0)) / (frames.length - 1)) * 100;

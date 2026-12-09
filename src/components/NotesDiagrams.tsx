@@ -706,6 +706,305 @@ const CaseTimeline = () => {
   );
 };
 
+// ---------------------------------------------------------------- Chapter 3: Introduction to computer programming
+const UgaliSteps = () => (
+  <Svg h={230} label="Making ugali is like writing a program">
+    <Tile x={5} y={25} w={135} h={80} lines={['Step 1', 'Boil water', 'in a pot']} />
+    <Tile x={170} y={25} w={135} h={80} lines={['Step 2', 'Add maize flour', 'slowly, stirring']} fill="#dcfce7" stroke={GREEN} />
+    <Tile x={335} y={25} w={135} h={80} lines={['Step 3', 'Keep stirring', 'until thick']} fill="#fef3c7" stroke={AMBER} />
+    <Tile x={500} y={25} w={135} h={80} lines={['Step 4', 'Cook until firm', 'and not sticky']} fill="#ffe4e6" stroke={ROSE} />
+    <Arrow x1={142} y1={65} x2={168} y2={65} /><Arrow x1={307} y1={65} x2={333} y2={65} /><Arrow x1={472} y1={65} x2={498} y2={65} />
+    <rect x={10} y={130} width={620} height={85} rx="12" fill="#f1f5f9" stroke="#cbd5e1" strokeWidth="2" />
+    <T x={320} y={157} s={14} w={800}>A program is also a list of clear steps in the correct order.</T>
+    <T x={320} y={181} s={13} w={500} c={SLATE}>Skip a step or change the order and you get a wrong result (watery or burnt ugali).</T>
+    <T x={320} y={201} s={13} w={500} c={SLATE}>In a program, this gives errors or wrong answers.</T>
+  </Svg>
+);
+
+const HwSw = () => (
+  <Svg h={290} label="Hardware and software">
+    <rect x={10} y={10} width={300} height={270} rx="14" fill="#eff6ff" stroke={BLUE} strokeWidth="2" />
+    <T x={160} y={38} s={17} w={800} c={BLUE}>HARDWARE</T><T x={160} y={56} s={12} w={500} c={SLATE}>the part you can see and touch</T>
+    {[['CPU', 'the brain; follows instructions'], ['RAM (main memory)', 'fast, temporary storage'], ['Storage (HDD / SSD)', 'keeps data for later'], ['Input devices', 'keyboard, mouse'], ['Output devices', 'monitor, printer']].map(([a, b], i) => (
+      <g key={a}><circle cx={32} cy={88 + i * 38} r={5} fill={BLUE} /><T x={46} y={92 + i * 38} s={13} w={700} a="start">{a}</T><T x={46} y={107 + i * 38} s={11} w={500} c={SLATE} a="start">{b}</T></g>))}
+    <rect x={330} y={10} width={300} height={270} rx="14" fill="#f0fdf4" stroke={GREEN} strokeWidth="2" />
+    <T x={480} y={38} s={17} w={800} c={GREEN}>SOFTWARE</T><T x={480} y={56} s={12} w={500} c={SLATE}>the invisible part: instructions</T>
+    {[['System software', 'helps the computer run: Windows, macOS'], ['Application software', 'typing, drawing, browsing'], ['Utility tools', 'virus scanners, backup programs']].map(([a, b], i) => (
+      <g key={a}><circle cx={352} cy={92 + i * 52} r={5} fill={GREEN} /><T x={366} y={96 + i * 52} s={13} w={700} a="start">{a}</T><T x={366} y={112 + i * 52} s={11} w={500} c={SLATE} a="start">{b}</T></g>))}
+    <T x={480} y={265} s={12} w={600} c={INK}>Software tells hardware what to do.</T>
+  </Svg>
+);
+
+const BinaryBits = () => {
+  const cell = (x: number, y: number, d: string, k: string) => (<g key={k}><rect x={x} y={y} width={34} height={36} rx="5" fill={d === '1' ? '#dbeafe' : '#fff'} stroke={BLUE} strokeWidth="2" /><T x={x + 17} y={y + 24} s={18} w={800} c={d === '1' ? BLUE : SLATE}>{d}</T></g>);
+  return (
+    <Svg h={250} label="Bits and bytes">
+      <Tile x={10} y={10} w={190} h={60} lines={['1 bit', 'a single 0 or 1']} />
+      <Tile x={220} y={10} w={410} h={60} lines={['1 byte = 8 bits', 'can store one small piece of information, like a letter']} fill="#dcfce7" stroke={GREEN} />
+      <T x={10} y={118} s={14} w={700} a="start">Letter "A"</T>
+      {'01000001'.split('').map((d, i) => cell(250 + i * 42, 95, d, 'a' + i))}
+      <T x={10} y={178} s={14} w={700} a="start">Number 157</T>
+      {'10011101'.split('').map((d, i) => cell(250 + i * 42, 155, d, 'n' + i))}
+      <T x={320} y={228} s={12} w={500} c={SLATE}>Computers use only 0s and 1s (binary) to store words, pictures and sound.</T>
+    </Svg>
+  );
+};
+
+const ProgramRun = () => (
+  <Svg h={230} label="How a program runs">
+    <Tile x={5} y={25} w={135} h={85} lines={['1. Write', 'a list of', 'instructions']} />
+    <Tile x={170} y={25} w={135} h={85} lines={['2. Save', 'on the hard', 'drive or SSD']} fill="#fef3c7" stroke={AMBER} />
+    <Tile x={335} y={25} w={135} h={85} lines={['3. Run', 'program is copied', 'into RAM']} fill="#dcfce7" stroke={GREEN} />
+    <Tile x={500} y={25} w={135} h={85} lines={['4. CPU', 'reads and follows', 'the instructions']} fill="#ede9fe" stroke="#7c3aed" />
+    <Arrow x1={142} y1={67} x2={168} y2={67} /><Arrow x1={307} y1={67} x2={333} y2={67} /><Arrow x1={472} y1={67} x2={498} y2={67} />
+    <rect x={10} y={135} width={620} height={80} rx="12" fill="#f1f5f9" stroke="#cbd5e1" strokeWidth="2" />
+    <T x={320} y={162} s={14} w={800}>What the CPU does very fast</T>
+    <T x={320} y={190} s={13} w={500}>read from memory • calculate • move data • compare numbers</T>
+  </Svg>
+);
+
+const Translators = () => {
+  const row = (y: number, a: string, mid: string, b: string, c: string, f: string, s: string) => (
+    <g key={mid}>
+      <Tile x={10} y={y} w={190} h={64} lines={a.split('|')} />
+      <Tile x={245} y={y} w={150} h={64} lines={[mid, c]} fill={f} stroke={s} />
+      <Tile x={440} y={y} w={190} h={64} lines={b.split('|')} fill="#dcfce7" stroke={GREEN} />
+      <Arrow x1={202} y1={y + 32} x2={243} y2={y + 32} /><Arrow x1={397} y1={y + 32} x2={438} y2={y + 32} />
+    </g>);
+  return (
+    <Svg h={290} label="Assembler, compiler and interpreter">
+      {row(15, 'Assembly language|program', 'Assembler', 'Machine language|(0s and 1s)', 'assembly to machine', '#fef3c7', AMBER)}
+      {row(105, 'High-level source code|(C, Java, C++)', 'Compiler', 'Executable file|(whole program at once)', 'whole program', '#ede9fe', '#7c3aed')}
+      {row(195, 'High-level source code|(Python, PHP, Ruby)', 'Interpreter', 'Runs one line|at a time', 'line by line', '#ffe4e6', ROSE)}
+    </Svg>
+  );
+};
+
+const IdeParts = () => (
+  <Svg h={270} label="Parts of an IDE">
+    <rect x={10} y={10} width={620} height={200} rx="14" fill="#f8fafc" stroke={BLUE} strokeWidth="2.5" />
+    <T x={320} y={40} s={16} w={800} c={BLUE}>IDE = Integrated Development Environment (all tools in one place)</T>
+    {[['Code editor', 'write code; colours and hints'], ['Compiler or', 'interpreter: runs code'], ['Debugger', 'find and fix mistakes'], ['Build tools', 'automate checking and testing'], ['Other tools', 'projects, files, teamwork']].map(([a, b], i) => (
+      <Tile key={a} x={22 + i * 120} y={65} w={112} h={120} lines={[a, ...(b.length > 20 ? [b.slice(0, b.lastIndexOf(' ', 20)), b.slice(b.lastIndexOf(' ', 20) + 1)] : [b])]} fill={['#dbeafe', '#dcfce7', '#fef3c7', '#ede9fe', '#ffe4e6'][i]} stroke={[BLUE, GREEN, AMBER, '#7c3aed', ROSE][i]} s={12} />))}
+    <T x={320} y={240} s={13} w={600}>Examples: Visual Studio, PyCharm, Eclipse</T>
+    <T x={320} y={258} s={12} w={500} c={SLATE}>Like a super-helpful toolbox for building programs.</T>
+  </Svg>
+);
+
+const LangClassification = () => (
+  <Svg h={300} label="Classification of programming languages">
+    <Box x={220} y={8} w={200} h={38} text="Programming languages" />
+    <Arrow x1={290} y1={48} x2={120} y2={78} /><Arrow x1={350} y1={48} x2={445} y2={78} />
+    <Box x={20} y={80} w={200} h={36} text="Low-level" fill="#fef3c7" stroke={AMBER} />
+    <Box x={250} y={80} w={380} h={36} text="High-level" fill="#dcfce7" stroke={GREEN} />
+    <Tile x={20} y={130} w={200} h={52} lines={['Machine language', 'binary 0s and 1s']} fill="#fffbeb" stroke={AMBER} s={13} />
+    <Tile x={20} y={192} w={200} h={52} lines={['Assembly language', 'ADD, MOV, SUB']} fill="#fffbeb" stroke={AMBER} s={13} />
+    {[['Procedural', 'C, Pascal, Fortran'], ['Object-oriented', 'Java, C++, Python'], ['Functional', 'Haskell, Lisp, F#'], ['Scripting', 'Python, JavaScript, Perl'], ['Logic-based', 'Prolog'], ['Domain-specific', 'HTML, SQL']].map(([a, b], i) => (
+      <Tile key={a} x={250 + (i % 2) * 195} y={130 + Math.floor(i / 2) * 55} w={185} h={48} lines={[a, b]} fill="#f0fdf4" stroke={GREEN} s={13} />))}
+  </Svg>
+);
+
+const Generations = () => {
+  const names = ['5GL', '4GL', '3GL', '2GL', '1GL'];
+  const cols = ['#c4b5fd', '#93c5fd', '#7dd3fc', '#86efac', '#fde68a'];
+  const labels = [['5th: natural language, AI', 'Prolog, Mercury, OPS5'], ['4th: very high-level', 'SQL, Python, PHP, JavaScript'], ['3rd: high-level', 'C, C++, Java, Pascal, COBOL'], ['2nd: assembly language', 'mnemonics such as ADD, MOV'], ['1st: machine language', 'binary 0s and 1s']];
+  const w = (y: number) => ((y - 10) / 270) * 140;
+  return (
+    <Svg h={295} label="Generations of programming languages">
+      {names.map((n, i) => {
+        const y1 = 10 + i * 54; const y2 = y1 + 54;
+        return (<g key={n}>
+          <polygon points={`${150 - w(y1)},${y1} ${150 + w(y1)},${y1} ${150 + w(y2)},${y2} ${150 - w(y2)},${y2}`} fill={cols[i]} stroke="#fff" strokeWidth="3" />
+          <T x={150} y={y1 + 33} s={i === 0 ? 11 : 14} w={800}>{n}</T>
+          <line x1={150 + w(y1 + 27)} y1={y1 + 27} x2={300} y2={y1 + 27} stroke={SLATE} strokeWidth="1.5" strokeDasharray="4 4" />
+          <T x={310} y={y1 + 24} s={13} w={700} a="start">{labels[i][0]}</T><T x={310} y={y1 + 42} s={12} w={500} c={SLATE} a="start">{labels[i][1]}</T>
+        </g>);
+      })}
+    </Svg>
+  );
+};
+
+const AlgorithmParts = () => (
+  <Svg h={250} label="An algorithm turns input into output">
+    <Tile x={10} y={25} w={170} h={80} lines={['INPUT', 'data given', 'e.g. 8, 3, 5, 2, 7']} />
+    <Tile x={235} y={25} w={170} h={80} lines={['PROCESS', 'the algorithm:', 'compare one by one']} fill="#fef3c7" stroke={AMBER} />
+    <Tile x={460} y={25} w={170} h={80} lines={['OUTPUT', 'the result', 'largest number = 8']} fill="#dcfce7" stroke={GREEN} />
+    <Arrow x1={182} y1={65} x2={233} y2={65} /><Arrow x1={407} y1={65} x2={458} y2={65} />
+    <T x={320} y={140} s={14} w={800}>Four characteristics of a good algorithm</T>
+    {[['Has input', 10], ['Gives output', 170], ['Finite: it must stop', 330], ['Definite: clear steps', 490]].map(([t, x]) => (
+      <g key={t as string}><rect x={x as number} y={155} width={140} height={44} rx="22" fill="#eff6ff" stroke={BLUE} strokeWidth="2" /><T x={(x as number) + 70} y={182} s={12} w={700}>{t}</T></g>))}
+    <T x={320} y={232} s={12} w={500} c={SLATE}>An algorithm is a step-by-step procedure to solve a specific problem.</T>
+  </Svg>
+);
+
+const FlowchartSymbols = () => (
+  <Svg h={290} label="Flowchart symbols and pseudocode">
+    <rect x={10} y={20} width={110} height={44} rx="22" fill="#dcfce7" stroke={GREEN} strokeWidth="2.5" /><T x={65} y={47} s={13} w={700}>Start / End</T>
+    <polygon points="165,64 280,64 265,20 150,20" transform="translate(0,0)" fill="#dbeafe" stroke={BLUE} strokeWidth="2.5" /><T x={215} y={47} s={13} w={700}>Input / Output</T>
+    <rect x={300} y={20} width={110} height={44} fill="#fef3c7" stroke={AMBER} strokeWidth="2.5" /><T x={355} y={47} s={13} w={700}>Process</T>
+    <polygon points="480,15 540,42 480,69 420,42" fill="#ede9fe" stroke="#7c3aed" strokeWidth="2.5" /><T x={480} y={47} s={13} w={700}>Decision</T>
+    <Arrow x1={560} y1={42} x2={625} y2={42} /><T x={592} y={34} s={11} w={600} c={SLATE}>Flow</T>
+    <rect x={10} y={95} width={300} height={185} rx="12" fill="#f8fafc" stroke="#cbd5e1" strokeWidth="2" />
+    <T x={160} y={120} s={14} w={800} c={BLUE}>Pseudocode (words)</T>
+    {['Start', 'Read mark', 'If mark is 50 or more', '   Display "Pass"', 'Else', '   Display "Fail"', 'End'].map((l, i) => <text key={i} x={28} y={145 + i * 19} fontSize="13" fontFamily="monospace" fill={INK} xmlSpace="preserve">{l.replace(/ /g, ' ')}</text>)}
+    <rect x={330} y={95} width={300} height={185} rx="12" fill="#f8fafc" stroke="#cbd5e1" strokeWidth="2" />
+    <T x={480} y={120} s={14} w={800} c={BLUE}>Flowchart (picture)</T>
+    <rect x={425} y={130} width={110} height={26} rx="13" fill="#dcfce7" stroke={GREEN} strokeWidth="2" /><T x={480} y={148} s={12}>Start</T>
+    <Arrow x1={480} y1={157} x2={480} y2={167} />
+    <polygon points="440,168 520,168 530,190 450,190" fill="#dbeafe" stroke={BLUE} strokeWidth="2" /><T x={485} y={184} s={12}>Read mark</T>
+    <Arrow x1={485} y1={191} x2={485} y2={203} />
+    <polygon points="485,203 545,224 485,245 425,224" fill="#ede9fe" stroke="#7c3aed" strokeWidth="2" /><T x={485} y={228} s={11}>mark ≥ 50?</T>
+    <Arrow x1={425} y1={224} x2={372} y2={224} /><T x={398} y={217} s={11} c={GREEN} w={700}>Yes</T>
+    <T x={350} y={246} s={11} w={600}>Print Pass</T>
+    <Arrow x1={545} y1={224} x2={575} y2={224} /><T x={560} y={217} s={11} c={ROSE} w={700}>No</T>
+    <T x={600} y={246} s={11} w={600}>Print Fail</T>
+  </Svg>
+);
+
+const ControlFlow = () => {
+  const x0s = [10, 225, 440];
+  return (
+    <Svg h={310} label="Sequence, selection and iteration">
+      {x0s.map((x0, i) => <rect key={i} x={x0} y={8} width={190} height={296} rx="12" fill="#f8fafc" stroke="#cbd5e1" strokeWidth="2" />)}
+      {/* sequence */}
+      {['Gather ingredients', 'Prepare utensils', 'Make chapati'].map((t, i) => (<g key={t}><rect x={x0s[0] + 20} y={25 + i * 58} width={150} height={36} rx="6" fill="#dbeafe" stroke={BLUE} strokeWidth="2" /><T x={x0s[0] + 95} y={48 + i * 58} s={12} w={600}>{t}</T>{i < 2 && <Arrow x1={x0s[0] + 95} y1={62 + i * 58} x2={x0s[0] + 95} y2={82 + i * 58} />}</g>))}
+      <T x={x0s[0] + 95} y={222} s={15} w={800} c={BLUE}>1. Sequence</T>
+      <T x={x0s[0] + 95} y={243} s={12} w={500} c={SLATE}>one step after another,</T><T x={x0s[0] + 95} y={260} s={12} w={500} c={SLATE}>top to bottom</T>
+      {/* selection */}
+      <polygon points={`${x0s[1] + 95},25 ${x0s[1] + 150},65 ${x0s[1] + 95},105 ${x0s[1] + 40},65`} fill="#ede9fe" stroke="#7c3aed" strokeWidth="2" /><T x={x0s[1] + 95} y={69} s={12} w={700}>Sunny?</T>
+      <Arrow x1={x0s[1] + 52} y1={80} x2={x0s[1] + 47} y2={142} /><T x={x0s[1] + 28} y={115} s={12} w={800} c={GREEN}>T</T>
+      <Arrow x1={x0s[1] + 138} y1={80} x2={x0s[1] + 143} y2={142} /><T x={x0s[1] + 162} y={115} s={12} w={800} c={ROSE}>F</T>
+      <rect x={x0s[1] + 8} y={144} width={84} height={40} rx="6" fill="#dcfce7" stroke={GREEN} strokeWidth="2" /><T x={x0s[1] + 50} y={168} s={12} w={600}>Go outside</T>
+      <rect x={x0s[1] + 100} y={144} width={84} height={40} rx="6" fill="#ffe4e6" stroke={ROSE} strokeWidth="2" /><T x={x0s[1] + 142} y={168} s={12} w={600}>Stay indoors</T>
+      <T x={x0s[1] + 95} y={222} s={15} w={800} c="#7c3aed">2. Selection</T>
+      <T x={x0s[1] + 95} y={243} s={12} w={500} c={SLATE}>choose a path using</T><T x={x0s[1] + 95} y={260} s={12} w={500} c={SLATE}>a condition (if-else)</T>
+      {/* iteration */}
+      <polygon points={`${x0s[2] + 95},25 ${x0s[2] + 150},65 ${x0s[2] + 95},105 ${x0s[2] + 40},65`} fill="#fef3c7" stroke={AMBER} strokeWidth="2" /><T x={x0s[2] + 95} y={69} s={12} w={700}>i ≤ 5 ?</T>
+      <Arrow x1={x0s[2] + 95} y1={106} x2={x0s[2] + 95} y2={132} /><T x={x0s[2] + 108} y={122} s={12} w={800} c={GREEN}>T</T>
+      <rect x={x0s[2] + 45} y={134} width={100} height={36} rx="6" fill="#dcfce7" stroke={GREEN} strokeWidth="2" /><T x={x0s[2] + 95} y={157} s={12} w={600}>Print "Hello"</T>
+      <line x1={x0s[2] + 45} y1={152} x2={x0s[2] + 14} y2={152} stroke={SLATE} strokeWidth="2.5" /><line x1={x0s[2] + 14} y1={152} x2={x0s[2] + 14} y2={65} stroke={SLATE} strokeWidth="2.5" /><Arrow x1={x0s[2] + 14} y1={65} x2={x0s[2] + 40} y2={65} />
+      <Arrow x1={x0s[2] + 150} y1={65} x2={x0s[2] + 184} y2={65} color={ROSE} /><T x={x0s[2] + 168} y={55} s={12} w={800} c={ROSE}>F</T>
+      <T x={x0s[2] + 95} y={222} s={15} w={800} c={AMBER}>3. Iteration (loop)</T>
+      <T x={x0s[2] + 95} y={243} s={12} w={500} c={SLATE}>repeat while the</T><T x={x0s[2] + 95} y={260} s={12} w={500} c={SLATE}>condition is true</T>
+      <T x={x0s[2] + 95} y={286} s={11} w={500} c={SLATE}>for loop • while loop</T>
+    </Svg>
+  );
+};
+
+const DataTypes = () => (
+  <Svg h={260} label="Common data types">
+    {[['String', '"Hello, World!"', 'words, phrases, sentences', '#dbeafe', BLUE], ['Boolean', 'true / false', 'yes or no, on or off', '#dcfce7', GREEN], ['Integer', '1, -3, 42', 'whole numbers', '#fef3c7', AMBER], ['Float', '3.14, -0.001', 'numbers with a decimal point', '#ede9fe', '#7c3aed'], ['Character', "'a', '7', '$'", 'one letter, digit or symbol', '#ffe4e6', ROSE], ['Array', '[1, 2, 3, 4]', 'many values of the same type', '#e2e8f0', SLATE]].map(([t, e, d, f, s], i) => {
+      const x = 10 + (i % 3) * 210; const y = 12 + Math.floor(i / 3) * 122;
+      return (<g key={t}><rect x={x} y={y} width={200} height={110} rx="12" fill={f} stroke={s} strokeWidth="2" /><T x={x + 100} y={y + 30} s={16} w={800} c={s}>{t}</T><T x={x + 100} y={y + 62} s={15} w={700}>{e}</T><T x={x + 100} y={y + 88} s={12} w={500} c={SLATE}>{d}</T></g>);
+    })}
+  </Svg>
+);
+
+const PdlcCycle = () => {
+  const st = ['1. Problem definition', '2. Designing', '3. Coding', '4. Debugging', '5. Testing', '6. Documentation', '7. Maintenance'];
+  const cols = [BLUE, '#7c3aed', GREEN, ROSE, AMBER, '#0891b2', SLATE];
+  const pts = st.map((_, i) => { const a = (-90 + i * (360 / 7)) * Math.PI / 180; return [320 + 215 * Math.cos(a), 168 + 118 * Math.sin(a)]; });
+  return (
+    <Svg h={340} label="Program development life cycle">
+      <T x={320} y={165} s={26} w={800} c={BLUE}>PDLC</T><T x={320} y={186} s={12} w={500} c={SLATE}>repeats when changes are needed</T>
+      {pts.map((p, i) => { const q = pts[(i + 1) % 7]; const t1 = 0.4, t2 = 0.62; return <Arrow key={i} x1={p[0] + (q[0] - p[0]) * t1} y1={p[1] + (q[1] - p[1]) * t1} x2={p[0] + (q[0] - p[0]) * t2} y2={p[1] + (q[1] - p[1]) * t2} color={cols[i]} />; })}
+      {pts.map((p, i) => (<g key={i}><rect x={p[0] - 68} y={p[1] - 22} width={136} height={44} rx="22" fill="#fff" stroke={cols[i]} strokeWidth="3" /><T x={p[0]} y={p[1] + 5} s={13} w={700}>{st[i]}</T></g>))}
+    </Svg>
+  );
+};
+
+const ScratchAreas = () => (
+  <Svg h={310} label="Key areas of the Scratch screen">
+    <T x={75} y={20} s={12} w={700} c={ROSE}>Block palette</T><T x={265} y={20} s={12} w={700} c={BLUE}>Script (coding) area</T><T x={510} y={20} s={12} w={700} c={AMBER}>Stage</T>
+    <rect x={10} y={28} width={130} height={262} rx="10" fill="#fff" stroke={ROSE} strokeWidth="3" />
+    {[['Motion', '#4c97ff'], ['Looks', '#9966ff'], ['Sound', '#cf63cf'], ['Events', '#ffbf00'], ['Control', '#ffab19'], ['Sensing', '#5cb1d6'], ['Operators', '#59c059'], ['Variables', '#ff8c1a']].map(([n, c], i) => (<g key={n}><circle cx={30} cy={52 + i * 29} r={8} fill={c} /><T x={46} y={57 + i * 29} s={12} w={600} a="start">{n}</T></g>))}
+    <rect x={150} y={28} width={240} height={262} rx="10" fill="#fff" stroke={BLUE} strokeWidth="3" />
+    <rect x={175} y={60} width={150} height={32} rx="8" fill="#ffbf00" /><T x={250} y={81} s={12} w={700}>when 🏁 clicked</T>
+    <rect x={175} y={94} width={150} height={32} rx="8" fill="#4c97ff" /><T x={250} y={115} s={12} w={700} c="#fff">move 10 steps</T>
+    <T x={270} y={190} s={12} w={500} c={SLATE}>Drag blocks here and snap</T><T x={270} y={207} s={12} w={500} c={SLATE}>them together</T>
+    <rect x={400} y={28} width={230} height={150} rx="10" fill="#f0f9ff" stroke={AMBER} strokeWidth="3" />
+    <circle cx={515} cy={105} r={26} fill="#fb923c" /><T x={515} y={112} s={20}>🐱</T><T x={515} y={160} s={12} w={700} c={AMBER}>Sprite on the stage</T>
+    <rect x={400} y={188} width={150} height={102} rx="10" fill="#fff" stroke="#7c3aed" strokeWidth="3" /><T x={475} y={225} s={12} w={700} c="#7c3aed">Sprite pane</T><T x={475} y={245} s={11} w={500} c={SLATE}>all your sprites</T>
+    <rect x={560} y={188} width={70} height={102} rx="10" fill="#fff" stroke={GREEN} strokeWidth="3" /><T x={595} y={235} s={12} w={700} c={GREEN}>Backdrop</T>
+  </Svg>
+);
+
+const ScratchBlocks = () => {
+  const B = (x: number, y: number, w: number, c: string, t: string, tc = '#fff') => (<g key={t + x + y}><rect x={x} y={y} width={w} height={30} rx="7" fill={c} /><T x={x + w / 2} y={y + 20} s={12} w={700} c={tc}>{t}</T></g>);
+  return (
+    <Svg h={290} label="Examples of Scratch scripts">
+      <T x={110} y={22} s={13} w={800}>Make a sprite move</T>
+      {B(20, 35, 180, '#ffbf00', 'when 🏁 clicked', INK)}{B(20, 66, 180, '#4c97ff', 'move 10 steps')}
+      <T x={320} y={22} s={13} w={800}>Talking character</T>
+      {B(230, 35, 180, '#ffbf00', 'when 🏁 clicked', INK)}{B(230, 66, 180, '#9966ff', 'say Hello! for 2 seconds')}
+      <T x={535} y={22} s={13} w={800}>Simple animation</T>
+      {B(440, 35, 190, '#ffbf00', 'when 🏁 clicked', INK)}{B(440, 66, 190, '#ffab19', 'repeat 10')}{B(460, 97, 170, '#9966ff', 'next costume')}{B(460, 128, 170, '#ffab19', 'wait 0.5 seconds')}
+      <T x={320} y={188} s={13} w={800}>Block colours show the category</T>
+      {[['Motion', '#4c97ff'], ['Looks', '#9966ff'], ['Sound', '#cf63cf'], ['Events', '#ffbf00'], ['Control', '#ffab19'], ['Sensing', '#5cb1d6'], ['Operators', '#59c059'], ['Variables', '#ff8c1a']].map(([n, c], i) => (<g key={n}><rect x={10 + (i % 4) * 155} y={202 + Math.floor(i / 4) * 40} width={145} height={32} rx="16" fill={c} /><T x={82 + (i % 4) * 155} y={223 + Math.floor(i / 4) * 40} s={12} w={700} c={n === 'Events' ? INK : '#fff'}>{n}</T></g>))}
+    </Svg>
+  );
+};
+
+const ErrorTypes = () => (
+  <Svg h={240} label="Types of programming errors">
+    <Tile x={10} y={15} w={200} h={150} lines={['Syntax error', 'breaks the rules', 'of the language', 'missing bracket,', 'misspelt word']} fill="#ffe4e6" stroke={ROSE} />
+    <Tile x={220} y={15} w={200} h={150} lines={['Runtime error', 'happens while the', 'program is running', 'division by zero,', 'file not found']} fill="#fef3c7" stroke={AMBER} />
+    <Tile x={430} y={15} w={200} h={150} lines={['Logic error', 'no crash but the', 'answer is wrong', 'wrong formula,', 'faulty condition']} fill="#ede9fe" stroke="#7c3aed" />
+    <T x={110} y={195} s={12} w={600} c={ROSE}>program will not start</T><T x={320} y={195} s={12} w={600} c={AMBER}>program stops suddenly</T><T x={530} y={195} s={12} w={600} c="#7c3aed">hardest to find</T>
+    <T x={320} y={226} s={12} w={500} c={SLATE}>Debugging = finding and fixing these errors (bugs).</T>
+  </Svg>
+);
+
+const TryExcept = () => (
+  <Svg h={260} label="Exception handling with try and except">
+    <Tile x={5} y={95} w={140} h={70} lines={['try:', 'run the risky code', 'e.g. 10 / n']} />
+    <Arrow x1={147} y1={130} x2={190} y2={130} />
+    <polygon points="245,80 300,130 245,180 190,130" fill="#ede9fe" stroke="#7c3aed" strokeWidth="2.5" /><T x={245} y={135} s={13} w={700}>Error?</T>
+    <Arrow x1={285} y1={100} x2={345} y2={62} color={ROSE} /><T x={300} y={72} s={12} w={800} c={ROSE}>Yes</T>
+    <Arrow x1={285} y1={160} x2={345} y2={198} color={GREEN} /><T x={300} y={195} s={12} w={800} c={GREEN}>No</T>
+    <Tile x={347} y={30} w={170} h={64} lines={['except:', 'handle it, show a message']} fill="#ffe4e6" stroke={ROSE} s={13} />
+    <Tile x={347} y={166} w={170} h={64} lines={['continue normally', 'use the result']} fill="#dcfce7" stroke={GREEN} s={13} />
+    <Arrow x1={519} y1={62} x2={555} y2={110} /><Arrow x1={519} y1={198} x2={555} y2={150} />
+    <Tile x={545} y={105} w={90} h={50} lines={['Program', 'keeps running']} fill="#e2e8f0" stroke={SLATE} s={12} />
+    <T x={320} y={250} s={12} w={500} c={SLATE}>Without exception handling, the program may crash.</T>
+  </Svg>
+);
+
+const ReactionGame = () => (
+  <Svg h={290} label="Steps of the Scratch reaction game">
+    <Tile x={5} y={15} w={135} h={70} lines={['1. Say', 'Wait for the', 'green light']} />
+    <Tile x={170} y={15} w={135} h={70} lines={['2. Wait', 'a random time', '(2 to 5 seconds)']} fill="#fef3c7" stroke={AMBER} />
+    <Tile x={335} y={15} w={135} h={70} lines={['3. Say Green light!', 'timer starts', '(Game start)']} fill="#dcfce7" stroke={GREEN} s={12} />
+    <Tile x={500} y={15} w={135} h={70} lines={['4. Player', 'presses the', 'space key']} fill="#ede9fe" stroke="#7c3aed" />
+    <Arrow x1={142} y1={50} x2={168} y2={50} /><Arrow x1={307} y1={50} x2={333} y2={50} /><Arrow x1={472} y1={50} x2={498} y2={50} />
+    <Arrow x1={567} y1={87} x2={567} y2={115} />
+    <Tile x={470} y={118} w={165} h={64} lines={['5. Reaction time', '= timer − game start']} fill="#dbeafe" s={13} />
+    <Arrow x1={468} y1={150} x2={420} y2={150} />
+    <polygon points="360,105 420,150 360,195 300,150" fill="#fef3c7" stroke={AMBER} strokeWidth="2.5" /><T x={360} y={154} s={12} w={700}>time &lt; 1 ?</T>
+    <Arrow x1={310} y1={132} x2={258} y2={124} color={GREEN} /><T x={290} y={118} s={12} w={800} c={GREEN}>Yes</T>
+    <Arrow x1={310} y1={170} x2={258} y2={206} color={ROSE} /><T x={292} y={198} s={12} w={800} c={ROSE}>No</T>
+    <Tile x={110} y={102} w={145} h={44} lines={['Say "Great job!"']} fill="#dcfce7" stroke={GREEN} s={13} />
+    <Tile x={110} y={184} w={145} h={44} lines={['Say "Try again!"']} fill="#ffe4e6" stroke={ROSE} s={13} />
+    <Arrow x1={110} y1={130} x2={62} y2={148} color={SLATE} /><Arrow x1={110} y1={206} x2={62} y2={188} color={SLATE} />
+    <Tile x={5} y={150} w={68} h={50} lines={['Reset', 'restart']} fill="#e2e8f0" stroke={SLATE} s={11} />
+    <T x={320} y={255} s={12} w={600}>Uses variables, events, a timer, a random number and an if-else condition.</T>
+    <T x={320} y={274} s={12} w={500} c={SLATE}>The game can restart after each round.</T>
+  </Svg>
+);
+
+const CareersHub = () => (
+  <Svg h={320} label="Careers in programming">
+    {[[105, 36], [105, 156], [105, 276], [535, 36], [535, 156], [535, 276]].map(([x, y], i) => <line key={i} x1={320} y1={156} x2={x} y2={y} stroke={SLATE} strokeWidth="2.5" strokeDasharray="6 5" />)}
+    <circle cx="320" cy="156" r="56" fill={BLUE} /><T x={320} y={152} s={15} w={800} c="#fff">Coding</T><T x={320} y={171} s={15} w={800} c="#fff">skills</T>
+    <Tile x={10} y={10} w={190} h={52} lines={['Software developer', 'builds apps and systems']} s={13} />
+    <Tile x={10} y={130} w={190} h={52} lines={['Game developer', 'designs and programs games']} s={13} fill="#dcfce7" stroke={GREEN} />
+    <Tile x={10} y={250} w={190} h={52} lines={['Web developer', 'websites and web apps']} s={13} fill="#fef3c7" stroke={AMBER} />
+    <Tile x={440} y={10} w={190} h={52} lines={['Data scientist', 'analyses large data']} s={13} fill="#ede9fe" stroke="#7c3aed" />
+    <Tile x={440} y={130} w={190} h={52} lines={['Cybersecurity expert', 'protects systems']} s={13} fill="#ffe4e6" stroke={ROSE} />
+    <Tile x={440} y={250} w={190} h={52} lines={['AI and ML engineer', 'smart systems']} s={13} fill="#e2e8f0" stroke={SLATE} />
+  </Svg>
+);
+
 export const DIAGRAMS: Record<string, React.FC> = {
   'network-of-networks': NetworkOfNetworks,
   'timeline': Timeline,
@@ -751,6 +1050,25 @@ export const DIAGRAMS: Record<string, React.FC> = {
   'forensics-steps': ForensicsSteps,
   'cloud-threats': CloudThreats,
   'case-timeline': CaseTimeline,
+  'ugali-steps': UgaliSteps,
+  'hw-sw': HwSw,
+  'binary-bits': BinaryBits,
+  'program-run': ProgramRun,
+  'translators': Translators,
+  'ide-parts': IdeParts,
+  'lang-classification': LangClassification,
+  'generations': Generations,
+  'algorithm-parts': AlgorithmParts,
+  'flowchart-symbols': FlowchartSymbols,
+  'control-flow': ControlFlow,
+  'data-types': DataTypes,
+  'pdlc-cycle': PdlcCycle,
+  'scratch-areas': ScratchAreas,
+  'scratch-blocks': ScratchBlocks,
+  'error-types': ErrorTypes,
+  'try-except': TryExcept,
+  'reaction-game': ReactionGame,
+  'careers-hub': CareersHub,
 };
 
 export const Diagram = ({ id }: { id: string }) => {

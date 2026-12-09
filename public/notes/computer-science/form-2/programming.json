@@ -1,0 +1,4039 @@
+{
+ "subject": "Computer Science",
+ "form": 2,
+ "topicNo": 3,
+ "title": "Introduction to Computer Programming",
+ "language": "en",
+ "intro": "In this chapter you will learn the concept of computer programming, important terms, programming languages, algorithms, data types and control flow, problem-solving and the program development life cycle, practical programming with Scratch and micro:bit, good coding habits, and debugging. The skills will help you to design and write simple programs and solve real problems. It follows the TIE Form Two Computer Science textbook, with extra simple points and pictures.",
+ "sections": [
+  {
+   "id": "s1",
+   "title": "1. The concept of computer programming",
+   "objectives": [
+    "Explain the meaning of computer programming",
+    "Give reasons for learning programming",
+    "Explain the importance of programming and the role of programming languages"
+   ],
+   "blocks": [
+    {
+     "t": "example",
+     "title": "Scenario: calculating examination grades",
+     "text": "The Form Two class at Mtakuja Secondary School has about 1200 students. Processing the scores and releasing results on time is a big challenge. The academic teacher calculates each student's average by hand and gives a grade: 90 to 100 is A, 80 to 89 is B, 70 to 79 is C, 60 to 69 is D, and below 60 is F. Each grade also has a remark, such as Excellent for A and Very Good for B. Computer programming is an effective tool to solve this practical problem."
+    },
+    {
+     "t": "list",
+     "items": [
+      "**Think:** How can you compute the examination grades of 1000 students?",
+      "What are the problems of calculating scores and grades by hand?",
+      "What advice would you give the teacher to work faster and with fewer mistakes?"
+     ]
+    },
+    {
+     "t": "list",
+     "items": [
+      "Doing it by hand takes a lot of time.",
+      "People make mistakes when they add and compare numbers many times.",
+      "Results may be released late.",
+      "A program can do the same job in seconds and gives the same answer every time."
+     ]
+    },
+    {
+     "t": "p",
+     "text": "**Meaning of computer programming**"
+    },
+    {
+     "t": "p",
+     "text": "**Programming** is the process of creating a set of instructions that a computer can follow to do specific tasks or solve problems. It involves writing **code** in a language the computer can understand and run."
+    },
+    {
+     "t": "p",
+     "text": "In simple words, programming is how people talk to computers to make them do what we want. Like giving directions to a friend, it needs clear, logical and well-ordered commands."
+    },
+    {
+     "t": "terms",
+     "items": [
+      [
+       "Program",
+       "A set of instructions that tells the computer what to do, step by step."
+      ],
+      [
+       "Code",
+       "The instructions written in a programming language."
+      ],
+      [
+       "Programmer (software developer)",
+       "The person who writes, tests and fixes programs."
+      ],
+      [
+       "Programming language",
+       "A language used to write instructions for a computer."
+      ]
+     ]
+    },
+    {
+     "t": "example",
+     "title": "Real-life example: making ugali",
+     "text": "To make ugali you follow steps in a certain order. Step 1: boil water in a pot. Step 2: slowly add maize flour while stirring. Step 3: keep stirring until the mixture thickens. Step 4: cook until it is firm and not sticky. These steps must be followed exactly, just like writing code in a program."
+    },
+    {
+     "t": "diagram",
+     "id": "ugali-steps",
+     "caption": "Making ugali and writing a program both need clear steps in the right order."
+    },
+    {
+     "t": "list",
+     "items": [
+      "If you skip a step or change the order, you get a different result (watery or burnt ugali).",
+      "In programming, if the steps or the syntax (the rules of the language) are wrong, the program will not run as expected and you get errors or wrong results.",
+      "Missing or unclear steps in the code cause errors, bugs or crashes.",
+      "Both cooking and programming need clear and exact instructions to get the result you want."
+     ]
+    },
+    {
+     "t": "p",
+     "text": "**Computers are everywhere**"
+    },
+    {
+     "t": "list",
+     "items": [
+      "Computers are used at school, at work, at home and for entertainment.",
+      "They help with writing, data analysis, online shopping, communication and gaming.",
+      "Smartphones, ATMs and car navigation systems are also computers.",
+      "Computers can do so many jobs because they can be **programmed**: they follow a set of instructions, called software.",
+      "Software is created by programmers (software developers)."
+     ]
+    },
+    {
+     "t": "p",
+     "text": "**Reasons for learning programming**"
+    },
+    {
+     "t": "list",
+     "items": [
+      "**Understanding technology:** from smartphones and smart homes to websites and business systems, programming is the foundation of most modern technology.",
+      "**Creativity and problem-solving:** coding lets you create apps, games and software solutions.",
+      "**High-demand careers:** programming skills are needed in almost every industry, including technology, health, education, entertainment and finance.",
+      "**Task automation:** programming can automate repeated tasks, such as data processing and file management, saving time and improving accuracy.",
+      "**Cross-industry skills:** a person who can program can work in web development, mobile apps, artificial intelligence, machine learning, game development, data science and more.",
+      "It builds logical thinking and patience.",
+      "It lets you make your own tools, for example a program for school results."
+     ]
+    },
+    {
+     "t": "p",
+     "text": "**Importance of programming**"
+    },
+    {
+     "t": "list",
+     "items": [
+      "It is a skill that goes beyond computer science.",
+      "It helps develop the technology we use every day.",
+      "It helps to solve real-life problems and make new ideas.",
+      "It leads to good career opportunities.",
+      "It helps us understand how computers and technology work.",
+      "It makes work faster and easier in many industries.",
+      "It reduces mistakes and supports progress in artificial intelligence, health care and data analysis.",
+      "It makes worldwide communication possible through the Internet and social media.",
+      "It allows people to create and change software to meet special needs.",
+      "It is useful in science and education."
+     ]
+    },
+    {
+     "t": "p",
+     "text": "**Role of programming languages**"
+    },
+    {
+     "t": "p",
+     "text": "Programming languages are essential tools in software development. They allow developers to create, change and maintain software. They act as a **bridge between humans and computers**."
+    },
+    {
+     "t": "list",
+     "items": [
+      "They allow developers to write step-by-step commands that tell the computer to do tasks efficiently.",
+      "They enable the creation of many types of software: web applications, mobile apps, desktop programs, operating systems and business solutions.",
+      "They automate repeated processes, which increases productivity in health care, finance and manufacturing.",
+      "They help software security by preventing weak points, reducing cyber threats and protecting data privacy.",
+      "They allow developers to write high-performance code that is efficient, saves processing time and responds fast."
+     ]
+    }
+   ],
+   "slides": [
+    {
+     "layout": "bullets",
+     "title": "Scenario: calculating examination grades",
+     "bullets": [
+      "The Form Two class at Mtakuja Secondary School has about 1200 students.",
+      "Processing the scores and releasing results on time is a big challenge.",
+      "The academic teacher calculates each student's average by hand and gives a grade: 90 to 100 is A, 80 to 89 is B, 70 to 79 is C, 60 to 69 is D, and below 60 is F.",
+      "Each grade also has a remark, such as Excellent for A and Very Good for B.",
+      "Computer programming is an effective tool to solve this practical problem."
+     ],
+     "diagram": null,
+     "speaker": "Explain each point with a simple local example and ask students for their own examples."
+    },
+    {
+     "layout": "bullets",
+     "title": "The concept of computer programming (1/2)",
+     "bullets": [
+      "Think: How can you compute the examination grades of 1000 students?",
+      "What are the problems of calculating scores and grades by hand?",
+      "What advice would you give the teacher to work faster and with fewer mistakes?",
+      "Doing it by hand takes a lot of time."
+     ],
+     "diagram": null,
+     "speaker": "Explain each point with a simple local example and ask students for their own examples."
+    },
+    {
+     "layout": "bullets",
+     "title": "The concept of computer programming (2/2)",
+     "bullets": [
+      "People make mistakes when they add and compare numbers many times.",
+      "Results may be released late.",
+      "A program can do the same job in seconds and gives the same answer every time."
+     ],
+     "diagram": null,
+     "speaker": "Explain each point with a simple local example and ask students for their own examples."
+    },
+    {
+     "layout": "bullets",
+     "title": "Meaning of computer programming (1/2)",
+     "bullets": [
+      "Programming is the process of creating a set of instructions that a computer can follow to do specific tasks or solve problems.",
+      "It involves writing code in a language the computer can understand and run.",
+      "In simple words, programming is how people talk to computers to make them do what we want."
+     ],
+     "diagram": null,
+     "speaker": "Explain each point with a simple local example and ask students for their own examples."
+    },
+    {
+     "layout": "bullets",
+     "title": "Meaning of computer programming (2/2)",
+     "bullets": [
+      "Like giving directions to a friend, it needs clear, logical and well-ordered commands."
+     ],
+     "diagram": null,
+     "speaker": "Explain each point with a simple local example and ask students for their own examples."
+    },
+    {
+     "layout": "terms",
+     "title": "Meaning of computer programming (1/2)",
+     "bullets": [
+      "Program: A set of instructions that tells the computer what to do, step by step.",
+      "Code: The instructions written in a programming language.",
+      "Programmer (software developer): The person who writes, tests and fixes programs."
+     ],
+     "diagram": null,
+     "speaker": "Explain each point with a simple local example and ask students for their own examples."
+    },
+    {
+     "layout": "terms",
+     "title": "Meaning of computer programming (2/2)",
+     "bullets": [
+      "Programming language: A language used to write instructions for a computer."
+     ],
+     "diagram": null,
+     "speaker": "Explain each point with a simple local example and ask students for their own examples."
+    },
+    {
+     "layout": "bullets",
+     "title": "Real-life example: making ugali",
+     "bullets": [
+      "To make ugali you follow steps in a certain order.",
+      "Step 1: boil water in a pot.",
+      "Step 2: slowly add maize flour while stirring.",
+      "Step 3: keep stirring until the mixture thickens.",
+      "Step 4: cook until it is firm and not sticky.",
+      "These steps must be followed exactly, just like writing code in a program."
+     ],
+     "diagram": null,
+     "speaker": "Explain each point with a simple local example and ask students for their own examples."
+    },
+    {
+     "layout": "diagram",
+     "title": "Making ugali and writing a program both need clear steps in the right order",
+     "bullets": [],
+     "diagram": "ugali-steps",
+     "speaker": "Making ugali and writing a program both need clear steps in the right order."
+    },
+    {
+     "layout": "bullets",
+     "title": "Meaning of computer programming (1/2)",
+     "bullets": [
+      "If you skip a step or change the order, you get a different result (watery or burnt ugali).",
+      "In programming, if the steps or the syntax (the rules of the language) are wrong, the program will not run as expected and you get errors or wrong results."
+     ],
+     "diagram": null,
+     "speaker": "Explain each point with a simple local example and ask students for their own examples."
+    },
+    {
+     "layout": "bullets",
+     "title": "Meaning of computer programming (2/2)",
+     "bullets": [
+      "Missing or unclear steps in the code cause errors, bugs or crashes.",
+      "Both cooking and programming need clear and exact instructions to get the result you want."
+     ],
+     "diagram": null,
+     "speaker": "Explain each point with a simple local example and ask students for their own examples."
+    },
+    {
+     "layout": "bullets",
+     "title": "Computers are everywhere (1/2)",
+     "bullets": [
+      "Computers are used at school, at work, at home and for entertainment.",
+      "They help with writing, data analysis, online shopping, communication and gaming.",
+      "Smartphones, ATMs and car navigation systems are also computers."
+     ],
+     "diagram": null,
+     "speaker": "Explain each point with a simple local example and ask students for their own examples."
+    },
+    {
+     "layout": "bullets",
+     "title": "Computers are everywhere (2/2)",
+     "bullets": [
+      "Computers can do so many jobs because they can be programmed: they follow a set of instructions, called software.",
+      "Software is created by programmers (software developers)."
+     ],
+     "diagram": null,
+     "speaker": "Explain each point with a simple local example and ask students for their own examples."
+    },
+    {
+     "layout": "bullets",
+     "title": "Reasons for learning programming (1/3)",
+     "bullets": [
+      "Understanding technology: from smartphones and smart homes to websites and business systems, programming is the foundation of most modern technology.",
+      "Creativity and problem-solving: coding lets you create apps, games and software solutions."
+     ],
+     "diagram": null,
+     "speaker": "Explain each point with a simple local example and ask students for their own examples."
+    },
+    {
+     "layout": "bullets",
+     "title": "Reasons for learning programming (2/3)",
+     "bullets": [
+      "High-demand careers: programming skills are needed in almost every industry, including technology, health, education, entertainment and finance.",
+      "Task automation: programming can automate repeated tasks, such as data processing and file management, saving time and improving accuracy."
+     ],
+     "diagram": null,
+     "speaker": "Explain each point with a simple local example and ask students for their own examples."
+    },
+    {
+     "layout": "bullets",
+     "title": "Reasons for learning programming (3/3)",
+     "bullets": [
+      "Cross-industry skills: a person who can program can work in web development, mobile apps, artificial intelligence, machine learning, game development, data science and more.",
+      "It builds logical thinking and patience.",
+      "It lets you make your own tools, for example a program for school results."
+     ],
+     "diagram": null,
+     "speaker": "Explain each point with a simple local example and ask students for their own examples."
+    },
+    {
+     "layout": "bullets",
+     "title": "Importance of programming (1/2)",
+     "bullets": [
+      "It is a skill that goes beyond computer science.",
+      "It helps develop the technology we use every day.",
+      "It helps to solve real-life problems and make new ideas.",
+      "It leads to good career opportunities.",
+      "It helps us understand how computers and technology work.",
+      "It makes work faster and easier in many industries."
+     ],
+     "diagram": null,
+     "speaker": "Explain each point with a simple local example and ask students for their own examples."
+    },
+    {
+     "layout": "bullets",
+     "title": "Importance of programming (2/2)",
+     "bullets": [
+      "It reduces mistakes and supports progress in artificial intelligence, health care and data analysis.",
+      "It makes worldwide communication possible through the Internet and social media.",
+      "It allows people to create and change software to meet special needs.",
+      "It is useful in science and education."
+     ],
+     "diagram": null,
+     "speaker": "Explain each point with a simple local example and ask students for their own examples."
+    },
+    {
+     "layout": "bullets",
+     "title": "Role of programming languages (1/3)",
+     "bullets": [
+      "Programming languages are essential tools in software development.",
+      "They allow developers to create, change and maintain software.",
+      "They act as a bridge between humans and computers.",
+      "They allow developers to write step-by-step commands that tell the computer to do tasks efficiently."
+     ],
+     "diagram": null,
+     "speaker": "Explain each point with a simple local example and ask students for their own examples."
+    },
+    {
+     "layout": "bullets",
+     "title": "Role of programming languages (2/3)",
+     "bullets": [
+      "They enable the creation of many types of software: web applications, mobile apps, desktop programs, operating systems and business solutions.",
+      "They automate repeated processes, which increases productivity in health care, finance and manufacturing."
+     ],
+     "diagram": null,
+     "speaker": "Explain each point with a simple local example and ask students for their own examples."
+    },
+    {
+     "layout": "bullets",
+     "title": "Role of programming languages (3/3)",
+     "bullets": [
+      "They help software security by preventing weak points, reducing cyber threats and protecting data privacy.",
+      "They allow developers to write high-performance code that is efficient, saves processing time and responds fast."
+     ],
+     "diagram": null,
+     "speaker": "Explain each point with a simple local example and ask students for their own examples."
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "2. Understanding computers and programming: from hardware to code",
+   "objectives": [
+    "Differentiate hardware from software",
+    "Explain how computers store data using binary",
+    "Describe how a program is written, stored and run"
+   ],
+   "blocks": [
+    {
+     "t": "p",
+     "text": "**What makes a computer work?**"
+    },
+    {
+     "t": "p",
+     "text": "A computer works because of a combination of **hardware** and **software**. Hardware carries out the tasks, while software gives the instructions to follow. Together they let the computer perform different functions and respond to user commands."
+    },
+    {
+     "t": "diagram",
+     "id": "hw-sw",
+     "caption": "Hardware is the physical part; software is the invisible part."
+    },
+    {
+     "t": "p",
+     "text": "**Hardware (the physical part)**"
+    },
+    {
+     "t": "p",
+     "text": "Hardware is the part of a computer that you can see and touch. The main parts are:"
+    },
+    {
+     "t": "terms",
+     "items": [
+      [
+       "CPU (Central Processing Unit)",
+       "The computer's brain. It follows the instructions in programs."
+      ],
+      [
+       "RAM (main memory)",
+       "Stores data that the computer is using now. It is fast but temporary."
+      ],
+      [
+       "Storage (hard drive or SSD)",
+       "Saves data for later use, such as photos or schoolwork."
+      ],
+      [
+       "Input devices",
+       "Help you give commands to the computer, for example a keyboard or mouse."
+      ],
+      [
+       "Output devices",
+       "Show results, for example a monitor or printer."
+      ]
+     ]
+    },
+    {
+     "t": "p",
+     "text": "**Software (the invisible part)**"
+    },
+    {
+     "t": "p",
+     "text": "Software is a collection of instructions or programs that direct the computer's hardware to perform specific tasks. It includes the programs and apps that run on the computer. There are two main types:"
+    },
+    {
+     "t": "terms",
+     "items": [
+      [
+       "System software",
+       "Helps the computer run, for example Windows or macOS."
+      ],
+      [
+       "Application software",
+       "Lets you do tasks such as typing, drawing or browsing the Internet."
+      ]
+     ]
+    },
+    {
+     "t": "list",
+     "items": [
+      "There are also **tools** such as virus scanners and backup programs that help keep the computer safe and fast."
+     ]
+    },
+    {
+     "t": "p",
+     "text": "**How computers store data**"
+    },
+    {
+     "t": "p",
+     "text": "Computers use **binary**, which is just 0s and 1s, to store everything: words, pictures, music and more."
+    },
+    {
+     "t": "diagram",
+     "id": "binary-bits",
+     "caption": "A bit is a single 0 or 1; a byte is 8 bits."
+    },
+    {
+     "t": "list",
+     "items": [
+      "A **bit** is a single 0 or 1.",
+      "A **byte** is 8 bits and can store one small piece of information, like a letter.",
+      "The letter A is stored as 01000001.",
+      "The number 157 is stored as 10011101.",
+      "Bigger numbers need more bytes. Computers can join bytes to store large values such as 65,535 or more."
+     ]
+    },
+    {
+     "t": "p",
+     "text": "**Storing text, numbers and media**"
+    },
+    {
+     "t": "list",
+     "items": [
+      "**Text** uses systems such as ASCII and Unicode to change letters into binary.",
+      "**Images** are made of tiny dots called pixels. Each pixel is stored as numbers.",
+      "**Sound** is saved in tiny pieces (samples) and is also stored as numbers.",
+      "**Numbers** are stored in binary form.",
+      "In short, everything inside a computer is finally stored as 0s and 1s."
+     ]
+    },
+    {
+     "t": "p",
+     "text": "**How a program works**"
+    },
+    {
+     "t": "p",
+     "text": "When you run a program, it is made of many small instructions that the computer must follow. These instructions are carried out by the **CPU**, often called the brain of the computer."
+    },
+    {
+     "t": "p",
+     "text": "**How the CPU follows instructions**"
+    },
+    {
+     "t": "list",
+     "items": [
+      "Reading from memory.",
+      "Doing calculations.",
+      "Moving data.",
+      "Comparing numbers.",
+      "By doing many small steps very fast, the CPU can finish large tasks."
+     ]
+    },
+    {
+     "t": "p",
+     "text": "**How programs are written**"
+    },
+    {
+     "t": "list",
+     "items": [
+      "Computers only understand **machine language**, which is a long list of 0s and 1s.",
+      "Writing in machine language is very hard, so we use **assembly language**, which uses easy words such as ADD (add numbers) and MOV (move data).",
+      "A program called an **assembler** changes assembly language into machine language so the CPU can understand it.",
+      "Today most people use **high-level languages** such as Python, C and Java, which are changed to machine code by a compiler or interpreter."
+     ]
+    },
+    {
+     "t": "p",
+     "text": "**Where programs are stored**"
+    },
+    {
+     "t": "p",
+     "text": "Programs are saved on the hard drive. When you open them, they are copied into RAM. The CPU then fetches and carries out the instructions from RAM during processing."
+    },
+    {
+     "t": "p",
+     "text": "**Basic process of programming**"
+    },
+    {
+     "t": "diagram",
+     "id": "program-run",
+     "caption": "From writing a program to the CPU running it."
+    },
+    {
+     "t": "list",
+     "items": [
+      "Write a list of instructions (this is called a program).",
+      "Save the program on the computer.",
+      "Run the program, which loads it into the computer's memory (RAM).",
+      "The CPU reads and follows the instructions to do the task."
+     ]
+    },
+    {
+     "t": "tip",
+     "text": "A flash disk only stores a program. If it is not copied correctly or is damaged, the program may not run, because the CPU runs programs from RAM."
+    }
+   ],
+   "slides": [
+    {
+     "layout": "bullets",
+     "title": "What makes a computer work?",
+     "bullets": [
+      "A computer works because of a combination of hardware and software.",
+      "Hardware carries out the tasks, while software gives the instructions to follow.",
+      "Together they let the computer perform different functions and respond to user commands."
+     ],
+     "diagram": null,
+     "speaker": "Explain each point with a simple local example and ask students for their own examples."
+    },
+    {
+     "layout": "diagram",
+     "title": "Hardware is the physical part; software is the invisible part",
+     "bullets": [],
+     "diagram": "hw-sw",
+     "speaker": "Hardware is the physical part; software is the invisible part."
+    },
+    {
+     "layout": "bullets",
+     "title": "Hardware (the physical part)",
+     "bullets": [
+      "Hardware is the part of a computer that you can see and touch.",
+      "The main parts are:"
+     ],
+     "diagram": null,
+     "speaker": "Explain each point with a simple local example and ask students for their own examples."
+    },
+    {
+     "layout": "terms",
+     "title": "Hardware (the physical part) (1/2)",
+     "bullets": [
+      "CPU (Central Processing Unit): The computer's brain. It follows the instructions in programs.",
+      "RAM (main memory): Stores data that the computer is using now. It is fast but temporary.",
+      "Storage (hard drive or SSD): Saves data for later use, such as photos or schoolwork."
+     ],
+     "diagram": null,
+     "speaker": "Explain each point with a simple local example and ask students for their own examples."
+    },
+    {
+     "layout": "terms",
+     "title": "Hardware (the physical part) (2/2)",
+     "bullets": [
+      "Input devices: Help you give commands to the computer, for example a keyboard or mouse.",
+      "Output devices: Show results, for example a monitor or printer."
+     ],
+     "diagram": null,
+     "speaker": "Explain each point with a simple local example and ask students for their own examples."
+    },
+    {
+     "layout": "bullets",
+     "title": "Software (the invisible part)",
+     "bullets": [
+      "Software is a collection of instructions or programs that direct the computer's hardware to perform specific tasks.",
+      "It includes the programs and apps that run on the computer.",
+      "There are two main types:"
+     ],
+     "diagram": null,
+     "speaker": "Explain each point with a simple local example and ask students for their own examples."
+    },
+    {
+     "layout": "terms",
+     "title": "Software (the invisible part)",
+     "bullets": [
+      "System software: Helps the computer run, for example Windows or macOS.",
+      "Application software: Lets you do tasks such as typing, drawing or browsing the Internet."
+     ],
+     "diagram": null,
+     "speaker": "Explain each point with a simple local example and ask students for their own examples."
+    },
+    {
+     "layout": "bullets",
+     "title": "Software (the invisible part)",
+     "bullets": [
+      "There are also tools such as virus scanners and backup programs that help keep the computer safe and fast."
+     ],
+     "diagram": null,
+     "speaker": "Explain each point with a simple local example and ask students for their own examples."
+    },
+    {
+     "layout": "bullets",
+     "title": "How computers store data",
+     "bullets": [
+      "Computers use binary, which is just 0s and 1s, to store everything: words, pictures, music and more."
+     ],
+     "diagram": null,
+     "speaker": "Explain each point with a simple local example and ask students for their own examples."
+    },
+    {
+     "layout": "diagram",
+     "title": "A bit is a single 0 or 1; a byte is 8 bits",
+     "bullets": [],
+     "diagram": "binary-bits",
+     "speaker": "A bit is a single 0 or 1; a byte is 8 bits."
+    },
+    {
+     "layout": "bullets",
+     "title": "How computers store data",
+     "bullets": [
+      "A bit is a single 0 or 1.",
+      "A byte is 8 bits and can store one small piece of information, like a letter.",
+      "The letter A is stored as 01000001.",
+      "The number 157 is stored as 10011101.",
+      "Bigger numbers need more bytes. Computers can join bytes to store large values such as 65,535 or more."
+     ],
+     "diagram": null,
+     "speaker": "Explain each point with a simple local example and ask students for their own examples."
+    },
+    {
+     "layout": "bullets",
+     "title": "Storing text, numbers and media (1/2)",
+     "bullets": [
+      "Text uses systems such as ASCII and Unicode to change letters into binary.",
+      "Images are made of tiny dots called pixels. Each pixel is stored as numbers.",
+      "Sound is saved in tiny pieces (samples) and is also stored as numbers.",
+      "Numbers are stored in binary form."
+     ],
+     "diagram": null,
+     "speaker": "Explain each point with a simple local example and ask students for their own examples."
+    },
+    {
+     "layout": "bullets",
+     "title": "Storing text, numbers and media (2/2)",
+     "bullets": [
+      "In short, everything inside a computer is finally stored as 0s and 1s."
+     ],
+     "diagram": null,
+     "speaker": "Explain each point with a simple local example and ask students for their own examples."
+    },
+    {
+     "layout": "bullets",
+     "title": "How a program works",
+     "bullets": [
+      "When you run a program, it is made of many small instructions that the computer must follow.",
+      "These instructions are carried out by the CPU, often called the brain of the computer."
+     ],
+     "diagram": null,
+     "speaker": "Explain each point with a simple local example and ask students for their own examples."
+    },
+    {
+     "layout": "bullets",
+     "title": "How the CPU follows instructions",
+     "bullets": [
+      "Reading from memory.",
+      "Doing calculations.",
+      "Moving data.",
+      "Comparing numbers.",
+      "By doing many small steps very fast, the CPU can finish large tasks."
+     ],
+     "diagram": null,
+     "speaker": "Explain each point with a simple local example and ask students for their own examples."
+    },
+    {
+     "layout": "bullets",
+     "title": "How programs are written (1/2)",
+     "bullets": [
+      "Computers only understand machine language, which is a long list of 0s and 1s.",
+      "Writing in machine language is very hard, so we use assembly language, which uses easy words such as ADD (add numbers) and MOV (move data)."
+     ],
+     "diagram": null,
+     "speaker": "Explain each point with a simple local example and ask students for their own examples."
+    },
+    {
+     "layout": "bullets",
+     "title": "How programs are written (2/2)",
+     "bullets": [
+      "A program called an assembler changes assembly language into machine language so the CPU can understand it.",
+      "Today most people use high-level languages such as Python, C and Java, which are changed to machine code by a compiler or interpreter."
+     ],
+     "diagram": null,
+     "speaker": "Explain each point with a simple local example and ask students for their own examples."
+    },
+    {
+     "layout": "bullets",
+     "title": "Where programs are stored",
+     "bullets": [
+      "Programs are saved on the hard drive.",
+      "When you open them, they are copied into RAM.",
+      "The CPU then fetches and carries out the instructions from RAM during processing."
+     ],
+     "diagram": null,
+     "speaker": "Explain each point with a simple local example and ask students for their own examples."
+    },
+    {
+     "layout": "diagram",
+     "title": "From writing a program to the CPU running it",
+     "bullets": [],
+     "diagram": "program-run",
+     "speaker": "From writing a program to the CPU running it."
+    },
+    {
+     "layout": "bullets",
+     "title": "Basic process of programming",
+     "bullets": [
+      "Write a list of instructions (this is called a program).",
+      "Save the program on the computer.",
+      "Run the program, which loads it into the computer's memory (RAM).",
+      "The CPU reads and follows the instructions to do the task."
+     ],
+     "diagram": null,
+     "speaker": "Explain each point with a simple local example and ask students for their own examples."
+    },
+    {
+     "layout": "bullets",
+     "title": "Remember: Basic process of programming",
+     "bullets": [
+      "A flash disk only stores a program.",
+      "If it is not copied correctly or is damaged, the program may not run, because the CPU runs programs from RAM."
+     ],
+     "diagram": null,
+     "speaker": "Explain each point with a simple local example and ask students for their own examples."
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "3. Important terms in programming",
+   "objectives": [
+    "Explain a compiler, an interpreter and an assembler",
+    "Define source code, object code and translators",
+    "Differentiate a compiler from an interpreter"
+   ],
+   "blocks": [
+    {
+     "t": "p",
+     "text": "Understanding the basic terms used in programming is essential for anyone learning to code. These terms are the foundation of how programs are written, understood and run."
+    },
+    {
+     "t": "p",
+     "text": "**Translators**"
+    },
+    {
+     "t": "p",
+     "text": "**Translators** are programming language processors used to change programs into machine-readable language. There are three kinds: **assemblers, compilers and interpreters**."
+    },
+    {
+     "t": "diagram",
+     "id": "translators",
+     "caption": "The three translators."
+    },
+    {
+     "t": "p",
+     "text": "**Compiler**"
+    },
+    {
+     "t": "p",
+     "text": "A **compiler** is a special program that translates code written in a high-level language (such as C, Java or C++) into machine language (binary code) that the CPU can understand and run. It processes the **whole source code at once** and turns it into an executable file. The program can then run directly on the computer without needing the source code."
+    },
+    {
+     "t": "list",
+     "items": [
+      "Compilers usually need less time during running, because the code is already fully translated.",
+      "The compilation process has several stages: compiling, linking with system libraries and running the program.",
+      "Examples of compilers: Dev-C++, Borland C++ and Visual C++.",
+      "**Importance of a compiler:** it translates source code into machine language (the computer cannot understand English-like code).",
+      "It **checks for errors**: it finds and reports mistakes in your code, so you can correct them before running.",
+      "It **creates an executable file** that the computer can run directly."
+     ]
+    },
+    {
+     "t": "table",
+     "head": [
+      "Programming language",
+      "Examples of compilers"
+     ],
+     "rows": [
+      [
+       "C",
+       "GCC (GNU Compiler Collection), Clang, Microsoft Visual C++ (MSVC), Turbo C"
+      ],
+      [
+       "C++",
+       "G++ (part of GCC), Clang++, Microsoft Visual C++, Borland C++"
+      ],
+      [
+       "Python",
+       "Cython, PyInstaller, Nuitka"
+      ],
+      [
+       "JavaScript",
+       "Babel, Google Closure compiler, TypeScript compiler (tsc)"
+      ],
+      [
+       "Java",
+       "Java compiler (javac), Eclipse Compiler for Java (ECJ), GraalVM compiler"
+      ],
+      [
+       "PHP",
+       "HipHop Virtual Machine (HHVM), PHP Zend engine, RoadRunner"
+      ],
+      [
+       "Swift",
+       "Swift compiler (swiftc)"
+      ],
+      [
+       "Kotlin",
+       "Kotlin compiler (kotlinc), IntelliJ IDEA Kotlin compiler"
+      ],
+      [
+       "Go",
+       "Go compiler (gc), GCC Go"
+      ],
+      [
+       "Rust",
+       "Rust compiler (rustc)"
+      ],
+      [
+       "Pascal",
+       "Free Pascal Compiler (FPC), Delphi compiler"
+      ],
+      [
+       "Fortran",
+       "GNU Fortran (gfortran), Intel Fortran compiler, IBM XL Fortran"
+      ],
+      [
+       "COBOL",
+       "GnuCOBOL, IBM COBOL, Micro Focus COBOL"
+      ]
+     ]
+    },
+    {
+     "t": "p",
+     "text": "**Interpreter**"
+    },
+    {
+     "t": "p",
+     "text": "An **interpreter** is a type of translator that changes source code into machine (object) code **one statement at a time**. Unlike a compiler, it does not translate the whole program at once. It processes each line in order while the program runs, which takes a little longer."
+    },
+    {
+     "t": "list",
+     "items": [
+      "Interpreters are often used for programs that need less memory.",
+      "Languages that commonly use interpreters: Perl, Ruby, Python and PHP.",
+      "If there is an error, an interpreter stops at that line, so it is easy to find the mistake."
+     ]
+    },
+    {
+     "t": "table",
+     "head": [
+      "Aspect",
+      "Compiler",
+      "Interpreter"
+     ],
+     "rows": [
+      [
+       "Translation",
+       "Translates the whole program at once",
+       "Translates one line at a time"
+      ],
+      [
+       "Output",
+       "Creates an executable file",
+       "Does not create a separate file"
+      ],
+      [
+       "Speed",
+       "Program runs faster after compiling",
+       "Program runs slower"
+      ],
+      [
+       "Errors",
+       "Shows all errors after compiling",
+       "Stops at the first error it finds"
+      ],
+      [
+       "Examples",
+       "C, C++, Java",
+       "Python, Ruby, PHP, Perl"
+      ]
+     ]
+    },
+    {
+     "t": "p",
+     "text": "**Assembler**"
+    },
+    {
+     "t": "p",
+     "text": "An **assembler** is a language processor used to convert programs written in assembly language into machine code that the computer can run directly."
+    },
+    {
+     "t": "diagram",
+     "id": "translators",
+     "caption": "Compare the three translators again."
+    },
+    {
+     "t": "p",
+     "text": "**Source code**"
+    },
+    {
+     "t": "p",
+     "text": "**Source code**, also called simply **code**, is a collection of computer instructions written by a programmer using a high-level or intermediate programming language. It may include **comments** to help understanding and maintenance of the program."
+    },
+    {
+     "t": "list",
+     "items": [
+      "Source code can be written in languages such as C++, Java, Python and PHP.",
+      "It is usually machine-dependent: it may need changes to run on different hardware or operating systems.",
+      "Example of source code in C++: main() with the line cout << \"What is your name?\";"
+     ]
+    },
+    {
+     "t": "p",
+     "text": "**Object code**"
+    },
+    {
+     "t": "p",
+     "text": "**Object code** is machine-readable code in binary (0s and 1s) that is obtained after converting source code. It is also called machine code because only the processor can read and understand it."
+    },
+    {
+     "t": "table",
+     "head": [
+      "Aspect",
+      "Source code",
+      "Object code"
+     ],
+     "rows": [
+      [
+       "Made by",
+       "The programmer",
+       "The translator"
+      ],
+      [
+       "Form",
+       "Human-readable (letters and words)",
+       "Machine-readable (0s and 1s)"
+      ],
+      [
+       "Editing",
+       "Can be edited easily",
+       "Cannot be understood or edited easily by people"
+      ],
+      [
+       "Example",
+       "cout << \"The year 2022\";",
+       "011101001010"
+      ]
+     ]
+    }
+   ],
+   "slides": [
+    {
+     "layout": "bullets",
+     "title": "Important terms in programming",
+     "bullets": [
+      "Understanding the basic terms used in programming is essential for anyone learning to code.",
+      "These terms are the foundation of how programs are written, understood and run."
+     ],
+     "diagram": null,
+     "speaker": "Explain each point with a simple local example and ask students for their own examples."
+    },
+    {
+     "layout": "bullets",
+     "title": "Translators",
+     "bullets": [
+      "Translators are programming language processors used to change programs into machine-readable language.",
+      "There are three kinds: assemblers, compilers and interpreters."
+     ],
+     "diagram": null,
+     "speaker": "Use a human interpreter example: a person who translates every sentence while the speaker talks."
+    },
+    {
+     "layout": "diagram",
+     "title": "The three translators",
+     "bullets": [],
+     "diagram": "translators",
+     "speaker": "The three translators."
+    },
+    {
+     "layout": "bullets",
+     "title": "Compiler (1/4)",
+     "bullets": [
+      "A compiler is a special program that translates code written in a high-level language (such as C, Java or C++) into machine language (binary code) that the CPU can understand and run.",
+      "It processes the whole source code at once and turns it into an executable file."
+     ],
+     "diagram": null,
+     "speaker": "Explain each point with a simple local example and ask students for their own examples."
+    },
+    {
+     "layout": "bullets",
+     "title": "Compiler (2/4)",
+     "bullets": [
+      "The program can then run directly on the computer without needing the source code.",
+      "Compilers usually need less time during running, because the code is already fully translated.",
+      "The compilation process has several stages: compiling, linking with system libraries and running the program."
+     ],
+     "diagram": null,
+     "speaker": "Explain each point with a simple local example and ask students for their own examples."
+    },
+    {
+     "layout": "bullets",
+     "title": "Compiler (3/4)",
+     "bullets": [
+      "Examples of compilers: Dev-C++, Borland C++ and Visual C++.",
+      "Importance of a compiler: it translates source code into machine language (the computer cannot understand English-like code).",
+      "It checks for errors: it finds and reports mistakes in your code, so you can correct them before running."
+     ],
+     "diagram": null,
+     "speaker": "Explain each point with a simple local example and ask students for their own examples."
+    },
+    {
+     "layout": "bullets",
+     "title": "Compiler (4/4)",
+     "bullets": [
+      "It creates an executable file that the computer can run directly."
+     ],
+     "diagram": null,
+     "speaker": "Explain each point with a simple local example and ask students for their own examples."
+    },
+    {
+     "layout": "terms",
+     "title": "Compiler (1/5)",
+     "bullets": [
+      "C: GCC (GNU Compiler Collection), Clang, Microsoft Visual C++ (MSVC), Turbo C",
+      "C++: G++ (part of GCC), Clang++, Microsoft Visual C++, Borland C++",
+      "Python: Cython, PyInstaller, Nuitka"
+     ],
+     "diagram": null,
+     "speaker": "Explain each point with a simple local example and ask students for their own examples."
+    },
+    {
+     "layout": "terms",
+     "title": "Compiler (2/5)",
+     "bullets": [
+      "JavaScript: Babel, Google Closure compiler, TypeScript compiler (tsc)",
+      "Java: Java compiler (javac), Eclipse Compiler for Java (ECJ), GraalVM compiler",
+      "PHP: HipHop Virtual Machine (HHVM), PHP Zend engine, RoadRunner"
+     ],
+     "diagram": null,
+     "speaker": "Explain each point with a simple local example and ask students for their own examples."
+    },
+    {
+     "layout": "terms",
+     "title": "Compiler (3/5)",
+     "bullets": [
+      "Swift: Swift compiler (swiftc)",
+      "Kotlin: Kotlin compiler (kotlinc), IntelliJ IDEA Kotlin compiler",
+      "Go: Go compiler (gc), GCC Go"
+     ],
+     "diagram": null,
+     "speaker": "Explain each point with a simple local example and ask students for their own examples."
+    },
+    {
+     "layout": "terms",
+     "title": "Compiler (4/5)",
+     "bullets": [
+      "Rust: Rust compiler (rustc)",
+      "Pascal: Free Pascal Compiler (FPC), Delphi compiler",
+      "Fortran: GNU Fortran (gfortran), Intel Fortran compiler, IBM XL Fortran"
+     ],
+     "diagram": null,
+     "speaker": "Explain each point with a simple local example and ask students for their own examples."
+    },
+    {
+     "layout": "terms",
+     "title": "Compiler (5/5)",
+     "bullets": [
+      "COBOL: GnuCOBOL, IBM COBOL, Micro Focus COBOL"
+     ],
+     "diagram": null,
+     "speaker": "Explain each point with a simple local example and ask students for their own examples."
+    },
+    {
+     "layout": "bullets",
+     "title": "Interpreter (1/2)",
+     "bullets": [
+      "An interpreter is a type of translator that changes source code into machine (object) code one statement at a time.",
+      "Unlike a compiler, it does not translate the whole program at once.",
+      "It processes each line in order while the program runs, which takes a little longer."
+     ],
+     "diagram": null,
+     "speaker": "Explain each point with a simple local example and ask students for their own examples."
+    },
+    {
+     "layout": "bullets",
+     "title": "Interpreter (2/2)",
+     "bullets": [
+      "Interpreters are often used for programs that need less memory.",
+      "Languages that commonly use interpreters: Perl, Ruby, Python and PHP.",
+      "If there is an error, an interpreter stops at that line, so it is easy to find the mistake."
+     ],
+     "diagram": null,
+     "speaker": "Explain each point with a simple local example and ask students for their own examples."
+    },
+    {
+     "layout": "terms",
+     "title": "Interpreter (1/2)",
+     "bullets": [
+      "Translation - Compiler: Translates the whole program at once; Interpreter: Translates one line at a time",
+      "Output - Compiler: Creates an executable file; Interpreter: Does not create a separate file",
+      "Speed - Compiler: Program runs faster after compiling; Interpreter: Program runs slower"
+     ],
+     "diagram": null,
+     "speaker": "Explain each point with a simple local example and ask students for their own examples."
+    },
+    {
+     "layout": "terms",
+     "title": "Interpreter (2/2)",
+     "bullets": [
+      "Errors - Compiler: Shows all errors after compiling; Interpreter: Stops at the first error it finds",
+      "Examples - Compiler: C, C++, Java; Interpreter: Python, Ruby, PHP, Perl"
+     ],
+     "diagram": null,
+     "speaker": "Explain each point with a simple local example and ask students for their own examples."
+    },
+    {
+     "layout": "bullets",
+     "title": "Assembler",
+     "bullets": [
+      "An assembler is a language processor used to convert programs written in assembly language into machine code that the computer can run directly."
+     ],
+     "diagram": null,
+     "speaker": "Explain each point with a simple local example and ask students for their own examples."
+    },
+    {
+     "layout": "diagram",
+     "title": "Compare the three translators again",
+     "bullets": [],
+     "diagram": "translators",
+     "speaker": "Compare the three translators again."
+    },
+    {
+     "layout": "bullets",
+     "title": "Source code (1/2)",
+     "bullets": [
+      "Source code, also called simply code, is a collection of computer instructions written by a programmer using a high-level or intermediate programming language.",
+      "It may include comments to help understanding and maintenance of the program."
+     ],
+     "diagram": null,
+     "speaker": "Explain each point with a simple local example and ask students for their own examples."
+    },
+    {
+     "layout": "bullets",
+     "title": "Source code (2/2)",
+     "bullets": [
+      "Source code can be written in languages such as C++, Java, Python and PHP.",
+      "It is usually machine-dependent: it may need changes to run on different hardware or operating systems.",
+      "Example of source code in C++: main() with the line cout << \"What is your name?\";"
+     ],
+     "diagram": null,
+     "speaker": "Explain each point with a simple local example and ask students for their own examples."
+    },
+    {
+     "layout": "bullets",
+     "title": "Object code",
+     "bullets": [
+      "Object code is machine-readable code in binary (0s and 1s) that is obtained after converting source code.",
+      "It is also called machine code because only the processor can read and understand it."
+     ],
+     "diagram": null,
+     "speaker": "Explain each point with a simple local example and ask students for their own examples."
+    },
+    {
+     "layout": "terms",
+     "title": "Object code (1/2)",
+     "bullets": [
+      "Made by - Source code: The programmer; Object code: The translator",
+      "Form - Source code: Human-readable (letters and words); Object code: Machine-readable (0s and 1s)",
+      "Editing - Source code: Can be edited easily; Object code: Cannot be understood or edited easily by people"
+     ],
+     "diagram": null,
+     "speaker": "Explain each point with a simple local example and ask students for their own examples."
+    },
+    {
+     "layout": "terms",
+     "title": "Object code (2/2)",
+     "bullets": [
+      "Example - Source code: cout << \"The year 2022\";; Object code: 011101001010"
+     ],
+     "diagram": null,
+     "speaker": "Explain each point with a simple local example and ask students for their own examples."
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "4. The programming environment: where coding happens",
+   "objectives": [
+    "Explain a programming environment",
+    "Describe an IDE, an online code editor and a text editor",
+    "Explain libraries, frameworks and debugging tools"
+   ],
+   "blocks": [
+    {
+     "t": "p",
+     "text": "A **programming environment** is the space where developers write, test and run their code. It includes tools that make coding easier and faster. The two main types are IDEs and code editors."
+    },
+    {
+     "t": "p",
+     "text": "**Integrated Development Environment (IDE)**"
+    },
+    {
+     "t": "p",
+     "text": "An **IDE** is software that helps programmers write, test and fix their code more easily. It combines several tools into one platform to make coding faster and better organised. Examples: Visual Studio, PyCharm and Eclipse."
+    },
+    {
+     "t": "diagram",
+     "id": "ide-parts",
+     "caption": "An IDE puts all programming tools in one place."
+    },
+    {
+     "t": "terms",
+     "items": [
+      [
+       "Code editor",
+       "Where you write code. It highlights important parts, suggests completions and keeps code neat."
+      ],
+      [
+       "Compiler or interpreter",
+       "Turns the code you write into instructions the computer can understand and run. A compiler does it all at once; an interpreter does it one line at a time."
+      ],
+      [
+       "Debugger",
+       "Helps you find and fix mistakes in your code. It lets you go through the code step by step to see what is going wrong."
+      ],
+      [
+       "Build tools",
+       "Automate common tasks such as checking for errors, testing your code or running your program."
+      ],
+      [
+       "Other helpful tools",
+       "Help you organise your files, manage projects and work with other programmers."
+      ]
+     ]
+    },
+    {
+     "t": "list",
+     "items": [
+      "Using an IDE is like having a super-helpful toolbox: everything you need is in one place, so you save a lot of time.",
+      "An IDE colours the words in your code, so you see things clearly and catch mistakes faster.",
+      "If you make a mistake, the IDE has a tool to help you find and fix it.",
+      "It keeps everything organised and makes coding easier and faster."
+     ]
+    },
+    {
+     "t": "p",
+     "text": "**Online code editors**"
+    },
+    {
+     "t": "p",
+     "text": "An **online code editor** is a web-based tool that lets you write and run code in a web browser, without installing any software. It is great for beginners, students and people who want to code on the go."
+    },
+    {
+     "t": "list",
+     "items": [
+      "No installation is needed: open the website and start coding.",
+      "It can be used from any device with an Internet connection.",
+      "Some have built-in teamwork features for group coding projects.",
+      "It needs the Internet; it may be slow or unavailable offline.",
+      "Your work is saved online, so it is easy to share."
+     ]
+    },
+    {
+     "t": "terms",
+     "items": [
+      [
+       "Replit",
+       "Supports many programming languages, lets users save projects online and supports teamwork."
+      ],
+      [
+       "Scratch",
+       "A visual coding platform for beginners, especially children, to make animations and games using drag-and-drop blocks."
+      ],
+      [
+       "JSFiddle",
+       "A web-based tool for trying out JavaScript, HTML and CSS."
+      ]
+     ]
+    },
+    {
+     "t": "p",
+     "text": "**Text editors**"
+    },
+    {
+     "t": "p",
+     "text": "A **text editor** is where you type and change your programs. Modern editors give syntax highlighting, auto-completion and error detection to make coding efficient."
+    },
+    {
+     "t": "list",
+     "items": [
+      "**Basic editors:** Notepad (Windows), Nano (Linux), vi or vim (Linux and macOS).",
+      "**Advanced code editors:** Visual Studio Code (VS Code), Sublime Text, Atom, Notepad++.",
+      "**Editors inside IDEs:** Code::Blocks, Dev-C++, CLion.",
+      "Simple text editors make code easier to read, but they do not have the many tools of a full IDE."
+     ]
+    },
+    {
+     "t": "table",
+     "head": [
+      "Aspect",
+      "Text editor",
+      "IDE"
+     ],
+     "rows": [
+      [
+       "Purpose",
+       "Only for typing and editing code",
+       "Has editor, compiler, debugger and more"
+      ],
+      [
+       "Size",
+       "Light and fast",
+       "Bigger and needs a stronger computer"
+      ],
+      [
+       "Examples",
+       "Notepad, Notepad++",
+       "Visual Studio, PyCharm, Eclipse"
+      ]
+     ]
+    },
+    {
+     "t": "p",
+     "text": "**Libraries and frameworks**"
+    },
+    {
+     "t": "list",
+     "items": [
+      "**Libraries** are collections of pre-written code that programmers use to do common tasks, such as connecting to a database or making a user interface.",
+      "**Frameworks** give a more structured way to build applications. They give a foundation and a set of rules to follow.",
+      "They save time because you do not write everything from the beginning."
+     ]
+    },
+    {
+     "t": "p",
+     "text": "**Debugging tools**"
+    },
+    {
+     "t": "p",
+     "text": "These tools are used to find and fix errors (bugs) in code. **Debuggers** help programmers go through their code step by step to find the source of problems."
+    }
+   ],
+   "slides": [
+    {
+     "layout": "bullets",
+     "title": "The programming environment: where coding happens",
+     "bullets": [
+      "A programming environment is the space where developers write, test and run their code.",
+      "It includes tools that make coding easier and faster.",
+      "The two main types are IDEs and code editors."
+     ],
+     "diagram": null,
+     "speaker": "Explain each point with a simple local example and ask students for their own examples."
+    },
+    {
+     "layout": "bullets",
+     "title": "Integrated Development Environment (IDE)",
+     "bullets": [
+      "An IDE is software that helps programmers write, test and fix their code more easily.",
+      "It combines several tools into one platform to make coding faster and better organised.",
+      "Examples: Visual Studio, PyCharm and Eclipse."
+     ],
+     "diagram": null,
+     "speaker": "If an IDE is available, open it and point to each part."
+    },
+    {
+     "layout": "diagram",
+     "title": "An IDE puts all programming tools in one place",
+     "bullets": [],
+     "diagram": "ide-parts",
+     "speaker": "An IDE puts all programming tools in one place."
+    },
+    {
+     "layout": "terms",
+     "title": "Integrated Development Environment (IDE) (1/2)",
+     "bullets": [
+      "Code editor: Where you write code. It highlights important parts, suggests completions and keeps code neat.",
+      "Compiler or interpreter: Turns the code you write into instructions the computer can understand and run. A compiler does it all at once; an interpreter does it one line at a time.",
+      "Debugger: Helps you find and fix mistakes in your code. It lets you go through the code step by step to see what is going wrong."
+     ],
+     "diagram": null,
+     "speaker": "If an IDE is available, open it and point to each part."
+    },
+    {
+     "layout": "terms",
+     "title": "Integrated Development Environment (IDE) (2/2)",
+     "bullets": [
+      "Build tools: Automate common tasks such as checking for errors, testing your code or running your program.",
+      "Other helpful tools: Help you organise your files, manage projects and work with other programmers."
+     ],
+     "diagram": null,
+     "speaker": "If an IDE is available, open it and point to each part."
+    },
+    {
+     "layout": "bullets",
+     "title": "Integrated Development Environment (IDE) (1/2)",
+     "bullets": [
+      "Using an IDE is like having a super-helpful toolbox: everything you need is in one place, so you save a lot of time.",
+      "An IDE colours the words in your code, so you see things clearly and catch mistakes faster.",
+      "If you make a mistake, the IDE has a tool to help you find and fix it."
+     ],
+     "diagram": null,
+     "speaker": "If an IDE is available, open it and point to each part."
+    },
+    {
+     "layout": "bullets",
+     "title": "Integrated Development Environment (IDE) (2/2)",
+     "bullets": [
+      "It keeps everything organised and makes coding easier and faster."
+     ],
+     "diagram": null,
+     "speaker": "If an IDE is available, open it and point to each part."
+    },
+    {
+     "layout": "bullets",
+     "title": "Online code editors (1/2)",
+     "bullets": [
+      "An online code editor is a web-based tool that lets you write and run code in a web browser, without installing any software.",
+      "It is great for beginners, students and people who want to code on the go.",
+      "No installation is needed: open the website and start coding."
+     ],
+     "diagram": null,
+     "speaker": "Explain each point with a simple local example and ask students for their own examples."
+    },
+    {
+     "layout": "bullets",
+     "title": "Online code editors (2/2)",
+     "bullets": [
+      "It can be used from any device with an Internet connection.",
+      "Some have built-in teamwork features for group coding projects.",
+      "It needs the Internet; it may be slow or unavailable offline.",
+      "Your work is saved online, so it is easy to share."
+     ],
+     "diagram": null,
+     "speaker": "Explain each point with a simple local example and ask students for their own examples."
+    },
+    {
+     "layout": "terms",
+     "title": "Online code editors",
+     "bullets": [
+      "Replit: Supports many programming languages, lets users save projects online and supports teamwork.",
+      "Scratch: A visual coding platform for beginners, especially children, to make animations and games using drag-and-drop blocks.",
+      "JSFiddle: A web-based tool for trying out JavaScript, HTML and CSS."
+     ],
+     "diagram": null,
+     "speaker": "Explain each point with a simple local example and ask students for their own examples."
+    },
+    {
+     "layout": "bullets",
+     "title": "Text editors (1/2)",
+     "bullets": [
+      "A text editor is where you type and change your programs.",
+      "Modern editors give syntax highlighting, auto-completion and error detection to make coding efficient.",
+      "Basic editors: Notepad (Windows), Nano (Linux), vi or vim (Linux and macOS)."
+     ],
+     "diagram": null,
+     "speaker": "Explain each point with a simple local example and ask students for their own examples."
+    },
+    {
+     "layout": "bullets",
+     "title": "Text editors (2/2)",
+     "bullets": [
+      "Advanced code editors: Visual Studio Code (VS Code), Sublime Text, Atom, Notepad++.",
+      "Editors inside IDEs: Code::Blocks, Dev-C++, CLion.",
+      "Simple text editors make code easier to read, but they do not have the many tools of a full IDE."
+     ],
+     "diagram": null,
+     "speaker": "Explain each point with a simple local example and ask students for their own examples."
+    },
+    {
+     "layout": "terms",
+     "title": "Text editors",
+     "bullets": [
+      "Purpose - Text editor: Only for typing and editing code; IDE: Has editor, compiler, debugger and more",
+      "Size - Text editor: Light and fast; IDE: Bigger and needs a stronger computer",
+      "Examples - Text editor: Notepad, Notepad++; IDE: Visual Studio, PyCharm, Eclipse"
+     ],
+     "diagram": null,
+     "speaker": "Explain each point with a simple local example and ask students for their own examples."
+    },
+    {
+     "layout": "bullets",
+     "title": "Libraries and frameworks (1/2)",
+     "bullets": [
+      "Libraries are collections of pre-written code that programmers use to do common tasks, such as connecting to a database or making a user interface.",
+      "Frameworks give a more structured way to build applications. They give a foundation and a set of rules to follow."
+     ],
+     "diagram": null,
+     "speaker": "Explain each point with a simple local example and ask students for their own examples."
+    },
+    {
+     "layout": "bullets",
+     "title": "Libraries and frameworks (2/2)",
+     "bullets": [
+      "They save time because you do not write everything from the beginning."
+     ],
+     "diagram": null,
+     "speaker": "Explain each point with a simple local example and ask students for their own examples."
+    },
+    {
+     "layout": "bullets",
+     "title": "Debugging tools",
+     "bullets": [
+      "These tools are used to find and fix errors (bugs) in code.",
+      "Debuggers help programmers go through their code step by step to find the source of problems."
+     ],
+     "diagram": null,
+     "speaker": "Explain each point with a simple local example and ask students for their own examples."
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "title": "5. Introduction to programming languages",
+   "objectives": [
+    "Define a programming language",
+    "Differentiate low-level from high-level languages",
+    "Describe the five generations of programming languages",
+    "Name popular programming languages and their uses"
+   ],
+   "blocks": [
+    {
+     "t": "p",
+     "text": "A **programming language** is a set of rules and words used to write instructions that a computer can follow. Just as people use English or Kiswahili to talk to each other, programmers use programming languages to talk to computers."
+    },
+    {
+     "t": "p",
+     "text": "**Classification of programming languages**"
+    },
+    {
+     "t": "diagram",
+     "id": "lang-classification",
+     "caption": "Programming languages are low-level or high-level."
+    },
+    {
+     "t": "p",
+     "text": "**Low-level languages**"
+    },
+    {
+     "t": "p",
+     "text": "Low-level languages are close to the machine's own language. They give the programmer more control over the hardware. There are two types:"
+    },
+    {
+     "t": "terms",
+     "items": [
+      [
+       "Machine language",
+       "Written in 0s and 1s. It is the only language the CPU understands directly. It is very hard for people to read and write."
+      ],
+      [
+       "Assembly language",
+       "Uses short words called mnemonics, such as ADD and MOV. It needs an assembler to change it into machine language."
+      ]
+     ]
+    },
+    {
+     "t": "list",
+     "items": [
+      "**Advantages:** programs run very fast.",
+      "Programs use little memory.",
+      "The programmer can control the hardware directly.",
+      "**Disadvantages:** they are hard to learn, read and write.",
+      "They are machine-dependent: a program for one type of computer may not run on another.",
+      "Finding errors is difficult and writing programs takes a long time."
+     ]
+    },
+    {
+     "t": "p",
+     "text": "**High-level languages**"
+    },
+    {
+     "t": "p",
+     "text": "High-level languages use words and symbols close to human language, such as English. They are easier to learn, read and write. They need a compiler or an interpreter to be changed into machine language."
+    },
+    {
+     "t": "list",
+     "items": [
+      "**Advantages:** easy to learn and use.",
+      "Programs are shorter and easier to understand.",
+      "They are machine-independent (portable): the same program can run on different computers.",
+      "Errors are easier to find and fix.",
+      "**Disadvantages:** they run slower than low-level programs because they must be translated.",
+      "They use more memory.",
+      "The programmer has less control over the hardware."
+     ]
+    },
+    {
+     "t": "table",
+     "head": [
+      "Aspect",
+      "Low-level language",
+      "High-level language"
+     ],
+     "rows": [
+      [
+       "Closeness",
+       "Close to the machine",
+       "Close to human language"
+      ],
+      [
+       "Ease of use",
+       "Hard to learn and use",
+       "Easy to learn and use"
+      ],
+      [
+       "Portability",
+       "Machine-dependent",
+       "Machine-independent"
+      ],
+      [
+       "Speed",
+       "Runs very fast",
+       "Runs slower"
+      ],
+      [
+       "Translator",
+       "Assembler (or none for machine language)",
+       "Compiler or interpreter"
+      ],
+      [
+       "Examples",
+       "Machine language, assembly language",
+       "Python, Java, C++, PHP"
+      ]
+     ]
+    },
+    {
+     "t": "p",
+     "text": "**Types of high-level languages by style (paradigms)**"
+    },
+    {
+     "t": "terms",
+     "items": [
+      [
+       "Procedural languages",
+       "Programs are written as a list of steps (procedures) to follow. Examples: C, Pascal, BASIC."
+      ],
+      [
+       "Object-oriented languages",
+       "Programs are built from objects that hold data and actions. Examples: Java, C++, Python."
+      ],
+      [
+       "Scripting languages",
+       "Used for web pages and to automate tasks. Examples: JavaScript, PHP, Python."
+      ],
+      [
+       "Visual (block-based) languages",
+       "You drag and drop blocks instead of typing code. Example: Scratch."
+      ]
+     ]
+    },
+    {
+     "t": "p",
+     "text": "**Generations of programming languages**"
+    },
+    {
+     "t": "diagram",
+     "id": "generations",
+     "caption": "Five generations, from machine language to artificial intelligence."
+    },
+    {
+     "t": "terms",
+     "items": [
+      [
+       "First generation (1GL)",
+       "Machine language: 0s and 1s."
+      ],
+      [
+       "Second generation (2GL)",
+       "Assembly language with mnemonics."
+      ],
+      [
+       "Third generation (3GL)",
+       "High-level languages such as C, Java and Pascal."
+      ],
+      [
+       "Fourth generation (4GL)",
+       "Very high-level languages for databases and reports, such as SQL."
+      ],
+      [
+       "Fifth generation (5GL)",
+       "Languages for artificial intelligence, where the computer helps to solve problems by itself, such as Prolog."
+      ]
+     ]
+    },
+    {
+     "t": "list",
+     "items": [
+      "Each new generation is easier for people to use than the one before it."
+     ]
+    },
+    {
+     "t": "p",
+     "text": "**Popular programming languages and their uses**"
+    },
+    {
+     "t": "table",
+     "head": [
+      "Language",
+      "Main uses"
+     ],
+     "rows": [
+      [
+       "Python",
+       "Beginners, data science, artificial intelligence, automation"
+      ],
+      [
+       "Java",
+       "Android apps, banking systems, large business software"
+      ],
+      [
+       "C and C++",
+       "Operating systems, games, hardware control"
+      ],
+      [
+       "JavaScript",
+       "Making web pages interactive"
+      ],
+      [
+       "PHP",
+       "Server-side web development"
+      ],
+      [
+       "HTML and CSS",
+       "Structure and design of web pages (markup and style languages)"
+      ],
+      [
+       "SQL",
+       "Managing and searching databases"
+      ],
+      [
+       "Swift",
+       "Apple (iPhone and Mac) apps"
+      ],
+      [
+       "Kotlin",
+       "Android apps"
+      ],
+      [
+       "Scratch",
+       "Learning to program using blocks"
+      ]
+     ]
+    },
+    {
+     "t": "tip",
+     "text": "How to choose a language: think about what you want to build (web, phone app, game), how easy it is to learn, and how many learning materials are available."
+    }
+   ],
+   "slides": [
+    {
+     "layout": "bullets",
+     "title": "Introduction to programming languages",
+     "bullets": [
+      "A programming language is a set of rules and words used to write instructions that a computer can follow.",
+      "Just as people use English or Kiswahili to talk to each other, programmers use programming languages to talk to computers."
+     ],
+     "diagram": null,
+     "speaker": "Explain each point with a simple local example and ask students for their own examples."
+    },
+    {
+     "layout": "diagram",
+     "title": "Programming languages are low-level or high-level",
+     "bullets": [],
+     "diagram": "lang-classification",
+     "speaker": "Programming languages are low-level or high-level."
+    },
+    {
+     "layout": "bullets",
+     "title": "Low-level languages",
+     "bullets": [
+      "Low-level languages are close to the machine's own language.",
+      "They give the programmer more control over the hardware.",
+      "There are two types:"
+     ],
+     "diagram": null,
+     "speaker": "Explain each point with a simple local example and ask students for their own examples."
+    },
+    {
+     "layout": "terms",
+     "title": "Low-level languages",
+     "bullets": [
+      "Machine language: Written in 0s and 1s. It is the only language the CPU understands directly. It is very hard for people to read and write.",
+      "Assembly language: Uses short words called mnemonics, such as ADD and MOV. It needs an assembler to change it into machine language."
+     ],
+     "diagram": null,
+     "speaker": "Explain each point with a simple local example and ask students for their own examples."
+    },
+    {
+     "layout": "bullets",
+     "title": "Low-level languages (1/2)",
+     "bullets": [
+      "Advantages: programs run very fast.",
+      "Programs use little memory.",
+      "The programmer can control the hardware directly.",
+      "Disadvantages: they are hard to learn, read and write.",
+      "They are machine-dependent: a program for one type of computer may not run on another."
+     ],
+     "diagram": null,
+     "speaker": "Explain each point with a simple local example and ask students for their own examples."
+    },
+    {
+     "layout": "bullets",
+     "title": "Low-level languages (2/2)",
+     "bullets": [
+      "Finding errors is difficult and writing programs takes a long time."
+     ],
+     "diagram": null,
+     "speaker": "Explain each point with a simple local example and ask students for their own examples."
+    },
+    {
+     "layout": "bullets",
+     "title": "High-level languages (1/2)",
+     "bullets": [
+      "High-level languages use words and symbols close to human language, such as English.",
+      "They are easier to learn, read and write.",
+      "They need a compiler or an interpreter to be changed into machine language.",
+      "Advantages: easy to learn and use.",
+      "Programs are shorter and easier to understand."
+     ],
+     "diagram": null,
+     "speaker": "Explain each point with a simple local example and ask students for their own examples."
+    },
+    {
+     "layout": "bullets",
+     "title": "High-level languages (2/2)",
+     "bullets": [
+      "They are machine-independent (portable): the same program can run on different computers.",
+      "Errors are easier to find and fix.",
+      "Disadvantages: they run slower than low-level programs because they must be translated.",
+      "They use more memory.",
+      "The programmer has less control over the hardware."
+     ],
+     "diagram": null,
+     "speaker": "Explain each point with a simple local example and ask students for their own examples."
+    },
+    {
+     "layout": "terms",
+     "title": "High-level languages (1/2)",
+     "bullets": [
+      "Closeness - Low-level language: Close to the machine; High-level language: Close to human language",
+      "Ease of use - Low-level language: Hard to learn and use; High-level language: Easy to learn and use",
+      "Portability - Low-level language: Machine-dependent; High-level language: Machine-independent"
+     ],
+     "diagram": null,
+     "speaker": "Explain each point with a simple local example and ask students for their own examples."
+    },
+    {
+     "layout": "terms",
+     "title": "High-level languages (2/2)",
+     "bullets": [
+      "Speed - Low-level language: Runs very fast; High-level language: Runs slower",
+      "Translator - Low-level language: Assembler (or none for machine language); High-level language: Compiler or interpreter",
+      "Examples - Low-level language: Machine language, assembly language; High-level language: Python, Java, C++, PHP"
+     ],
+     "diagram": null,
+     "speaker": "Explain each point with a simple local example and ask students for their own examples."
+    },
+    {
+     "layout": "terms",
+     "title": "Types of high-level languages by style (paradigms) (1/2)",
+     "bullets": [
+      "Procedural languages: Programs are written as a list of steps (procedures) to follow. Examples: C, Pascal, BASIC.",
+      "Object-oriented languages: Programs are built from objects that hold data and actions. Examples: Java, C++, Python.",
+      "Scripting languages: Used for web pages and to automate tasks. Examples: JavaScript, PHP, Python."
+     ],
+     "diagram": null,
+     "speaker": "Explain each point with a simple local example and ask students for their own examples."
+    },
+    {
+     "layout": "terms",
+     "title": "Types of high-level languages by style (paradigms) (2/2)",
+     "bullets": [
+      "Visual (block-based) languages: You drag and drop blocks instead of typing code. Example: Scratch."
+     ],
+     "diagram": null,
+     "speaker": "Explain each point with a simple local example and ask students for their own examples."
+    },
+    {
+     "layout": "diagram",
+     "title": "Five generations, from machine language to artificial intelligence",
+     "bullets": [],
+     "diagram": "generations",
+     "speaker": "Five generations, from machine language to artificial intelligence."
+    },
+    {
+     "layout": "terms",
+     "title": "Generations of programming languages (1/2)",
+     "bullets": [
+      "First generation (1GL): Machine language: 0s and 1s.",
+      "Second generation (2GL): Assembly language with mnemonics.",
+      "Third generation (3GL): High-level languages such as C, Java and Pascal."
+     ],
+     "diagram": null,
+     "speaker": "Explain each point with a simple local example and ask students for their own examples."
+    },
+    {
+     "layout": "terms",
+     "title": "Generations of programming languages (2/2)",
+     "bullets": [
+      "Fourth generation (4GL): Very high-level languages for databases and reports, such as SQL.",
+      "Fifth generation (5GL): Languages for artificial intelligence, where the computer helps to solve problems by itself, such as Prolog."
+     ],
+     "diagram": null,
+     "speaker": "Explain each point with a simple local example and ask students for their own examples."
+    },
+    {
+     "layout": "bullets",
+     "title": "Generations of programming languages",
+     "bullets": [
+      "Each new generation is easier for people to use than the one before it."
+     ],
+     "diagram": null,
+     "speaker": "Explain each point with a simple local example and ask students for their own examples."
+    },
+    {
+     "layout": "terms",
+     "title": "Popular programming languages and their uses (1/4)",
+     "bullets": [
+      "Python: Beginners, data science, artificial intelligence, automation",
+      "Java: Android apps, banking systems, large business software",
+      "C and C++: Operating systems, games, hardware control"
+     ],
+     "diagram": null,
+     "speaker": "Explain each point with a simple local example and ask students for their own examples."
+    },
+    {
+     "layout": "terms",
+     "title": "Popular programming languages and their uses (2/4)",
+     "bullets": [
+      "JavaScript: Making web pages interactive",
+      "PHP: Server-side web development",
+      "HTML and CSS: Structure and design of web pages (markup and style languages)"
+     ],
+     "diagram": null,
+     "speaker": "Explain each point with a simple local example and ask students for their own examples."
+    },
+    {
+     "layout": "terms",
+     "title": "Popular programming languages and their uses (3/4)",
+     "bullets": [
+      "SQL: Managing and searching databases",
+      "Swift: Apple (iPhone and Mac) apps",
+      "Kotlin: Android apps"
+     ],
+     "diagram": null,
+     "speaker": "Explain each point with a simple local example and ask students for their own examples."
+    },
+    {
+     "layout": "terms",
+     "title": "Popular programming languages and their uses (4/4)",
+     "bullets": [
+      "Scratch: Learning to program using blocks"
+     ],
+     "diagram": null,
+     "speaker": "Explain each point with a simple local example and ask students for their own examples."
+    },
+    {
+     "layout": "bullets",
+     "title": "Remember: Popular programming languages and their uses",
+     "bullets": [
+      "How to choose a language: think about what you want to build (web, phone app, game), how easy it is to learn, and how many learning materials are available."
+     ],
+     "diagram": null,
+     "speaker": "Explain each point with a simple local example and ask students for their own examples."
+    }
+   ]
+  },
+  {
+   "id": "s6",
+   "title": "6. Algorithms, data types and control flow",
+   "objectives": [
+    "Define an algorithm and describe its parts",
+    "Draw a flowchart and write pseudocode",
+    "Identify common data types and data structures",
+    "Explain sequence, selection and loops"
+   ],
+   "blocks": [
+    {
+     "t": "p",
+     "text": "**Algorithms in programming**"
+    },
+    {
+     "t": "p",
+     "text": "An **algorithm** is a step-by-step set of instructions used to solve a problem or complete a task. Before writing code, a programmer first plans the algorithm. Making tea or cooking ugali is an algorithm in daily life."
+    },
+    {
+     "t": "diagram",
+     "id": "algorithm-parts",
+     "caption": "An algorithm has input, processing and output."
+    },
+    {
+     "t": "list",
+     "items": [
+      "**Input:** the data given to the algorithm.",
+      "**Processing:** the steps that work on the data.",
+      "**Output:** the result produced.",
+      "A good algorithm is clear, has a start and an end, has steps in the right order, and always gives the correct result."
+     ]
+    },
+    {
+     "t": "p",
+     "text": "**Ways of representing an algorithm**"
+    },
+    {
+     "t": "terms",
+     "items": [
+      [
+       "Pseudocode",
+       "Writing the steps in simple, English-like statements. It is not real code and cannot be run, but it is easy to turn into code."
+      ],
+      [
+       "Flowchart",
+       "A diagram that uses symbols and arrows to show the steps and the flow of a program."
+      ]
+     ]
+    },
+    {
+     "t": "example",
+     "title": "Pseudocode: pass or fail",
+     "text": "START. Read the mark. IF mark is 50 or more THEN print Pass, ELSE print Fail. END."
+    },
+    {
+     "t": "p",
+     "text": "**Flowchart symbols**"
+    },
+    {
+     "t": "diagram",
+     "id": "flowchart-symbols",
+     "caption": "Common flowchart symbols."
+    },
+    {
+     "t": "terms",
+     "items": [
+      [
+       "Terminator (oval)",
+       "Shows the start or the end."
+      ],
+      [
+       "Input or output (parallelogram)",
+       "Shows reading data or displaying results."
+      ],
+      [
+       "Process (rectangle)",
+       "Shows a calculation or an action."
+      ],
+      [
+       "Decision (diamond)",
+       "Shows a question with two answers, Yes or No."
+      ],
+      [
+       "Flow lines (arrows)",
+       "Show the direction of the steps."
+      ]
+     ]
+    },
+    {
+     "t": "list",
+     "items": [
+      "A flowchart starts at the top and moves downward.",
+      "Every flowchart has one start and at least one end.",
+      "Use arrows to show direction and keep the symbols neat.",
+      "Flowcharts help to find logic mistakes before coding."
+     ]
+    },
+    {
+     "t": "p",
+     "text": "**Control flow**"
+    },
+    {
+     "t": "p",
+     "text": "**Control flow** is the order in which the instructions of a program are carried out. There are three main structures."
+    },
+    {
+     "t": "diagram",
+     "id": "control-flow",
+     "caption": "Sequence, selection and loops."
+    },
+    {
+     "t": "terms",
+     "items": [
+      [
+       "Sequence",
+       "Instructions run one after another, in the order they are written."
+      ],
+      [
+       "Selection (decision)",
+       "The program chooses a path depending on a condition, using IF, IF-ELSE or SWITCH."
+      ],
+      [
+       "Iteration (loop)",
+       "A group of instructions is repeated until a condition is met, using FOR or WHILE loops."
+      ]
+     ]
+    },
+    {
+     "t": "list",
+     "items": [
+      "**Selection example:** IF age is 18 or more THEN print Can vote, ELSE print Cannot vote.",
+      "**Loop example:** FOR number from 1 to 5, print the number. The output is 1 2 3 4 5.",
+      "Loops save time because you do not write the same instruction many times."
+     ]
+    },
+    {
+     "t": "p",
+     "text": "**Data types**"
+    },
+    {
+     "t": "p",
+     "text": "A **data type** tells the computer what kind of data a variable holds and what can be done with it. A **variable** is a named place in memory where a program stores data that may change."
+    },
+    {
+     "t": "diagram",
+     "id": "data-types",
+     "caption": "Common data types."
+    },
+    {
+     "t": "table",
+     "head": [
+      "Data type",
+      "Meaning",
+      "Example"
+     ],
+     "rows": [
+      [
+       "Integer",
+       "Whole numbers",
+       "25, -7, 0"
+      ],
+      [
+       "Float (real number)",
+       "Numbers with a decimal point",
+       "3.14, 12.5"
+      ],
+      [
+       "String",
+       "Text made of characters",
+       "\"Tanzania\""
+      ],
+      [
+       "Character",
+       "A single letter, digit or symbol",
+       "'A'"
+      ],
+      [
+       "Boolean",
+       "Only True or False",
+       "True"
+      ]
+     ]
+    },
+    {
+     "t": "p",
+     "text": "**Data structures**"
+    },
+    {
+     "t": "p",
+     "text": "A **data structure** is a way of organising and storing many pieces of data so they can be used easily."
+    },
+    {
+     "t": "terms",
+     "items": [
+      [
+       "Array (list)",
+       "A collection of items of the same kind stored in order, each with a position number (index). Example: marks of five students."
+      ],
+      [
+       "Stack",
+       "Items are added and removed at the same end: last in, first out (like a pile of plates)."
+      ],
+      [
+       "Queue",
+       "Items are added at the back and removed from the front: first in, first out (like a line at a shop)."
+      ]
+     ]
+    },
+    {
+     "t": "list",
+     "items": [
+      "**Constants** are values that do not change while the program runs, such as 3.14.",
+      "**Operators** such as + - * / do calculations, while comparison signs such as > and == compare values."
+     ]
+    }
+   ],
+   "slides": [
+    {
+     "layout": "bullets",
+     "title": "Algorithms in programming",
+     "bullets": [
+      "An algorithm is a step-by-step set of instructions used to solve a problem or complete a task.",
+      "Before writing code, a programmer first plans the algorithm.",
+      "Making tea or cooking ugali is an algorithm in daily life."
+     ],
+     "diagram": null,
+     "speaker": "Explain each point with a simple local example and ask students for their own examples."
+    },
+    {
+     "layout": "diagram",
+     "title": "An algorithm has input, processing and output",
+     "bullets": [],
+     "diagram": "algorithm-parts",
+     "speaker": "An algorithm has input, processing and output."
+    },
+    {
+     "layout": "bullets",
+     "title": "Algorithms in programming",
+     "bullets": [
+      "Input: the data given to the algorithm.",
+      "Processing: the steps that work on the data.",
+      "Output: the result produced.",
+      "A good algorithm is clear, has a start and an end, has steps in the right order, and always gives the correct result."
+     ],
+     "diagram": null,
+     "speaker": "Explain each point with a simple local example and ask students for their own examples."
+    },
+    {
+     "layout": "terms",
+     "title": "Ways of representing an algorithm",
+     "bullets": [
+      "Pseudocode: Writing the steps in simple, English-like statements. It is not real code and cannot be run, but it is easy to turn into code.",
+      "Flowchart: A diagram that uses symbols and arrows to show the steps and the flow of a program."
+     ],
+     "diagram": null,
+     "speaker": "Explain each point with a simple local example and ask students for their own examples."
+    },
+    {
+     "layout": "bullets",
+     "title": "Pseudocode: pass or fail",
+     "bullets": [
+      "START.",
+      "Read the mark.",
+      "IF mark is 50 or more THEN print Pass, ELSE print Fail.",
+      "END."
+     ],
+     "diagram": null,
+     "speaker": "Explain each point with a simple local example and ask students for their own examples."
+    },
+    {
+     "layout": "diagram",
+     "title": "Common flowchart symbols",
+     "bullets": [],
+     "diagram": "flowchart-symbols",
+     "speaker": "Common flowchart symbols."
+    },
+    {
+     "layout": "terms",
+     "title": "Flowchart symbols (1/2)",
+     "bullets": [
+      "Terminator (oval): Shows the start or the end.",
+      "Input or output (parallelogram): Shows reading data or displaying results.",
+      "Process (rectangle): Shows a calculation or an action."
+     ],
+     "diagram": null,
+     "speaker": "Explain each point with a simple local example and ask students for their own examples."
+    },
+    {
+     "layout": "terms",
+     "title": "Flowchart symbols (2/2)",
+     "bullets": [
+      "Decision (diamond): Shows a question with two answers, Yes or No.",
+      "Flow lines (arrows): Show the direction of the steps."
+     ],
+     "diagram": null,
+     "speaker": "Explain each point with a simple local example and ask students for their own examples."
+    },
+    {
+     "layout": "bullets",
+     "title": "Flowchart symbols",
+     "bullets": [
+      "A flowchart starts at the top and moves downward.",
+      "Every flowchart has one start and at least one end.",
+      "Use arrows to show direction and keep the symbols neat.",
+      "Flowcharts help to find logic mistakes before coding."
+     ],
+     "diagram": null,
+     "speaker": "Explain each point with a simple local example and ask students for their own examples."
+    },
+    {
+     "layout": "bullets",
+     "title": "Control flow",
+     "bullets": [
+      "Control flow is the order in which the instructions of a program are carried out.",
+      "There are three main structures."
+     ],
+     "diagram": null,
+     "speaker": "Explain each point with a simple local example and ask students for their own examples."
+    },
+    {
+     "layout": "diagram",
+     "title": "Sequence, selection and loops",
+     "bullets": [],
+     "diagram": "control-flow",
+     "speaker": "Sequence, selection and loops."
+    },
+    {
+     "layout": "terms",
+     "title": "Control flow",
+     "bullets": [
+      "Sequence: Instructions run one after another, in the order they are written.",
+      "Selection (decision): The program chooses a path depending on a condition, using IF, IF-ELSE or SWITCH.",
+      "Iteration (loop): A group of instructions is repeated until a condition is met, using FOR or WHILE loops."
+     ],
+     "diagram": null,
+     "speaker": "Explain each point with a simple local example and ask students for their own examples."
+    },
+    {
+     "layout": "bullets",
+     "title": "Control flow",
+     "bullets": [
+      "Selection example: IF age is 18 or more THEN print Can vote, ELSE print Cannot vote.",
+      "Loop example: FOR number from 1 to 5, print the number. The output is 1 2 3 4 5.",
+      "Loops save time because you do not write the same instruction many times."
+     ],
+     "diagram": null,
+     "speaker": "Explain each point with a simple local example and ask students for their own examples."
+    },
+    {
+     "layout": "bullets",
+     "title": "Data types",
+     "bullets": [
+      "A data type tells the computer what kind of data a variable holds and what can be done with it.",
+      "A variable is a named place in memory where a program stores data that may change."
+     ],
+     "diagram": null,
+     "speaker": "Explain each point with a simple local example and ask students for their own examples."
+    },
+    {
+     "layout": "diagram",
+     "title": "Common data types",
+     "bullets": [],
+     "diagram": "data-types",
+     "speaker": "Common data types."
+    },
+    {
+     "layout": "terms",
+     "title": "Data types (1/2)",
+     "bullets": [
+      "Integer - Meaning: Whole numbers; Example: 25, -7, 0",
+      "Float (real number) - Meaning: Numbers with a decimal point; Example: 3.14, 12.5",
+      "String - Meaning: Text made of characters; Example: \"Tanzania\""
+     ],
+     "diagram": null,
+     "speaker": "Explain each point with a simple local example and ask students for their own examples."
+    },
+    {
+     "layout": "terms",
+     "title": "Data types (2/2)",
+     "bullets": [
+      "Character - Meaning: A single letter, digit or symbol; Example: 'A'",
+      "Boolean - Meaning: Only True or False; Example: True"
+     ],
+     "diagram": null,
+     "speaker": "Explain each point with a simple local example and ask students for their own examples."
+    },
+    {
+     "layout": "bullets",
+     "title": "Data structures",
+     "bullets": [
+      "A data structure is a way of organising and storing many pieces of data so they can be used easily."
+     ],
+     "diagram": null,
+     "speaker": "Explain each point with a simple local example and ask students for their own examples."
+    },
+    {
+     "layout": "terms",
+     "title": "Data structures",
+     "bullets": [
+      "Array (list): A collection of items of the same kind stored in order, each with a position number (index). Example: marks of five students.",
+      "Stack: Items are added and removed at the same end: last in, first out (like a pile of plates).",
+      "Queue: Items are added at the back and removed from the front: first in, first out (like a line at a shop)."
+     ],
+     "diagram": null,
+     "speaker": "Explain each point with a simple local example and ask students for their own examples."
+    },
+    {
+     "layout": "bullets",
+     "title": "Data structures",
+     "bullets": [
+      "Constants are values that do not change while the program runs, such as 3.14.",
+      "Operators such as + -  / do calculations, while comparison signs such as > and == compare values."
+     ],
+     "diagram": null,
+     "speaker": "Explain each point with a simple local example and ask students for their own examples."
+    }
+   ]
+  },
+  {
+   "id": "s7",
+   "title": "7. Problem-solving and the program development life cycle",
+   "objectives": [
+    "Describe problem-solving skills used by programmers",
+    "Explain the stages of the program development life cycle",
+    "Apply the stages to a simple problem"
+   ],
+   "blocks": [
+    {
+     "t": "p",
+     "text": "**Thinking like a programmer**"
+    },
+    {
+     "t": "p",
+     "text": "Programmers break big problems into small parts and solve them step by step. The skills below help you to think like a programmer."
+    },
+    {
+     "t": "terms",
+     "items": [
+      [
+       "Decomposition",
+       "Breaking a big problem into smaller, easier problems."
+      ],
+      [
+       "Pattern recognition",
+       "Finding things that repeat or look alike, so one solution can be used again."
+      ],
+      [
+       "Abstraction",
+       "Ignoring unimportant details and focusing on what matters."
+      ],
+      [
+       "Algorithm design",
+       "Writing clear steps to solve the problem."
+      ]
+     ]
+    },
+    {
+     "t": "list",
+     "items": [
+      "Understand the problem before you try to solve it.",
+      "Plan first, then write code.",
+      "Test your solution and improve it.",
+      "Do not give up: even expert programmers meet errors."
+     ]
+    },
+    {
+     "t": "p",
+     "text": "**Program Development Life Cycle (PDLC)**"
+    },
+    {
+     "t": "p",
+     "text": "The **program development life cycle** is the set of stages followed to build a good program from an idea to a working product. Following the stages saves time and reduces mistakes."
+    },
+    {
+     "t": "diagram",
+     "id": "pdlc-cycle",
+     "caption": "The stages of the program development life cycle."
+    },
+    {
+     "t": "terms",
+     "items": [
+      [
+       "1. Problem definition and analysis",
+       "Understand exactly what the problem is, what the input is and what output is needed."
+      ],
+      [
+       "2. Planning and design",
+       "Plan the solution using algorithms, flowcharts or pseudocode."
+      ],
+      [
+       "3. Coding (implementation)",
+       "Write the program in a chosen programming language."
+      ],
+      [
+       "4. Testing and debugging",
+       "Run the program with different data, find errors and fix them."
+      ],
+      [
+       "5. Documentation",
+       "Write guides and comments that explain how the program works and how to use it."
+      ],
+      [
+       "6. Deployment (implementation)",
+       "Give the program to the users to start using it."
+      ],
+      [
+       "7. Maintenance",
+       "Fix new problems, improve the program and update it over time."
+      ]
+     ]
+    },
+    {
+     "t": "example",
+     "title": "Example: a program to calculate the average of three marks",
+     "text": "Analysis: the input is three marks and the output is their average. Design: add the three marks, then divide by 3. Coding: write the steps in a language such as Python. Testing: try 60, 70 and 80 and check that the answer is 70. Documentation: write how to use it. Maintenance: update it if a fourth subject is added."
+    },
+    {
+     "t": "list",
+     "items": [
+      "A real project may go back to an earlier stage when a problem is found.",
+      "Good documentation helps other programmers to understand your work.",
+      "Maintenance continues for as long as the program is in use."
+     ]
+    }
+   ],
+   "slides": [
+    {
+     "layout": "bullets",
+     "title": "Thinking like a programmer",
+     "bullets": [
+      "Programmers break big problems into small parts and solve them step by step.",
+      "The skills below help you to think like a programmer."
+     ],
+     "diagram": null,
+     "speaker": "Explain each point with a simple local example and ask students for their own examples."
+    },
+    {
+     "layout": "terms",
+     "title": "Thinking like a programmer (1/2)",
+     "bullets": [
+      "Decomposition: Breaking a big problem into smaller, easier problems.",
+      "Pattern recognition: Finding things that repeat or look alike, so one solution can be used again.",
+      "Abstraction: Ignoring unimportant details and focusing on what matters."
+     ],
+     "diagram": null,
+     "speaker": "Explain each point with a simple local example and ask students for their own examples."
+    },
+    {
+     "layout": "terms",
+     "title": "Thinking like a programmer (2/2)",
+     "bullets": [
+      "Algorithm design: Writing clear steps to solve the problem."
+     ],
+     "diagram": null,
+     "speaker": "Explain each point with a simple local example and ask students for their own examples."
+    },
+    {
+     "layout": "bullets",
+     "title": "Thinking like a programmer",
+     "bullets": [
+      "Understand the problem before you try to solve it.",
+      "Plan first, then write code.",
+      "Test your solution and improve it.",
+      "Do not give up: even expert programmers meet errors."
+     ],
+     "diagram": null,
+     "speaker": "Explain each point with a simple local example and ask students for their own examples."
+    },
+    {
+     "layout": "bullets",
+     "title": "Program Development Life Cycle (PDLC)",
+     "bullets": [
+      "The program development life cycle is the set of stages followed to build a good program from an idea to a working product.",
+      "Following the stages saves time and reduces mistakes."
+     ],
+     "diagram": null,
+     "speaker": "Explain each point with a simple local example and ask students for their own examples."
+    },
+    {
+     "layout": "diagram",
+     "title": "The stages of the program development life cycle",
+     "bullets": [],
+     "diagram": "pdlc-cycle",
+     "speaker": "The stages of the program development life cycle."
+    },
+    {
+     "layout": "terms",
+     "title": "Program Development Life Cycle (PDLC) (1/3)",
+     "bullets": [
+      "1. Problem definition and analysis: Understand exactly what the problem is, what the input is and what output is needed.",
+      "2. Planning and design: Plan the solution using algorithms, flowcharts or pseudocode.",
+      "3. Coding (implementation): Write the program in a chosen programming language."
+     ],
+     "diagram": null,
+     "speaker": "Explain each point with a simple local example and ask students for their own examples."
+    },
+    {
+     "layout": "terms",
+     "title": "Program Development Life Cycle (PDLC) (2/3)",
+     "bullets": [
+      "4. Testing and debugging: Run the program with different data, find errors and fix them.",
+      "5. Documentation: Write guides and comments that explain how the program works and how to use it.",
+      "6. Deployment (implementation): Give the program to the users to start using it."
+     ],
+     "diagram": null,
+     "speaker": "Explain each point with a simple local example and ask students for their own examples."
+    },
+    {
+     "layout": "terms",
+     "title": "Program Development Life Cycle (PDLC) (3/3)",
+     "bullets": [
+      "7. Maintenance: Fix new problems, improve the program and update it over time."
+     ],
+     "diagram": null,
+     "speaker": "Explain each point with a simple local example and ask students for their own examples."
+    },
+    {
+     "layout": "bullets",
+     "title": "Example: a program to calculate the average of three marks",
+     "bullets": [
+      "Analysis: the input is three marks and the output is their average.",
+      "Design: add the three marks, then divide by 3.",
+      "Coding: write the steps in a language such as Python.",
+      "Testing: try 60, 70 and 80 and check that the answer is 70.",
+      "Documentation: write how to use it.",
+      "Maintenance: update it if a fourth subject is added."
+     ],
+     "diagram": null,
+     "speaker": "Explain each point with a simple local example and ask students for their own examples."
+    },
+    {
+     "layout": "bullets",
+     "title": "Program Development Life Cycle (PDLC)",
+     "bullets": [
+      "A real project may go back to an earlier stage when a problem is found.",
+      "Good documentation helps other programmers to understand your work.",
+      "Maintenance continues for as long as the program is in use."
+     ],
+     "diagram": null,
+     "speaker": "Explain each point with a simple local example and ask students for their own examples."
+    }
+   ]
+  },
+  {
+   "id": "s8",
+   "title": "8. Practical programming with Scratch and micro:bit",
+   "objectives": [
+    "Describe the Scratch interface",
+    "Use blocks to create simple programs",
+    "Build a simple reaction game"
+   ],
+   "blocks": [
+    {
+     "t": "p",
+     "text": "**Scratch**"
+    },
+    {
+     "t": "p",
+     "text": "**Scratch** is a free, block-based visual programming language. Instead of typing code you drag and join coloured blocks, so you can make stories, animations and games easily. It was made for beginners."
+    },
+    {
+     "t": "diagram",
+     "id": "scratch-areas",
+     "caption": "The main areas of the Scratch screen."
+    },
+    {
+     "t": "terms",
+     "items": [
+      [
+       "Stage",
+       "Where your project runs and you see the result."
+      ],
+      [
+       "Sprites",
+       "The characters or objects that you control, such as a cat."
+      ],
+      [
+       "Blocks palette",
+       "The coloured blocks you drag to build the program."
+      ],
+      [
+       "Code (script) area",
+       "The place where blocks are joined to make a script."
+      ],
+      [
+       "Costumes and sounds tabs",
+       "Used to change how a sprite looks and to add sounds."
+      ]
+     ]
+    },
+    {
+     "t": "p",
+     "text": "**Types of blocks**"
+    },
+    {
+     "t": "diagram",
+     "id": "scratch-blocks",
+     "caption": "Scratch blocks have different colours and jobs."
+    },
+    {
+     "t": "terms",
+     "items": [
+      [
+       "Motion",
+       "Move sprites, turn and go to places."
+      ],
+      [
+       "Looks",
+       "Change costume, size, and show messages."
+      ],
+      [
+       "Sound",
+       "Play sounds and music."
+      ],
+      [
+       "Events",
+       "Start scripts, for example when the green flag is clicked."
+      ],
+      [
+       "Control",
+       "Loops, waiting and if-then decisions."
+      ],
+      [
+       "Sensing",
+       "Detect touching, keys pressed and the mouse."
+      ],
+      [
+       "Operators",
+       "Do calculations and comparisons."
+      ],
+      [
+       "Variables",
+       "Store and change numbers or text, such as a score."
+      ]
+     ]
+    },
+    {
+     "t": "p",
+     "text": "**Steps to make a simple Scratch program**"
+    },
+    {
+     "t": "list",
+     "items": [
+      "Open Scratch and choose a sprite.",
+      "Drag the Event block: when green flag clicked.",
+      "Add Motion blocks, such as move 10 steps.",
+      "Add a Control block such as repeat or forever to repeat the actions.",
+      "Click the green flag to run the program.",
+      "Test, find mistakes and improve."
+     ]
+    },
+    {
+     "t": "example",
+     "title": "Simple activity: make the cat move and say hello",
+     "text": "Use: when green flag clicked, then say Hello! for 2 seconds, then move 10 steps, then repeat 10 times. Click the green flag and watch the cat."
+    },
+    {
+     "t": "p",
+     "text": "**micro:bit**"
+    },
+    {
+     "t": "p",
+     "text": "The **micro:bit** is a small, programmable computer board. It has a grid of 25 LED lights, two buttons (A and B), and sensors for motion and temperature. You can program it using block editors such as MakeCode, and also with Python."
+    },
+    {
+     "t": "list",
+     "items": [
+      "It can show messages and pictures on the LED screen.",
+      "It can react when buttons A or B are pressed.",
+      "It can sense movement, temperature and light.",
+      "It is used to learn how software controls real hardware."
+     ]
+    },
+    {
+     "t": "p",
+     "text": "**Reaction game**"
+    },
+    {
+     "t": "p",
+     "text": "A reaction game tests how quickly a player responds. The program waits for a random time, then shows a signal, and the player must press the button as fast as possible."
+    },
+    {
+     "t": "diagram",
+     "id": "reaction-game",
+     "caption": "Steps of a simple reaction game."
+    },
+    {
+     "t": "list",
+     "items": [
+      "Start the game and set the score to 0.",
+      "Wait for a random time.",
+      "Show the signal (for example a picture on the LEDs).",
+      "If the player presses the button, add 1 to the score and show it.",
+      "Repeat the game."
+     ]
+    },
+    {
+     "t": "tip",
+     "text": "Use variables to keep the score and loops to repeat the game. This shows how data types, control flow and events work together in one real program."
+    }
+   ],
+   "slides": [
+    {
+     "layout": "bullets",
+     "title": "Scratch",
+     "bullets": [
+      "Scratch is a free, block-based visual programming language.",
+      "Instead of typing code you drag and join coloured blocks, so you can make stories, animations and games easily.",
+      "It was made for beginners."
+     ],
+     "diagram": null,
+     "speaker": "Explain each point with a simple local example and ask students for their own examples."
+    },
+    {
+     "layout": "diagram",
+     "title": "The main areas of the Scratch screen",
+     "bullets": [],
+     "diagram": "scratch-areas",
+     "speaker": "The main areas of the Scratch screen."
+    },
+    {
+     "layout": "terms",
+     "title": "Scratch (1/2)",
+     "bullets": [
+      "Stage: Where your project runs and you see the result.",
+      "Sprites: The characters or objects that you control, such as a cat.",
+      "Blocks palette: The coloured blocks you drag to build the program."
+     ],
+     "diagram": null,
+     "speaker": "Explain each point with a simple local example and ask students for their own examples."
+    },
+    {
+     "layout": "terms",
+     "title": "Scratch (2/2)",
+     "bullets": [
+      "Code (script) area: The place where blocks are joined to make a script.",
+      "Costumes and sounds tabs: Used to change how a sprite looks and to add sounds."
+     ],
+     "diagram": null,
+     "speaker": "Explain each point with a simple local example and ask students for their own examples."
+    },
+    {
+     "layout": "diagram",
+     "title": "Scratch blocks have different colours and jobs",
+     "bullets": [],
+     "diagram": "scratch-blocks",
+     "speaker": "Scratch blocks have different colours and jobs."
+    },
+    {
+     "layout": "terms",
+     "title": "Types of blocks (1/3)",
+     "bullets": [
+      "Motion: Move sprites, turn and go to places.",
+      "Looks: Change costume, size, and show messages.",
+      "Sound: Play sounds and music."
+     ],
+     "diagram": null,
+     "speaker": "Explain each point with a simple local example and ask students for their own examples."
+    },
+    {
+     "layout": "terms",
+     "title": "Types of blocks (2/3)",
+     "bullets": [
+      "Events: Start scripts, for example when the green flag is clicked.",
+      "Control: Loops, waiting and if-then decisions.",
+      "Sensing: Detect touching, keys pressed and the mouse."
+     ],
+     "diagram": null,
+     "speaker": "Explain each point with a simple local example and ask students for their own examples."
+    },
+    {
+     "layout": "terms",
+     "title": "Types of blocks (3/3)",
+     "bullets": [
+      "Operators: Do calculations and comparisons.",
+      "Variables: Store and change numbers or text, such as a score."
+     ],
+     "diagram": null,
+     "speaker": "Explain each point with a simple local example and ask students for their own examples."
+    },
+    {
+     "layout": "bullets",
+     "title": "Steps to make a simple Scratch program",
+     "bullets": [
+      "Open Scratch and choose a sprite.",
+      "Drag the Event block: when green flag clicked.",
+      "Add Motion blocks, such as move 10 steps.",
+      "Add a Control block such as repeat or forever to repeat the actions.",
+      "Click the green flag to run the program.",
+      "Test, find mistakes and improve."
+     ],
+     "diagram": null,
+     "speaker": "Explain each point with a simple local example and ask students for their own examples."
+    },
+    {
+     "layout": "bullets",
+     "title": "Simple activity: make the cat move and say hello",
+     "bullets": [
+      "Use: when green flag clicked, then say Hello! for 2 seconds, then move 10 steps, then repeat 10 times.",
+      "Click the green flag and watch the cat."
+     ],
+     "diagram": null,
+     "speaker": "Explain each point with a simple local example and ask students for their own examples."
+    },
+    {
+     "layout": "bullets",
+     "title": "micro:bit (1/2)",
+     "bullets": [
+      "The micro:bit is a small, programmable computer board.",
+      "It has a grid of 25 LED lights, two buttons (A and B), and sensors for motion and temperature.",
+      "You can program it using block editors such as MakeCode, and also with Python.",
+      "It can show messages and pictures on the LED screen."
+     ],
+     "diagram": null,
+     "speaker": "Explain each point with a simple local example and ask students for their own examples."
+    },
+    {
+     "layout": "bullets",
+     "title": "micro:bit (2/2)",
+     "bullets": [
+      "It can react when buttons A or B are pressed.",
+      "It can sense movement, temperature and light.",
+      "It is used to learn how software controls real hardware."
+     ],
+     "diagram": null,
+     "speaker": "Explain each point with a simple local example and ask students for their own examples."
+    },
+    {
+     "layout": "bullets",
+     "title": "Reaction game",
+     "bullets": [
+      "A reaction game tests how quickly a player responds.",
+      "The program waits for a random time, then shows a signal, and the player must press the button as fast as possible."
+     ],
+     "diagram": null,
+     "speaker": "Explain each point with a simple local example and ask students for their own examples."
+    },
+    {
+     "layout": "diagram",
+     "title": "Steps of a simple reaction game",
+     "bullets": [],
+     "diagram": "reaction-game",
+     "speaker": "Steps of a simple reaction game."
+    },
+    {
+     "layout": "bullets",
+     "title": "Reaction game",
+     "bullets": [
+      "Start the game and set the score to 0.",
+      "Wait for a random time.",
+      "Show the signal (for example a picture on the LEDs).",
+      "If the player presses the button, add 1 to the score and show it.",
+      "Repeat the game."
+     ],
+     "diagram": null,
+     "speaker": "Explain each point with a simple local example and ask students for their own examples."
+    },
+    {
+     "layout": "bullets",
+     "title": "Remember: Reaction game",
+     "bullets": [
+      "Use variables to keep the score and loops to repeat the game.",
+      "This shows how data types, control flow and events work together in one real program."
+     ],
+     "diagram": null,
+     "speaker": "Explain each point with a simple local example and ask students for their own examples."
+    }
+   ]
+  },
+  {
+   "id": "s9",
+   "title": "9. Good coding habits and careers in programming",
+   "objectives": [
+    "Describe good coding practices",
+    "Explain why comments and naming matter",
+    "List careers that need programming skills"
+   ],
+   "blocks": [
+    {
+     "t": "p",
+     "text": "**Good coding habits**"
+    },
+    {
+     "t": "list",
+     "items": [
+      "**Write clear code:** use simple and neat code that others can read.",
+      "**Use meaningful names:** name variables clearly, for example totalMarks instead of x.",
+      "**Add comments:** comments are notes in the code that explain what it does. The computer ignores them.",
+      "**Use indentation and spacing:** this makes the structure of the code easy to see.",
+      "**Break code into small parts:** use functions so each part does one job.",
+      "**Do not repeat code:** use loops and functions instead of copying the same lines.",
+      "**Test often:** run and check your code after each small change.",
+      "**Keep backups:** save your work in more than one place.",
+      "**Follow the rules (syntax) of the language** carefully.",
+      "**Learn from others:** read other people's code and ask for help."
+     ]
+    },
+    {
+     "t": "example",
+     "title": "Comments in code",
+     "text": "A comment in Python starts with the # sign, for example: # this line adds two numbers. The computer does not run it, but it helps people to understand the code."
+    },
+    {
+     "t": "p",
+     "text": "**Ethics in programming**"
+    },
+    {
+     "t": "list",
+     "items": [
+      "Do not copy other people's code without permission.",
+      "Respect users' privacy and protect their data.",
+      "Do not write programs that harm others, such as viruses.",
+      "Give credit when you use someone else's work."
+     ]
+    },
+    {
+     "t": "p",
+     "text": "**Careers in programming**"
+    },
+    {
+     "t": "diagram",
+     "id": "careers-hub",
+     "caption": "Careers that use programming skills."
+    },
+    {
+     "t": "terms",
+     "items": [
+      [
+       "Software developer",
+       "Designs and builds programs and apps."
+      ],
+      [
+       "Web developer",
+       "Builds websites and web applications."
+      ],
+      [
+       "Mobile app developer",
+       "Makes apps for phones and tablets."
+      ],
+      [
+       "Game developer",
+       "Creates computer and mobile games."
+      ],
+      [
+       "Data scientist",
+       "Studies large amounts of data to find useful information."
+      ],
+      [
+       "AI and machine learning engineer",
+       "Builds systems that can learn and make decisions."
+      ],
+      [
+       "Cybersecurity specialist",
+       "Protects systems from attacks."
+      ],
+      [
+       "Embedded systems engineer",
+       "Programs devices such as machines, cars and smart appliances."
+      ]
+     ]
+    },
+    {
+     "t": "list",
+     "items": [
+      "Many other jobs, such as teaching, farming, health care and banking, now use programming to work better.",
+      "Learning to program also helps you to start your own business with technology."
+     ]
+    }
+   ],
+   "slides": [
+    {
+     "layout": "bullets",
+     "title": "Good coding habits (1/3)",
+     "bullets": [
+      "Write clear code: use simple and neat code that others can read.",
+      "Use meaningful names: name variables clearly, for example totalMarks instead of x.",
+      "Add comments: comments are notes in the code that explain what it does. The computer ignores them."
+     ],
+     "diagram": null,
+     "speaker": "Explain each point with a simple local example and ask students for their own examples."
+    },
+    {
+     "layout": "bullets",
+     "title": "Good coding habits (2/3)",
+     "bullets": [
+      "Use indentation and spacing: this makes the structure of the code easy to see.",
+      "Break code into small parts: use functions so each part does one job.",
+      "Do not repeat code: use loops and functions instead of copying the same lines.",
+      "Test often: run and check your code after each small change."
+     ],
+     "diagram": null,
+     "speaker": "Explain each point with a simple local example and ask students for their own examples."
+    },
+    {
+     "layout": "bullets",
+     "title": "Good coding habits (3/3)",
+     "bullets": [
+      "Keep backups: save your work in more than one place.",
+      "Follow the rules (syntax) of the language carefully.",
+      "Learn from others: read other people's code and ask for help."
+     ],
+     "diagram": null,
+     "speaker": "Explain each point with a simple local example and ask students for their own examples."
+    },
+    {
+     "layout": "bullets",
+     "title": "Comments in code",
+     "bullets": [
+      "A comment in Python starts with the # sign, for example: # this line adds two numbers.",
+      "The computer does not run it, but it helps people to understand the code."
+     ],
+     "diagram": null,
+     "speaker": "Explain each point with a simple local example and ask students for their own examples."
+    },
+    {
+     "layout": "bullets",
+     "title": "Ethics in programming",
+     "bullets": [
+      "Do not copy other people's code without permission.",
+      "Respect users' privacy and protect their data.",
+      "Do not write programs that harm others, such as viruses.",
+      "Give credit when you use someone else's work."
+     ],
+     "diagram": null,
+     "speaker": "Explain each point with a simple local example and ask students for their own examples."
+    },
+    {
+     "layout": "diagram",
+     "title": "Careers that use programming skills",
+     "bullets": [],
+     "diagram": "careers-hub",
+     "speaker": "Careers that use programming skills."
+    },
+    {
+     "layout": "terms",
+     "title": "Careers in programming (1/3)",
+     "bullets": [
+      "Software developer: Designs and builds programs and apps.",
+      "Web developer: Builds websites and web applications.",
+      "Mobile app developer: Makes apps for phones and tablets."
+     ],
+     "diagram": null,
+     "speaker": "Explain each point with a simple local example and ask students for their own examples."
+    },
+    {
+     "layout": "terms",
+     "title": "Careers in programming (2/3)",
+     "bullets": [
+      "Game developer: Creates computer and mobile games.",
+      "Data scientist: Studies large amounts of data to find useful information.",
+      "AI and machine learning engineer: Builds systems that can learn and make decisions."
+     ],
+     "diagram": null,
+     "speaker": "Explain each point with a simple local example and ask students for their own examples."
+    },
+    {
+     "layout": "terms",
+     "title": "Careers in programming (3/3)",
+     "bullets": [
+      "Cybersecurity specialist: Protects systems from attacks.",
+      "Embedded systems engineer: Programs devices such as machines, cars and smart appliances."
+     ],
+     "diagram": null,
+     "speaker": "Explain each point with a simple local example and ask students for their own examples."
+    },
+    {
+     "layout": "bullets",
+     "title": "Careers in programming",
+     "bullets": [
+      "Many other jobs, such as teaching, farming, health care and banking, now use programming to work better.",
+      "Learning to program also helps you to start your own business with technology."
+     ],
+     "diagram": null,
+     "speaker": "Explain each point with a simple local example and ask students for their own examples."
+    }
+   ]
+  },
+  {
+   "id": "s10",
+   "title": "10. Debugging and error handling",
+   "objectives": [
+    "Define debugging and an error",
+    "Differentiate syntax, logic and runtime errors",
+    "Explain debugging techniques and exception handling"
+   ],
+   "blocks": [
+    {
+     "t": "p",
+     "text": "**Debugging**"
+    },
+    {
+     "t": "p",
+     "text": "A **bug** is a mistake in a program that makes it behave wrongly. **Debugging** is the process of finding and fixing bugs. Almost every program has errors at first, so debugging is a normal part of programming."
+    },
+    {
+     "t": "p",
+     "text": "**Types of errors**"
+    },
+    {
+     "t": "diagram",
+     "id": "error-types",
+     "caption": "The three main types of errors."
+    },
+    {
+     "t": "terms",
+     "items": [
+      [
+       "Syntax error",
+       "A mistake in the rules of the language, such as a missing bracket or a wrongly spelt word. The program will not run until it is corrected. Example: print(\"Hello\""
+      ],
+      [
+       "Logic error",
+       "The program runs but gives wrong results because the steps are wrong. Example: using + instead of * to calculate area."
+      ],
+      [
+       "Runtime error",
+       "An error that happens while the program is running, such as dividing by zero or opening a file that does not exist. The program crashes."
+      ]
+     ]
+    },
+    {
+     "t": "table",
+     "head": [
+      "Aspect",
+      "Syntax error",
+      "Logic error",
+      "Runtime error"
+     ],
+     "rows": [
+      [
+       "When found",
+       "Before or when the program starts",
+       "After running, in the wrong output",
+       "While the program is running"
+      ],
+      [
+       "Program runs?",
+       "No",
+       "Yes, but with wrong results",
+       "Starts, then stops or crashes"
+      ],
+      [
+       "Difficulty",
+       "Easy to find",
+       "Hardest to find",
+       "Medium"
+      ]
+     ]
+    },
+    {
+     "t": "p",
+     "text": "**Debugging techniques**"
+    },
+    {
+     "t": "list",
+     "items": [
+      "**Read the error message:** it often tells you the line and the kind of problem.",
+      "**Trace the code:** follow the program step by step with sample values.",
+      "**Use print statements:** show values of variables to see where things go wrong.",
+      "**Use a debugger:** run the code line by line and watch the variables.",
+      "**Use breakpoints:** stop the program at a chosen line to inspect it.",
+      "**Test small parts:** check one function at a time.",
+      "**Take a break and explain the code to someone:** this often shows the mistake.",
+      "**Search for help:** read documentation and ask other programmers."
+     ]
+    },
+    {
+     "t": "p",
+     "text": "**Exception handling**"
+    },
+    {
+     "t": "p",
+     "text": "An **exception** is an error that happens while a program runs and interrupts its normal flow. **Exception handling** means writing code that catches the error and responds nicely, instead of letting the program crash."
+    },
+    {
+     "t": "diagram",
+     "id": "try-except",
+     "caption": "The try-except structure."
+    },
+    {
+     "t": "list",
+     "items": [
+      "The code that may cause an error is placed in a **try** block.",
+      "If an error occurs, the **except** (catch) block runs and shows a friendly message.",
+      "An optional **finally** block runs whatever happens, for example to close a file.",
+      "This keeps the program running and protects the user from confusing messages."
+     ]
+    },
+    {
+     "t": "example",
+     "title": "Example: dividing safely",
+     "text": "try: result = 10 / number. except ZeroDivisionError: print(\"You cannot divide by zero\"). The program shows a message instead of crashing."
+    },
+    {
+     "t": "p",
+     "text": "**Common exceptions**"
+    },
+    {
+     "t": "table",
+     "head": [
+      "Exception",
+      "When it happens"
+     ],
+     "rows": [
+      [
+       "ZeroDivisionError",
+       "Dividing a number by zero"
+      ],
+      [
+       "ValueError",
+       "A value has the wrong form, such as text given where a number is needed"
+      ],
+      [
+       "TypeError",
+       "An operation is used on the wrong data type"
+      ],
+      [
+       "IndexError",
+       "Using a list position that does not exist"
+      ],
+      [
+       "KeyError",
+       "Using a dictionary key that does not exist"
+      ],
+      [
+       "NameError",
+       "Using a variable that has not been defined"
+      ],
+      [
+       "FileNotFoundError",
+       "Opening a file that does not exist"
+      ],
+      [
+       "IOError",
+       "A problem while reading or writing a file"
+      ],
+      [
+       "MemoryError",
+       "The program runs out of memory"
+      ]
+     ]
+    }
+   ],
+   "slides": [
+    {
+     "layout": "bullets",
+     "title": "Debugging",
+     "bullets": [
+      "A bug is a mistake in a program that makes it behave wrongly.",
+      "Debugging is the process of finding and fixing bugs.",
+      "Almost every program has errors at first, so debugging is a normal part of programming."
+     ],
+     "diagram": null,
+     "speaker": "Explain each point with a simple local example and ask students for their own examples."
+    },
+    {
+     "layout": "diagram",
+     "title": "The three main types of errors",
+     "bullets": [],
+     "diagram": "error-types",
+     "speaker": "The three main types of errors."
+    },
+    {
+     "layout": "terms",
+     "title": "Types of errors (1/2)",
+     "bullets": [
+      "Syntax error: A mistake in the rules of the language, such as a missing bracket or a wrongly spelt word. The program will not run until it is corrected. Example: print(\"Hello\"",
+      "Logic error: The program runs but gives wrong results because the steps are wrong. Example: using + instead of  to calculate area."
+     ],
+     "diagram": null,
+     "speaker": "Explain each point with a simple local example and ask students for their own examples."
+    },
+    {
+     "layout": "terms",
+     "title": "Types of errors (2/2)",
+     "bullets": [
+      "Runtime error: An error that happens while the program is running, such as dividing by zero or opening a file that does not exist. The program crashes."
+     ],
+     "diagram": null,
+     "speaker": "Explain each point with a simple local example and ask students for their own examples."
+    },
+    {
+     "layout": "terms",
+     "title": "Types of errors",
+     "bullets": [
+      "When found - Syntax error: Before or when the program starts; Logic error: After running, in the wrong output; Runtime error: While the program is running",
+      "Program runs? - Syntax error: No; Logic error: Yes, but with wrong results; Runtime error: Starts, then stops or crashes",
+      "Difficulty - Syntax error: Easy to find; Logic error: Hardest to find; Runtime error: Medium"
+     ],
+     "diagram": null,
+     "speaker": "Explain each point with a simple local example and ask students for their own examples."
+    },
+    {
+     "layout": "bullets",
+     "title": "Debugging techniques (1/2)",
+     "bullets": [
+      "Read the error message: it often tells you the line and the kind of problem.",
+      "Trace the code: follow the program step by step with sample values.",
+      "Use print statements: show values of variables to see where things go wrong.",
+      "Use a debugger: run the code line by line and watch the variables."
+     ],
+     "diagram": null,
+     "speaker": "Explain each point with a simple local example and ask students for their own examples."
+    },
+    {
+     "layout": "bullets",
+     "title": "Debugging techniques (2/2)",
+     "bullets": [
+      "Use breakpoints: stop the program at a chosen line to inspect it.",
+      "Test small parts: check one function at a time.",
+      "Take a break and explain the code to someone: this often shows the mistake.",
+      "Search for help: read documentation and ask other programmers."
+     ],
+     "diagram": null,
+     "speaker": "Explain each point with a simple local example and ask students for their own examples."
+    },
+    {
+     "layout": "bullets",
+     "title": "Exception handling",
+     "bullets": [
+      "An exception is an error that happens while a program runs and interrupts its normal flow.",
+      "Exception handling means writing code that catches the error and responds nicely, instead of letting the program crash."
+     ],
+     "diagram": null,
+     "speaker": "Explain each point with a simple local example and ask students for their own examples."
+    },
+    {
+     "layout": "diagram",
+     "title": "The try-except structure",
+     "bullets": [],
+     "diagram": "try-except",
+     "speaker": "The try-except structure."
+    },
+    {
+     "layout": "bullets",
+     "title": "Exception handling",
+     "bullets": [
+      "The code that may cause an error is placed in a try block.",
+      "If an error occurs, the except (catch) block runs and shows a friendly message.",
+      "An optional finally block runs whatever happens, for example to close a file.",
+      "This keeps the program running and protects the user from confusing messages."
+     ],
+     "diagram": null,
+     "speaker": "Explain each point with a simple local example and ask students for their own examples."
+    },
+    {
+     "layout": "bullets",
+     "title": "Example: dividing safely",
+     "bullets": [
+      "try: result = 10 / number. except ZeroDivisionError: print(\"You cannot divide by zero\").",
+      "The program shows a message instead of crashing."
+     ],
+     "diagram": null,
+     "speaker": "Explain each point with a simple local example and ask students for their own examples."
+    },
+    {
+     "layout": "terms",
+     "title": "Common exceptions (1/3)",
+     "bullets": [
+      "ZeroDivisionError: Dividing a number by zero",
+      "ValueError: A value has the wrong form, such as text given where a number is needed",
+      "TypeError: An operation is used on the wrong data type"
+     ],
+     "diagram": null,
+     "speaker": "Explain each point with a simple local example and ask students for their own examples."
+    },
+    {
+     "layout": "terms",
+     "title": "Common exceptions (2/3)",
+     "bullets": [
+      "IndexError: Using a list position that does not exist",
+      "KeyError: Using a dictionary key that does not exist",
+      "NameError: Using a variable that has not been defined"
+     ],
+     "diagram": null,
+     "speaker": "Explain each point with a simple local example and ask students for their own examples."
+    },
+    {
+     "layout": "terms",
+     "title": "Common exceptions (3/3)",
+     "bullets": [
+      "FileNotFoundError: Opening a file that does not exist",
+      "IOError: A problem while reading or writing a file",
+      "MemoryError: The program runs out of memory"
+     ],
+     "diagram": null,
+     "speaker": "Explain each point with a simple local example and ask students for their own examples."
+    }
+   ]
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Computer programming is the process of:",
+   "opts": [
+    "Repairing computers",
+    "Creating a set of instructions that a computer can follow",
+    "Connecting computers to the Internet",
+    "Printing documents"
+   ],
+   "a": 1,
+   "why": "Programming means writing instructions that a computer follows."
+  },
+  {
+   "q": "The instructions written in a programming language are called:",
+   "opts": [
+    "Hardware",
+    "Code",
+    "Network",
+    "Memory"
+   ],
+   "a": 1,
+   "why": "Code is the set of instructions written by a programmer."
+  },
+  {
+   "q": "A person who writes, tests and fixes programs is a:",
+   "opts": [
+    "Programmer",
+    "Technician",
+    "Clerk",
+    "Operator"
+   ],
+   "a": 0,
+   "why": "A programmer (software developer) creates programs."
+  },
+  {
+   "q": "Making ugali is similar to programming because both need:",
+   "opts": [
+    "Fire",
+    "Clear steps in the correct order",
+    "Electricity",
+    "A monitor"
+   ],
+   "a": 1,
+   "why": "Both need exact steps in the right order."
+  },
+  {
+   "q": "Which part of a computer is called its brain?",
+   "opts": [
+    "RAM",
+    "Monitor",
+    "CPU",
+    "Keyboard"
+   ],
+   "a": 2,
+   "why": "The CPU follows the instructions in programs."
+  },
+  {
+   "q": "Computers store all data using:",
+   "opts": [
+    "Letters only",
+    "Binary (0s and 1s)",
+    "Colours",
+    "Words"
+   ],
+   "a": 1,
+   "why": "Everything is finally stored as 0s and 1s."
+  },
+  {
+   "q": "A byte is made of:",
+   "opts": [
+    "2 bits",
+    "4 bits",
+    "8 bits",
+    "16 bits"
+   ],
+   "a": 2,
+   "why": "One byte equals 8 bits."
+  },
+  {
+   "q": "A program that changes the whole source code into machine code at once is a:",
+   "opts": [
+    "Compiler",
+    "Interpreter",
+    "Debugger",
+    "Editor"
+   ],
+   "a": 0,
+   "why": "A compiler translates the whole program at once."
+  },
+  {
+   "q": "A translator that works one statement at a time is a(n):",
+   "opts": [
+    "Compiler",
+    "Interpreter",
+    "Assembler",
+    "Linker"
+   ],
+   "a": 1,
+   "why": "An interpreter translates line by line."
+  },
+  {
+   "q": "An assembler changes:",
+   "opts": [
+    "High-level code to machine code",
+    "Assembly language to machine code",
+    "Machine code to source code",
+    "Text to pictures"
+   ],
+   "a": 1,
+   "why": "An assembler translates assembly language to machine code."
+  },
+  {
+   "q": "Source code is:",
+   "opts": [
+    "Written in 0s and 1s",
+    "Written by the programmer in a readable language",
+    "Made by the CPU",
+    "A type of hardware"
+   ],
+   "a": 1,
+   "why": "Source code is human-readable code written by the programmer."
+  },
+  {
+   "q": "Object code is:",
+   "opts": [
+    "Code in binary that the machine can read",
+    "Code with comments",
+    "A flowchart",
+    "A kind of error"
+   ],
+   "a": 0,
+   "why": "Object code is machine-readable binary code."
+  },
+  {
+   "q": "Which of these is an example of an IDE?",
+   "opts": [
+    "Notepad",
+    "Visual Studio",
+    "Paint",
+    "Calculator"
+   ],
+   "a": 1,
+   "why": "Visual Studio, PyCharm and Eclipse are IDEs."
+  },
+  {
+   "q": "The part of an IDE that helps to find and fix mistakes is the:",
+   "opts": [
+    "Debugger",
+    "Printer",
+    "Monitor",
+    "Scanner"
+   ],
+   "a": 0,
+   "why": "A debugger helps to find and fix errors."
+  },
+  {
+   "q": "Which language is a low-level language?",
+   "opts": [
+    "Python",
+    "Java",
+    "Assembly language",
+    "PHP"
+   ],
+   "a": 2,
+   "why": "Assembly and machine language are low-level."
+  },
+  {
+   "q": "A disadvantage of low-level languages is that they are:",
+   "opts": [
+    "Slow",
+    "Machine-dependent and hard to learn",
+    "Too short",
+    "Free"
+   ],
+   "a": 1,
+   "why": "They are hard to learn and depend on the machine."
+  },
+  {
+   "q": "Which statement about high-level languages is TRUE?",
+   "opts": [
+    "They are written in 0s and 1s",
+    "They are easy to read and portable",
+    "They need no translator",
+    "They are only for hardware"
+   ],
+   "a": 1,
+   "why": "High-level languages are easy to read and machine-independent."
+  },
+  {
+   "q": "First generation languages are:",
+   "opts": [
+    "Machine languages",
+    "Assembly languages",
+    "High-level languages",
+    "Fourth-generation languages"
+   ],
+   "a": 0,
+   "why": "1GL is machine language."
+  },
+  {
+   "q": "SQL is mainly used for:",
+   "opts": [
+    "Drawing",
+    "Managing databases",
+    "Playing music",
+    "Building hardware"
+   ],
+   "a": 1,
+   "why": "SQL is used to manage and search databases."
+  },
+  {
+   "q": "A step-by-step set of instructions used to solve a problem is called an:",
+   "opts": [
+    "Algorithm",
+    "Icon",
+    "Network",
+    "Error"
+   ],
+   "a": 0,
+   "why": "This is the definition of an algorithm."
+  },
+  {
+   "q": "In a flowchart, a diamond shape shows a:",
+   "opts": [
+    "Start",
+    "Decision",
+    "Output",
+    "Process"
+   ],
+   "a": 1,
+   "why": "The diamond shows a decision with Yes or No."
+  },
+  {
+   "q": "Writing algorithm steps in simple English-like statements is called:",
+   "opts": [
+    "Pseudocode",
+    "Compiling",
+    "Debugging",
+    "Linking"
+   ],
+   "a": 0,
+   "why": "This is pseudocode."
+  },
+  {
+   "q": "Which control structure repeats instructions?",
+   "opts": [
+    "Sequence",
+    "Selection",
+    "Loop",
+    "Comment"
+   ],
+   "a": 2,
+   "why": "A loop repeats instructions."
+  },
+  {
+   "q": "The data type used for whole numbers is:",
+   "opts": [
+    "String",
+    "Integer",
+    "Boolean",
+    "Float"
+   ],
+   "a": 1,
+   "why": "An integer stores whole numbers."
+  },
+  {
+   "q": "A Boolean value can only be:",
+   "opts": [
+    "A number",
+    "True or False",
+    "A letter",
+    "A word"
+   ],
+   "a": 1,
+   "why": "Boolean means True or False."
+  },
+  {
+   "q": "A data structure where the last item added is the first one removed is a:",
+   "opts": [
+    "Queue",
+    "Stack",
+    "Loop",
+    "Variable"
+   ],
+   "a": 1,
+   "why": "A stack is last in, first out."
+  },
+  {
+   "q": "Which is the FIRST stage of the program development life cycle?",
+   "opts": [
+    "Testing",
+    "Coding",
+    "Problem definition and analysis",
+    "Maintenance"
+   ],
+   "a": 2,
+   "why": "You must first understand the problem."
+  },
+  {
+   "q": "Running a program with different data to find errors happens during:",
+   "opts": [
+    "Testing and debugging",
+    "Documentation",
+    "Deployment",
+    "Planning"
+   ],
+   "a": 0,
+   "why": "Testing finds errors that are then fixed."
+  },
+  {
+   "q": "Updating and improving a program after it is in use is called:",
+   "opts": [
+    "Coding",
+    "Maintenance",
+    "Analysis",
+    "Design"
+   ],
+   "a": 1,
+   "why": "Maintenance happens while the program is in use."
+  },
+  {
+   "q": "Scratch is a:",
+   "opts": [
+    "Block-based visual programming language",
+    "Compiler",
+    "Virus",
+    "Spreadsheet"
+   ],
+   "a": 0,
+   "why": "Scratch uses drag-and-drop blocks."
+  },
+  {
+   "q": "In Scratch, the place where your project runs is the:",
+   "opts": [
+    "Stage",
+    "Palette",
+    "Costume",
+    "Folder"
+   ],
+   "a": 0,
+   "why": "The stage shows the result of your program."
+  },
+  {
+   "q": "The micro:bit has a grid of:",
+   "opts": [
+    "9 LEDs",
+    "25 LEDs",
+    "100 LEDs",
+    "No LEDs"
+   ],
+   "a": 1,
+   "why": "It has a 5 by 5 grid of 25 LEDs."
+  },
+  {
+   "q": "Notes in the code that the computer ignores are called:",
+   "opts": [
+    "Comments",
+    "Errors",
+    "Loops",
+    "Variables"
+   ],
+   "a": 0,
+   "why": "Comments explain code to people."
+  },
+  {
+   "q": "A missing bracket in the code is a:",
+   "opts": [
+    "Logic error",
+    "Syntax error",
+    "Runtime error",
+    "Hardware error"
+   ],
+   "a": 1,
+   "why": "Breaking the rules of the language is a syntax error."
+  },
+  {
+   "q": "A program that runs but gives wrong results has a:",
+   "opts": [
+    "Syntax error",
+    "Logic error",
+    "Hardware fault",
+    "Network error"
+   ],
+   "a": 1,
+   "why": "The steps are wrong, so the result is wrong."
+  },
+  {
+   "q": "Dividing a number by zero causes a:",
+   "opts": [
+    "ZeroDivisionError",
+    "FileNotFoundError",
+    "KeyError",
+    "NameError"
+   ],
+   "a": 0,
+   "why": "Dividing by zero raises ZeroDivisionError."
+  },
+  {
+   "q": "In exception handling, the code that might cause an error is put in the:",
+   "opts": [
+    "except block",
+    "try block",
+    "finally block",
+    "comment"
+   ],
+   "a": 1,
+   "why": "The try block holds the risky code."
+  }
+ ],
+ "shortQuestions": [
+  {
+   "q": "Define computer programming and a programming language.",
+   "a": "Computer programming is the process of creating a set of instructions that a computer can follow to do tasks or solve problems. A programming language is a set of rules and words used to write those instructions."
+  },
+  {
+   "q": "Give FOUR reasons why people should learn programming.",
+   "a": "To understand technology, to build creativity and problem-solving skills, to get high-demand careers, to automate tasks, and to work in many industries."
+  },
+  {
+   "q": "Explain how making ugali is similar to writing a computer program.",
+   "a": "Both need clear steps in the correct order. If a step is missed or the order is wrong, the result is wrong: bad ugali or a program with errors."
+  },
+  {
+   "q": "Differentiate hardware from software and give two examples of each.",
+   "a": "Hardware is the physical part you can touch (CPU, keyboard). Software is the set of instructions that tells the hardware what to do (Windows, a word processor)."
+  },
+  {
+   "q": "Explain how computers store data. What is a bit and a byte?",
+   "a": "Computers use binary (0s and 1s). A bit is a single 0 or 1. A byte is 8 bits and can store one character, such as a letter."
+  },
+  {
+   "q": "Differentiate a compiler from an interpreter.",
+   "a": "A compiler translates the whole program at once and creates an executable file; it runs faster afterwards. An interpreter translates one line at a time, does not create a separate file and stops at the first error."
+  },
+  {
+   "q": "Define source code and object code.",
+   "a": "Source code is the human-readable code written by the programmer. Object code is the machine-readable binary code produced by a translator."
+  },
+  {
+   "q": "State the functions of an assembler.",
+   "a": "It changes programs written in assembly language into machine code that the computer can run."
+  },
+  {
+   "q": "What is an IDE? Mention FOUR tools found in it.",
+   "a": "An IDE is software that combines tools for writing, testing and fixing code. Tools: code editor, compiler or interpreter, debugger, build tools, project and file organiser."
+  },
+  {
+   "q": "Differentiate low-level from high-level languages. Give two examples of each.",
+   "a": "Low-level languages are close to the machine, fast, but hard to learn and machine-dependent (machine language, assembly). High-level languages are close to human language, easy to learn and portable but run slower (Python, Java)."
+  },
+  {
+   "q": "Describe the five generations of programming languages.",
+   "a": "1GL machine language; 2GL assembly language; 3GL high-level languages such as C and Java; 4GL very high-level languages such as SQL; 5GL languages for artificial intelligence such as Prolog."
+  },
+  {
+   "q": "What is an algorithm? State TWO ways of representing it.",
+   "a": "An algorithm is a step-by-step set of instructions for solving a problem. It can be shown as pseudocode or as a flowchart."
+  },
+  {
+   "q": "Draw or describe the flowchart symbols for start/end, input/output, process and decision.",
+   "a": "Start/end: oval. Input/output: parallelogram. Process: rectangle. Decision: diamond. Arrows show the direction of flow."
+  },
+  {
+   "q": "Explain sequence, selection and iteration with an example of each.",
+   "a": "Sequence: steps run one after another. Selection: a choice is made using a condition, for example IF mark is 50 or more THEN Pass. Iteration: steps repeat in a loop, for example print numbers 1 to 5."
+  },
+  {
+   "q": "List FIVE data types and give an example of each.",
+   "a": "Integer (25), float (3.14), string (\"Tanzania\"), character ('A'), Boolean (True)."
+  },
+  {
+   "q": "Explain the difference between a stack and a queue.",
+   "a": "A stack is last in, first out, like a pile of plates. A queue is first in, first out, like a line at a shop."
+  },
+  {
+   "q": "List the stages of the program development life cycle.",
+   "a": "Problem definition and analysis, planning and design, coding, testing and debugging, documentation, deployment, and maintenance."
+  },
+  {
+   "q": "Explain decomposition and give an example.",
+   "a": "Decomposition is breaking a big problem into smaller parts. Example: to build a school results program, separate it into entering marks, calculating averages, giving grades and printing reports."
+  },
+  {
+   "q": "Describe the main areas of the Scratch screen.",
+   "a": "The stage (where the project runs), sprites (characters), blocks palette (coloured blocks), code area (where blocks are joined), and the costumes and sounds tabs."
+  },
+  {
+   "q": "Describe how a simple reaction game works.",
+   "a": "The score is set to 0, the program waits a random time, then shows a signal. If the player presses the button quickly, 1 is added to the score and the game repeats."
+  },
+  {
+   "q": "State FIVE good coding habits.",
+   "a": "Use meaningful names, add comments, use indentation, avoid repeating code, test often, keep backups and follow the language rules."
+  },
+  {
+   "q": "Name FIVE careers that need programming skills.",
+   "a": "Software developer, web developer, mobile app developer, game developer, data scientist, AI engineer, cybersecurity specialist."
+  },
+  {
+   "q": "Differentiate syntax, logic and runtime errors.",
+   "a": "A syntax error breaks the language rules and stops the program from running. A logic error lets the program run but gives wrong results. A runtime error happens while the program is running and may crash it."
+  },
+  {
+   "q": "Explain FOUR debugging techniques.",
+   "a": "Read error messages, trace the code step by step, use print statements, use a debugger or breakpoints, test small parts, and ask for help."
+  },
+  {
+   "q": "What is exception handling and how does try-except work?",
+   "a": "It is writing code that catches errors so the program does not crash. Risky code goes in the try block; if an error occurs, the except block runs and shows a message."
+  },
+  {
+   "q": "Give FOUR common exceptions and when each happens.",
+   "a": "ZeroDivisionError (dividing by zero), ValueError (wrong value form), IndexError (list position does not exist), FileNotFoundError (file does not exist)."
+  }
+ ]
+}

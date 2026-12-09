@@ -16,6 +16,11 @@
        "no": 2,
        "title": "Cybersecurity",
        "file": "computer-science/form-2/cybersecurity.json"
+      },
+      {
+       "no": 3,
+       "title": "Introduction to Computer Programming",
+       "file": "computer-science/form-2/programming.json"
       }
      ]
     }
