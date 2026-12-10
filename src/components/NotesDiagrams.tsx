@@ -1005,6 +1005,325 @@ const CareersHub = () => (
   </Svg>
 );
 
+// ---------- Chapter 4: Computer Programming with C ----------
+const Tx = ({ x, y, t, s = 13, w = 600, c = INK, a = 'middle', f = 'inherit' }: { x: number; y: number; t: string; s?: number; w?: number; c?: string; a?: 'start' | 'middle' | 'end'; f?: string }) => (
+  <text x={x} y={y} textAnchor={a} fontSize={s} fontWeight={w} fill={c} fontFamily={f}>{t}</text>
+);
+const MONO = 'Consolas, Menlo, monospace';
+const Dia = ({ x, y, w = 150, h = 56, text, fill = '#fef3c7', stroke = AMBER }: { x: number; y: number; w?: number; h?: number; text: string; fill?: string; stroke?: string }) => (
+  <g>
+    <polygon points={`${x + w / 2},${y} ${x + w},${y + h / 2} ${x + w / 2},${y + h} ${x},${y + h / 2}`} fill={fill} stroke={stroke} strokeWidth="2" />
+    <Tx x={x + w / 2} y={y + h / 2 + 5} t={text} s={13} />
+  </g>
+);
+
+const CCompileFlow = () => (
+  <Svg h={190} label="C compile flow: source, compiler, executable, output">
+    <Box x={10} y={60} w={120} h={64} text="hello.c" sub="source code" fill="#dcfce7" stroke={GREEN} />
+    <Arrow x1={130} y1={92} x2={175} y2={92} />
+    <Box x={175} y={60} w={120} h={64} text="Compiler" sub="gcc" />
+    <Arrow x1={295} y1={92} x2={340} y2={92} />
+    <Box x={340} y={60} w={120} h={64} text="hello.exe" sub="machine code" fill="#fef3c7" stroke={AMBER} />
+    <Arrow x1={460} y1={92} x2={505} y2={92} />
+    <Box x={505} y={60} w={125} h={64} text="Output" sub="Hello, World!" fill="#e0e7ff" stroke="#6366f1" />
+    <Arrow x1={235} y1={124} x2={235} y2={160} color={ROSE} dashed />
+    <Tx x={235} y={178} t="Errors? Fix the code and compile again" s={12} c={ROSE} />
+    <Tx x={70} y={40} t="1. Write" s={13} c={SLATE} />
+    <Tx x={235} y={40} t="2. Compile" s={13} c={SLATE} />
+    <Tx x={400} y={40} t="3. Link" s={13} c={SLATE} />
+    <Tx x={567} y={40} t="4. Run" s={13} c={SLATE} />
+  </Svg>
+);
+
+const CAnatomy = () => {
+  const rows = [
+    ['#include <stdio.h>', 'Header: brings in printf() and scanf()', BLUE],
+    ['int main() {', 'main(): the program starts here', GREEN],
+    ['    printf("Hi\\n");', 'Statement: does the work, ends with ;', AMBER],
+    ['    return 0;', 'Return 0 = finished successfully', ROSE],
+    ['}', 'Closing brace ends main()', GREEN],
+  ];
+  return (
+    <Svg h={250} label="Anatomy of a C program">
+      <rect x={10} y={10} width={620} height={230} rx={12} fill="#0f172a" />
+      {rows.map((r, i) => (
+        <g key={i}>
+          <Tx x={30} y={55 + i * 40} t={r[0] as string} s={17} c="#e2e8f0" a="start" f={MONO} w={600} />
+          <Tx x={610} y={55 + i * 40} t={'← ' + r[1]} s={11} c={r[2] as string} a="end" />
+        </g>
+      ))}
+    </Svg>
+  );
+};
+
+const VarBox = () => (
+  <Svg h={200} label="A variable is a named box in memory">
+    {[['int age = 16;', 'age', '16', 20], ['float h = 1.5;', 'h', '1.5', 230], ['char g = \'A\';', 'g', 'A', 440]].map((v, i) => (
+      <g key={i}>
+        <Tx x={(v[3] as number) + 85} y={30} t={v[0] as string} s={15} f={MONO} />
+        <rect x={(v[3] as number) + 10} y={60} width={150} height={70} rx={10} fill={LIGHT} stroke={BLUE} strokeWidth={2} />
+        <Tx x={(v[3] as number) + 85} y={105} t={v[2] as string} s={28} c={BLUE} w={800} />
+        <Tx x={(v[3] as number) + 85} y={155} t={'name: ' + v[1]} s={13} c={GREEN} />
+        <Tx x={(v[3] as number) + 85} y={175} t={['4 bytes', '4 bytes', '1 byte'][i]} s={12} c={SLATE} w={500} />
+      </g>
+    ))}
+  </Svg>
+);
+
+const ScopeLevels = () => (
+  <Svg h={250} label="Global, function and block scope">
+    <rect x={10} y={10} width={620} height={230} rx={14} fill="#dbeafe" stroke={BLUE} strokeWidth={2} />
+    <Tx x={30} y={34} t="GLOBAL scope: declared outside functions - everyone can use it" s={13} c={BLUE} a="start" />
+    <rect x={40} y={50} width={560} height={170} rx={12} fill="#dcfce7" stroke={GREEN} strokeWidth={2} />
+    <Tx x={60} y={74} t="FUNCTION scope: inside main() - only this function can use it" s={13} c={GREEN} a="start" />
+    <rect x={80} y={90} width={480} height={110} rx={10} fill="#fef3c7" stroke={AMBER} strokeWidth={2} />
+    <Tx x={100} y={114} t="BLOCK scope: inside { } of an if or loop" s={13} c="#b45309" a="start" />
+    <Tx x={100} y={150} t="int i;  ← lives only inside this block" s={15} f={MONO} a="start" />
+    <Tx x={100} y={178} t="When the block ends, i disappears." s={12} c={SLATE} a="start" w={500} />
+  </Svg>
+);
+
+const DataTypeBoxes = () => {
+  const t = [['int', '4 bytes', '25, -7', '%d', BLUE], ['float', '4 bytes', '3.14', '%f', GREEN], ['double', '8 bytes', '3.14159265', '%lf', AMBER], ['char', '1 byte', "'A'", '%c', ROSE]];
+  return (
+    <Svg h={190} label="Basic data types in C">
+      {t.map((d, i) => (
+        <g key={i}>
+          <rect x={12 + i * 157} y={15} width={145} height={160} rx={12} fill="#fff" stroke={d[4] as string} strokeWidth={3} />
+          <rect x={12 + i * 157} y={15} width={145} height={40} rx={12} fill={d[4] as string} />
+          <Tx x={84 + i * 157} y={42} t={d[0] as string} s={20} c="#fff" w={800} f={MONO} />
+          <Tx x={84 + i * 157} y={85} t={d[1] as string} s={14} c={SLATE} />
+          <Tx x={84 + i * 157} y={115} t={'e.g. ' + d[2]} s={14} f={MONO} />
+          <Tx x={84 + i * 157} y={150} t={'print: ' + d[3]} s={15} c={d[4] as string} f={MONO} />
+        </g>
+      ))}
+    </Svg>
+  );
+};
+
+const PrecedenceLadder = () => {
+  const r = [['( )', 'Brackets first'], ['++  --  !', 'Unary'], ['*  /  %', 'Multiply, divide, remainder'], ['+  -', 'Add, subtract'], ['<  >  <=  >=  ==  !=', 'Compare'], ['&&', 'AND'], ['||', 'OR'], ['=  +=  -=', 'Assignment (last)']];
+  return (
+    <Svg h={330} label="Operator precedence ladder">
+      {r.map((x, i) => (
+        <g key={i}>
+          <rect x={60 + i * 12} y={10 + i * 39} width={440 - i * 12} height={34} rx={8} fill={i < 3 ? '#dbeafe' : i < 5 ? '#dcfce7' : '#fef3c7'} stroke={i < 3 ? BLUE : i < 5 ? GREEN : AMBER} strokeWidth={2} />
+          <Tx x={76 + i * 12} y={33 + i * 39} t={x[0]} s={15} f={MONO} a="start" />
+          <Tx x={490} y={33 + i * 39} t={x[1]} s={12} c={SLATE} a="end" w={500} />
+        </g>
+      ))}
+      <Tx x={560} y={40} t="HIGH" s={13} c={ROSE} />
+      <Arrow x1={570} y1={55} x2={570} y2={290} color={ROSE} />
+      <Tx x={560} y={315} t="LOW" s={13} c={SLATE} />
+    </Svg>
+  );
+};
+
+const IfFlow = () => (
+  <Svg h={260} label="if-else flowchart">
+    <Box x={245} y={5} w={150} h={36} text="Start" fill="#dcfce7" stroke={GREEN} />
+    <Arrow x1={320} y1={41} x2={320} y2={70} />
+    <Dia x={235} y={70} w={170} h={70} text="condition?" />
+    <Arrow x1={235} y1={105} x2={130} y2={105} color={GREEN} />
+    <Tx x={185} y={95} t="TRUE" s={12} c={GREEN} />
+    <Arrow x1={405} y1={105} x2={510} y2={105} color={ROSE} />
+    <Tx x={455} y={95} t="FALSE" s={12} c={ROSE} />
+    <Box x={30} y={80} w={100} h={50} text="if block" fill="#dcfce7" stroke={GREEN} />
+    <Box x={510} y={80} w={100} h={50} text="else block" fill="#ffe4e6" stroke={ROSE} />
+    <Arrow x1={80} y1={130} x2={80} y2={185} />
+    <Arrow x1={560} y1={130} x2={560} y2={185} />
+    <Line3 />
+    <Arrow x1={320} y1={185} x2={320} y2={205} />
+    <Box x={245} y={205} w={150} h={40} text="Continue" />
+  </Svg>
+);
+const Line3 = () => (<g><line x1={80} y1={185} x2={560} y2={185} stroke={SLATE} strokeWidth={2.5} /></g>);
+
+const LadderFlow = () => {
+  const c = [['marks ≥ 80?', 'A'], ['marks ≥ 60?', 'B'], ['marks ≥ 40?', 'C']];
+  return (
+    <Svg h={330} label="else-if ladder">
+      {c.map((x, i) => (
+        <g key={i}>
+          <Dia x={30} y={10 + i * 85} w={170} h={64} text={x[0]} />
+          <Arrow x1={200} y1={42 + i * 85} x2={290} y2={42 + i * 85} color={GREEN} />
+          <Tx x={245} y={34 + i * 85} t="yes" s={12} c={GREEN} />
+          <Box x={290} y={22 + i * 85} w={150} h={40} text={'Grade ' + x[1]} fill="#dcfce7" stroke={GREEN} />
+          <Arrow x1={115} y1={74 + i * 85} x2={115} y2={(i === 2 ? 280 : 95 + i * 85)} color={ROSE} />
+          <Tx x={135} y={90 + i * 85} t="no" s={12} c={ROSE} />
+        </g>
+      ))}
+      <Box x={40} y={280} w={150} h={40} text="else: Grade D" fill="#ffe4e6" stroke={ROSE} />
+    </Svg>
+  );
+};
+
+const LoopBase = ({ kind }: { kind: 'while' | 'for' | 'do' }) => {
+  const top = kind !== 'do';
+  return (
+    <Svg h={270} label={kind + ' loop flowchart'}>
+      {kind === 'for' && <Box x={235} y={5} w={170} h={36} text="i = 1  (start)" fill="#dcfce7" stroke={GREEN} />}
+      {kind === 'while' && <Box x={235} y={5} w={170} h={36} text="Set up variable" fill="#dcfce7" stroke={GREEN} />}
+      {kind === 'do' && <Box x={235} y={5} w={170} h={36} text="Start" fill="#dcfce7" stroke={GREEN} />}
+      <Arrow x1={320} y1={41} x2={320} y2={65} />
+      {top ? (
+        <>
+          <Dia x={235} y={65} w={170} h={64} text={kind === 'for' ? 'i <= 5 ?' : 'condition?'} />
+          <Arrow x1={320} y1={129} x2={320} y2={158} color={GREEN} />
+          <Tx x={345} y={150} t="true" s={12} c={GREEN} />
+          <Box x={235} y={158} w={170} h={40} text="Loop body" />
+          <Arrow x1={320} y1={198} x2={320} y2={222} />
+          <Box x={235} y={222} w={170} h={36} text={kind === 'for' ? 'i++' : 'Change variable'} fill="#fef3c7" stroke={AMBER} />
+          <line x1={235} y1={240} x2={150} y2={240} stroke={SLATE} strokeWidth={2.5} />
+          <line x1={150} y1={240} x2={150} y2={97} stroke={SLATE} strokeWidth={2.5} />
+          <Arrow x1={150} y1={97} x2={235} y2={97} />
+          <Arrow x1={405} y1={97} x2={520} y2={97} color={ROSE} />
+          <Tx x={460} y={88} t="false" s={12} c={ROSE} />
+          <Box x={520} y={77} w={110} h={40} text="Exit loop" fill="#ffe4e6" stroke={ROSE} />
+        </>
+      ) : (
+        <>
+          <Box x={235} y={65} w={170} h={40} text="Loop body (runs 1st!)" />
+          <Arrow x1={320} y1={105} x2={320} y2={130} />
+          <Dia x={235} y={130} w={170} h={64} text="condition?" />
+          <line x1={235} y1={162} x2={150} y2={162} stroke={GREEN} strokeWidth={2.5} />
+          <line x1={150} y1={162} x2={150} y2={85} stroke={GREEN} strokeWidth={2.5} />
+          <Arrow x1={150} y1={85} x2={235} y2={85} color={GREEN} />
+          <Tx x={190} y={152} t="true" s={12} c={GREEN} />
+          <Arrow x1={320} y1={194} x2={320} y2={222} color={ROSE} />
+          <Tx x={345} y={214} t="false" s={12} c={ROSE} />
+          <Box x={235} y={222} w={170} h={36} text="Exit loop" fill="#ffe4e6" stroke={ROSE} />
+        </>
+      )}
+    </Svg>
+  );
+};
+const WhileFlow = () => <LoopBase kind="while" />;
+const ForFlow = () => <LoopBase kind="for" />;
+const DoWhileFlow = () => <LoopBase kind="do" />;
+
+const FuncFlow = () => (
+  <Svg h={200} label="Calling a function">
+    <rect x={10} y={20} width={250} height={150} rx={12} fill="#dbeafe" stroke={BLUE} strokeWidth={2} />
+    <Tx x={135} y={44} t="main()" s={16} c={BLUE} f={MONO} />
+    <Tx x={30} y={85} t="int r = add(3, 4);" s={15} f={MONO} a="start" />
+    <Tx x={30} y={125} t={'printf("%d", r);'} s={15} f={MONO} a="start" />
+    <rect x={380} y={20} width={250} height={150} rx={12} fill="#dcfce7" stroke={GREEN} strokeWidth={2} />
+    <Tx x={505} y={44} t="add(int a, int b)" s={16} c={GREEN} f={MONO} />
+    <Tx x={400} y={90} t="int s = a + b;" s={15} f={MONO} a="start" />
+    <Tx x={400} y={125} t="return s;" s={15} f={MONO} a="start" />
+    <Arrow x1={262} y1={80} x2={378} y2={80} color={AMBER} />
+    <Tx x={320} y={68} t="3, 4" s={13} c="#b45309" />
+    <Arrow x1={378} y1={120} x2={262} y2={120} color={ROSE} />
+    <Tx x={320} y={140} t="returns 7" s={13} c={ROSE} />
+    <Tx x={320} y={192} t="Arguments go in, the result comes back" s={12} c={SLATE} w={500} />
+  </Svg>
+);
+
+const CallByValueRef = () => (
+  <Svg h={260} label="Call by value compared with call by reference">
+    <Tx x={160} y={22} t="Call by VALUE" s={16} c={BLUE} />
+    <Tx x={480} y={22} t="Call by REFERENCE" s={16} c={GREEN} />
+    <line x1={320} y1={10} x2={320} y2={250} stroke={SLATE} strokeDasharray="5 5" />
+    <rect x={20} y={40} width={110} height={60} rx={8} fill={LIGHT} stroke={BLUE} strokeWidth={2} />
+    <Tx x={75} y={65} t="x = 5" s={16} f={MONO} /><Tx x={75} y={88} t="(original)" s={11} c={SLATE} w={500} />
+    <rect x={190} y={40} width={110} height={60} rx={8} fill="#fef3c7" stroke={AMBER} strokeWidth={2} />
+    <Tx x={245} y={65} t="a = 5" s={16} f={MONO} /><Tx x={245} y={88} t="(a COPY)" s={11} c={SLATE} w={500} />
+    <Arrow x1={130} y1={70} x2={190} y2={70} />
+    <Tx x={160} y={140} t="Function changes the copy only" s={12} c={ROSE} />
+    <Tx x={160} y={160} t="x is still 5" s={14} f={MONO} />
+    <rect x={340} y={40} width={110} height={60} rx={8} fill="#dcfce7" stroke={GREEN} strokeWidth={2} />
+    <Tx x={395} y={65} t="x = 5" s={16} f={MONO} /><Tx x={395} y={88} t="address 100" s={11} c={SLATE} w={500} />
+    <rect x={510} y={40} width={110} height={60} rx={8} fill="#fef3c7" stroke={AMBER} strokeWidth={2} />
+    <Tx x={565} y={65} t="p = 100" s={16} f={MONO} /><Tx x={565} y={88} t="(address)" s={11} c={SLATE} w={500} />
+    <Arrow x1={510} y1={70} x2={450} y2={70} />
+    <Tx x={480} y={140} t="Function goes to the address" s={12} c={GREEN} />
+    <Tx x={480} y={160} t="x really changes" s={14} f={MONO} />
+    <Tx x={160} y={215} t="swap(x, y)  → no change" s={14} f={MONO} c={ROSE} />
+    <Tx x={480} y={215} t="swap(&x, &y) → swapped" s={14} f={MONO} c={GREEN} />
+  </Svg>
+);
+
+const ArrayBoxes = () => (
+  <Svg h={190} label="An array is a row of boxes with indexes from 0">
+    <Tx x={320} y={24} t="int marks[5] = {70, 85, 60, 90, 75};" s={16} f={MONO} />
+    {[70, 85, 60, 90, 75].map((v, i) => (
+      <g key={i}>
+        <rect x={50 + i * 110} y={55} width={100} height={60} rx={6} fill={i === 3 ? '#fef3c7' : LIGHT} stroke={i === 3 ? AMBER : BLUE} strokeWidth={2} />
+        <Tx x={100 + i * 110} y={95} t={String(v)} s={26} c={BLUE} w={800} />
+        <Tx x={100 + i * 110} y={140} t={'marks[' + i + ']'} s={13} f={MONO} c={GREEN} />
+        <Tx x={100 + i * 110} y={162} t={'index ' + i} s={11} c={SLATE} w={500} />
+      </g>
+    ))}
+    <Tx x={320} y={185} t="First index is 0, last index is size − 1 = 4" s={12} c={ROSE} />
+  </Svg>
+);
+
+const MatrixGrid = () => (
+  <Svg h={230} label="A 2D array is a table of rows and columns">
+    <Tx x={320} y={22} t="int m[2][3] = { {1,2,3}, {4,5,6} };" s={15} f={MONO} />
+    {['col 0', 'col 1', 'col 2'].map((c, j) => <Tx key={c} x={230 + j * 80} y={55} t={c} s={12} c={SLATE} />)}
+    {[0, 1].map(i => (
+      <g key={i}>
+        <Tx x={150} y={96 + i * 60} t={'row ' + i} s={12} c={SLATE} />
+        {[0, 1, 2].map(j => (
+          <g key={j}>
+            <rect x={195 + j * 80} y={65 + i * 60} width={70} height={50} fill={LIGHT} stroke={BLUE} strokeWidth={2} />
+            <Tx x={230 + j * 80} y={97 + i * 60} t={String(i * 3 + j + 1)} s={22} c={BLUE} w={800} />
+          </g>
+        ))}
+      </g>
+    ))}
+    <Tx x={320} y={205} t="m[1][2] is row 1, column 2 → 6" s={14} f={MONO} c={GREEN} />
+  </Svg>
+);
+
+const StringNull = () => (
+  <Svg h={170} label="A string is characters ending with null">
+    <Tx x={320} y={22} t={'char word[6] = "Hello";'} s={16} f={MONO} />
+    {['H', 'e', 'l', 'l', 'o', '\\0'].map((c, i) => (
+      <g key={i}>
+        <rect x={70 + i * 85} y={45} width={75} height={55} rx={6} fill={i === 5 ? '#ffe4e6' : LIGHT} stroke={i === 5 ? ROSE : BLUE} strokeWidth={2} />
+        <Tx x={107 + i * 85} y={82} t={c} s={26} c={i === 5 ? ROSE : BLUE} w={800} f={MONO} />
+        <Tx x={107 + i * 85} y={125} t={'[' + i + ']'} s={13} c={SLATE} f={MONO} />
+      </g>
+    ))}
+    <Tx x={320} y={158} t={'The last box holds \\0 (null) - it marks the end of the string'} s={12} c={ROSE} />
+  </Svg>
+);
+
+const FileFlow = () => (
+  <Svg h={190} label="File handling steps">
+    <Box x={10} y={60} w={130} h={60} text="fopen()" sub="open the file" fill="#dcfce7" stroke={GREEN} />
+    <Arrow x1={140} y1={90} x2={180} y2={90} />
+    <Box x={180} y={60} w={130} h={60} text="Check NULL" sub="did it open?" fill="#fef3c7" stroke={AMBER} />
+    <Arrow x1={310} y1={90} x2={350} y2={90} />
+    <Box x={350} y={60} w={140} h={60} text="Read / Write" sub="fprintf, fscanf, fgets" />
+    <Arrow x1={490} y1={90} x2={520} y2={90} />
+    <Box x={520} y={60} w={110} h={60} text="fclose()" sub="save and close" fill="#ffe4e6" stroke={ROSE} />
+    <Tx x={320} y={160} t={'Modes:  "r" read    "w" write (erases)    "a" append (adds at the end)'} s={13} f={MONO} />
+  </Svg>
+);
+
+const CErrors = () => {
+  const e = [['Syntax error', 'Rule broken', 'missing ;', 'Compiler shows it', ROSE], ['Logical error', 'Wrong idea', 'a - b instead of a + b', 'Wrong answer', AMBER], ['Runtime error', 'Crash while running', '10 / 0', 'Program stops', BLUE]];
+  return (
+    <Svg h={200} label="Three kinds of errors in C">
+      {e.map((x, i) => (
+        <g key={i}>
+          <rect x={10 + i * 210} y={10} width={200} height={180} rx={12} fill="#fff" stroke={x[4] as string} strokeWidth={3} />
+          <rect x={10 + i * 210} y={10} width={200} height={40} rx={12} fill={x[4] as string} />
+          <Tx x={110 + i * 210} y={37} t={x[0] as string} s={16} c="#fff" w={800} />
+          <Tx x={110 + i * 210} y={80} t={x[1] as string} s={14} />
+          <Tx x={110 + i * 210} y={115} t={x[2] as string} s={13} f={MONO} c={x[4] as string} />
+          <Tx x={110 + i * 210} y={160} t={x[3] as string} s={13} c={SLATE} />
+        </g>
+      ))}
+    </Svg>
+  );
+};
+
+
 export const DIAGRAMS: Record<string, React.FC> = {
   'network-of-networks': NetworkOfNetworks,
   'timeline': Timeline,
@@ -1069,6 +1388,24 @@ export const DIAGRAMS: Record<string, React.FC> = {
   'try-except': TryExcept,
   'reaction-game': ReactionGame,
   'careers-hub': CareersHub,
+  'c-compile-flow': CCompileFlow,
+  'c-anatomy': CAnatomy,
+  'var-box': VarBox,
+  'scope-levels': ScopeLevels,
+  'data-type-boxes': DataTypeBoxes,
+  'precedence-ladder': PrecedenceLadder,
+  'if-flow': IfFlow,
+  'ladder-flow': LadderFlow,
+  'while-flow': WhileFlow,
+  'for-flow': ForFlow,
+  'dowhile-flow': DoWhileFlow,
+  'func-flow': FuncFlow,
+  'call-by-value-ref': CallByValueRef,
+  'array-boxes': ArrayBoxes,
+  'matrix-grid': MatrixGrid,
+  'string-null': StringNull,
+  'file-flow': FileFlow,
+  'c-errors': CErrors,
 };
 
 export const Diagram = ({ id }: { id: string }) => {

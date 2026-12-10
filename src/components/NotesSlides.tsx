@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState, useCallback } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { Diagram } from './NotesDiagrams';
+import { CodeBlockView, CompilerPanel, CopyButton, Highlighted, CodeEx, ExamplesContext } from './NotesCode';
 import { getDistrictLogo, getSchoolLogo, letterheadOpen, letterheadClose, LETTERHEAD_CSS } from '../utils/letterhead';
 
 // Notes & Slides: student notes, self-test questions and a classroom slideshow for each chapter.
@@ -14,8 +15,9 @@ type Block =
   | { t: 'example'; title: string; text: string }
   | { t: 'tip'; text: string }
   | { t: 'diagram'; id: string; caption?: string }
-  | { t: 'table'; head: string[]; rows: string[][] };
-interface Slide { layout: string; title: string; bullets: string[]; diagram?: string | null; speaker?: string }
+  | { t: 'table'; head: string[]; rows: string[][] }
+  | { t: 'code'; title: string; code: string; input?: string; out?: string; note?: string };
+interface Slide { layout: string; title: string; bullets: string[]; diagram?: string | null; speaker?: string; code?: string; input?: string; out?: string }
 interface Section { id: string; title: string; objectives: string[]; blocks: Block[]; slides: Slide[] }
 interface Mcq { q: string; opts: string[]; a: number; why: string }
 interface Chapter { subject: string; form: number; topicNo: number; title: string; intro: string; sections: Section[]; quiz: Mcq[]; shortQuestions: { q: string; a: string }[] }
@@ -64,6 +66,7 @@ const BlockView = ({ b }: { b: Block }) => {
       ))}</dl>);
     case 'example': return <div className="rounded-xl border-l-4 border-emerald-500 bg-emerald-50 p-4"><p className="text-xs font-bold uppercase text-emerald-700">{b.title}</p><p className="text-sm leading-6 text-slate-700 mt-1"><Rich text={b.text} /></p></div>;
     case 'tip': return <div className="rounded-xl border-l-4 border-amber-400 bg-amber-50 p-4"><p className="text-xs font-bold uppercase text-amber-700">Remember</p><p className="text-sm leading-6 text-slate-700 mt-1"><Rich text={b.text} /></p></div>;
+    case 'code': return <ExamplesContext.Consumer>{ex => <CodeBlockView b={b} examples={ex} />}</ExamplesContext.Consumer>;
     case 'diagram': return <figure className="rounded-2xl border border-slate-200 bg-white p-3"><Diagram id={b.id} />{b.caption && <figcaption className="mt-2 text-center text-xs text-slate-500">{b.caption}</figcaption>}</figure>;
     case 'table': return (
       <div className="overflow-x-auto rounded-xl border border-slate-200 bg-white"><table className="w-full text-sm"><thead className="bg-slate-100"><tr>{b.head.map((h, i) => <th key={i} className="px-3 py-2 text-left font-bold text-slate-700">{h}</th>)}</tr></thead>
@@ -78,6 +81,7 @@ const blockHtml = (b: Block): string => {
     case 'terms': return `<dl>${b.items.map(([t, d]) => `<dt>${esc(t)}</dt><dd>${esc(d)}</dd>`).join('')}</dl>`;
     case 'example': return `<div class="box ex"><b>${esc(b.title)}</b><br>${richHtml(b.text)}</div>`;
     case 'tip': return `<div class="box tip"><b>Remember</b><br>${richHtml(b.text)}</div>`;
+    case 'code': return `<div class="codebox"><div class="codehead">${esc(b.title)} <span>C</span></div><pre class="code">${esc(b.code)}</pre>${b.input ? `<div class="codein"><b>Input:</b> ${esc(b.input).replace(/\n/g, ' &crarr; ')}</div>` : ''}${b.out ? `<div class="codeout"><b>Output</b><pre>${esc(b.out)}</pre></div>` : ''}${b.note ? `<div class="codenote">${esc(b.note)}</div>` : ''}</div>`;
     case 'diagram': return `<figure>${renderToStaticMarkup(<Diagram id={b.id} />)}<figcaption>${esc(b.caption || '')}</figcaption></figure>`;
     case 'table': return `<table class="data"><thead><tr>${b.head.map(h => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${b.rows.map(r => `<tr>${r.map(c => `<td>${richHtml(c)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
   }
@@ -114,6 +118,9 @@ function printChapter(ch: Chapter, schoolName: string, withAnswers: boolean, inf
   .box{border-left:5px solid #059669;background:#ecfdf5;padding:8px 12px;margin:10px 0;border-radius:4px;page-break-inside:avoid} .tip{border-color:#d97706;background:#fffbeb}
   figure{margin:12px 0;text-align:center;page-break-inside:avoid} figure svg{max-width:100%;height:auto;border:1px solid #cbd5e1;border-radius:8px;padding:6px;background:#fff} figcaption{font-size:9pt;color:#475569;margin-top:3px;font-style:italic}
   table.data{border-collapse:collapse;width:100%;margin:10px 0;page-break-inside:avoid;font-size:10pt} table.data th,table.data td{border:1px solid #94a3b8;padding:5px 8px;text-align:left;vertical-align:top} table.data th{background:#1e3a8a;color:#fff} table.data tr:nth-child(even) td{background:#f1f5f9}
+  .codebox{margin:10px 0;border:1px solid #94a3b8;border-radius:6px;overflow:hidden;page-break-inside:avoid} .codehead{background:#1e293b;color:#fcd34d;font-weight:bold;font-size:9pt;padding:4px 10px} .codehead span{float:right;color:#cbd5e1}
+  pre.code{margin:0;padding:8px 12px;background:#f1f5f9;font-family:Consolas,'Courier New',monospace;font-size:9pt;line-height:1.45;white-space:pre-wrap;color:#0f172a;border-bottom:1px solid #cbd5e1}
+  .codein{padding:4px 12px;background:#fef9c3;font-size:9pt} .codeout{background:#0f172a;color:#e2e8f0;padding:6px 12px} .codeout b{color:#34d399;font-size:8pt;text-transform:uppercase} .codeout pre{margin:2px 0 0;font-family:Consolas,'Courier New',monospace;font-size:9pt;white-space:pre-wrap;color:#e2e8f0} .codenote{padding:5px 12px;background:#fffbeb;font-size:9pt}
   .obj{background:#eef2ff;border:1px solid #c7d2fe;border-radius:6px;padding:7px 12px;margin:6px 0 10px;font-size:10pt;page-break-inside:avoid} .obj ul{margin-top:3px}
   .q{margin:6px 0;page-break-inside:avoid} .opts{display:grid;grid-template-columns:1fr 1fr;gap:2px 16px;margin:3px 0 0 18px}
   .ans{color:#047857;font-weight:bold} .line{border-bottom:1px dotted #64748b;height:20px}
@@ -195,7 +202,7 @@ const STYLE = `
 @media (prefers-reduced-motion: reduce){.ns-t0,.ns-t1,.ns-t2,.ns-t3,.ns-pop,.ns-float{animation:none}}
 `;
 
-interface Frame { kind: 'title' | 'bullets' | 'diagram' | 'quiz' | 'end'; title: string; bullets: string[]; diagram?: string | null; speaker?: string; mcq?: Mcq; sub?: string }
+interface Frame { kind: 'title' | 'bullets' | 'diagram' | 'quiz' | 'end' | 'code'; code?: string; input?: string; out?: string; title: string; bullets: string[]; diagram?: string | null; speaker?: string; mcq?: Mcq; sub?: string }
 
 function buildFrames(ch: Chapter, schoolName: string): Frame[] {
   const f: Frame[] = [];
@@ -205,12 +212,14 @@ function buildFrames(ch: Chapter, schoolName: string): Frame[] {
   ch.sections.forEach(s => {
     if (s.objectives.length) f.push({ kind: 'bullets', title: 'Objectives: ' + s.title.replace(/^\d+\.\s*/, ''), bullets: s.objectives, speaker: 'Read the objectives for this section.' });
     s.slides.forEach(sl => f.push({
-    kind: sl.layout === 'diagram' ? 'diagram' : 'bullets', title: sl.title, bullets: sl.bullets || [], diagram: sl.diagram, speaker: sl.speaker }));
+    kind: sl.layout === 'diagram' ? 'diagram' : sl.layout === 'code' ? 'code' : 'bullets', title: sl.title, bullets: sl.bullets || [], diagram: sl.diagram, speaker: sl.speaker, code: sl.code, input: sl.input, out: sl.out }));
   });
   ch.quiz.slice(0, 6).forEach((q, i) => f.push({ kind: 'quiz', title: `Quick check ${i + 1}`, bullets: [], mcq: q, speaker: 'Let students answer first (hands up or on paper). Press the next key to reveal the answer.' }));
   f.push({ kind: 'end', title: 'Questions?', bullets: ['Revise your notes', 'Try the self-test questions'], sub: schoolName });
   return f;
 }
+
+const codeExamples = (ch: Chapter): CodeEx[] => ch.sections.flatMap(s => s.blocks.filter((b): b is Extract<Block, { t: 'code' }> => b.t === 'code').map(b => ({ title: b.title, code: b.code, input: b.input, out: b.out })));
 
 const BulletLine = ({ text, i, compact }: { text: string; i: number; compact?: boolean }) => {
   const k = text.indexOf(': ');
@@ -230,18 +239,22 @@ const Slideshow = ({ ch, schoolName, onClose }: { ch: Chapter; schoolName: strin
   const [notes, setNotes] = useState(false);
   const box = useRef<HTMLDivElement>(null);
   const fr = frames[idx];
-  const maxStep = fr.kind === 'bullets' ? fr.bullets.length : fr.kind === 'quiz' ? 1 : 0;
+  const [runner, setRunner] = useState<CodeEx | null>(null);
+  const examples = useMemo(() => codeExamples(ch), [ch]);
+  const stepsOf = (f: Frame) => f.kind === 'bullets' ? f.bullets.length : f.kind === 'quiz' ? 1 : f.kind === 'code' && f.out ? 1 : 0;
+  const maxStep = stepsOf(fr);
   const next = useCallback(() => {
     if (step < maxStep) setStep(step + 1);
     else if (idx < frames.length - 1) { setIdx(idx + 1); setStep(frames[idx + 1].kind === 'bullets' && frames[idx + 1].bullets.length > 0 ? 1 : 0); }
   }, [step, maxStep, idx, frames.length]);
   const prev = useCallback(() => {
     if (step > 0) setStep(step - 1);
-    else if (idx > 0) { const p = frames[idx - 1]; const m = p.kind === 'bullets' ? p.bullets.length : p.kind === 'quiz' ? 1 : 0; setIdx(idx - 1); setStep(m); }
+    else if (idx > 0) { const p = frames[idx - 1]; const m = stepsOf(p); setIdx(idx - 1); setStep(m); }
   }, [step, idx, frames]);
   const fullscreen = () => { const el = box.current; if (!el) return; if (document.fullscreenElement) document.exitFullscreen?.(); else el.requestFullscreen?.().catch(() => {}); };
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
+      if (runner) { if (e.key === 'Escape' && !(e.target instanceof HTMLTextAreaElement)) setRunner(null); return; }
       if (['ArrowRight', 'ArrowDown', ' ', 'PageDown', 'Enter'].includes(e.key)) { e.preventDefault(); next(); }
       else if (['ArrowLeft', 'ArrowUp', 'PageUp', 'Backspace'].includes(e.key)) { e.preventDefault(); prev(); }
       else if (e.key === 'Escape') { if (!document.fullscreenElement) onClose(); }
@@ -251,11 +264,12 @@ const Slideshow = ({ ch, schoolName, onClose }: { ch: Chapter; schoolName: strin
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [next, prev, onClose]);
+  }, [next, prev, onClose, runner]);
   // mouse wheel: scroll down = next, scroll up = back (one step per scroll, so a fast wheel does not skip slides)
   const lastWheel = useRef(0);
   useEffect(() => {
     const onWheel = (e: WheelEvent) => {
+      if (runner) return;
       e.preventDefault();
       const now = Date.now();
       if (Math.abs(e.deltaY) < 4 || now - lastWheel.current < 380) return;
@@ -264,7 +278,7 @@ const Slideshow = ({ ch, schoolName, onClose }: { ch: Chapter; schoolName: strin
     };
     window.addEventListener('wheel', onWheel, { passive: false });
     return () => window.removeEventListener('wheel', onWheel);
-  }, [next, prev]);
+  }, [next, prev, runner]);
   useEffect(() => () => { if (document.fullscreenElement) document.exitFullscreen?.(); }, []);
   const tr = `ns-t${idx % 4}`;
   const pct = ((idx + (maxStep ? step / (maxStep + 1) : 0)) / (frames.length - 1)) * 100;
@@ -277,6 +291,7 @@ const Slideshow = ({ ch, schoolName, onClose }: { ch: Chapter; schoolName: strin
       <div className="relative z-10 flex items-center justify-between px-6 py-3 text-xs text-blue-100" onClick={e => e.stopPropagation()}>
         <span className="font-semibold tracking-wide">{schoolName} | {ch.subject} {formName(ch.form)}</span>
         <span className="flex items-center gap-2">
+          {examples.length > 0 && <button onClick={() => setRunner({ title: 'C Compiler', code: '#include <stdio.h>\n\nint main() {\n    printf("Habari, Tanzania!\\n");\n    return 0;\n}\n' })} className="rounded-lg bg-emerald-500 px-3 py-1 font-semibold hover:bg-emerald-600">💻 C Compiler</button>}
           <button onClick={() => setNotes(v => !v)} className="rounded-lg bg-white/15 px-3 py-1 font-semibold hover:bg-white/25">Teacher notes (N)</button>
           <button onClick={fullscreen} className="rounded-lg bg-white/15 px-3 py-1 font-semibold hover:bg-white/25">Full screen (F)</button>
           <button onClick={onClose} className="rounded-lg bg-rose-500 px-3 py-1 font-semibold hover:bg-rose-600">Close (Esc)</button>
@@ -305,6 +320,22 @@ const Slideshow = ({ ch, schoolName, onClose }: { ch: Chapter; schoolName: strin
           <div className="flex h-full flex-col"><h2 className="mb-4 text-[clamp(1.6rem,3.6vw,3rem)] font-extrabold">{fr.title}<span className="mt-3 block h-1.5 w-24 rounded-full bg-amber-400" /></h2>
             <div className="mx-auto flex w-full max-w-5xl flex-1 items-center justify-center rounded-3xl bg-white p-4 shadow-2xl" style={{ maxHeight: '68vh' }}>
               <div className="w-full">{fr.diagram && <Diagram id={fr.diagram} />}</div></div></div>)}
+        {fr.kind === 'code' && fr.code !== undefined && (
+          <div className="flex h-full flex-col" onClick={e => e.stopPropagation()}>
+            <h2 className="mb-3 text-[clamp(1.4rem,3vw,2.4rem)] font-extrabold">{fr.title}<span className="mt-2 block h-1.5 w-24 rounded-full bg-amber-400" /></h2>
+            <div className={`grid flex-1 gap-4 ${fr.out ? 'lg:grid-cols-[1.4fr_1fr]' : ''}`} style={{ minHeight: 0 }}>
+              <div className="flex min-h-0 flex-col overflow-hidden rounded-2xl bg-[#0f172a] shadow-2xl">
+                <div className="flex items-center gap-2 bg-slate-800 px-3 py-1.5 text-xs"><span className="font-bold text-amber-300">C</span><span className="ml-auto flex gap-2"><CopyButton text={fr.code} /><button onClick={() => setRunner({ title: fr.title, code: fr.code || '', input: fr.input })} className="rounded-lg bg-emerald-500 px-3 py-1 font-bold text-white hover:bg-emerald-600">▶ Run</button></span></div>
+                <div className="min-h-0 flex-1 overflow-auto p-4" style={{ maxHeight: '62vh' }}><Highlighted code={fr.code} size={Math.max(12, Math.min(22, Math.round(900 / Math.max(fr.code.split('\n').length, 14) * 1.1)))} /></div>
+              </div>
+              {fr.out && (
+                <div className="flex min-h-0 flex-col gap-2">
+                  {fr.input && <div className="rounded-xl bg-white/10 px-3 py-2 text-sm"><b className="text-amber-300">Input: </b><span style={{ fontFamily: 'Consolas,monospace', whiteSpace: 'pre-wrap' }}>{fr.input.replace(/\n/g, '  ⏎  ')}</span></div>}
+                  {step >= 1 ? <div className="ns-pop flex-1 overflow-auto rounded-2xl bg-black p-4" style={{ maxHeight: '55vh' }}><p className="mb-1 text-xs font-bold uppercase tracking-widest text-emerald-400">Output</p><pre style={{ margin: 0, color: '#e2e8f0', fontFamily: 'Consolas,"Courier New",monospace', fontSize: 'clamp(13px,1.6vw,20px)', whiteSpace: 'pre-wrap' }}>{fr.out}</pre></div>
+                    : <p className="text-sm text-blue-200">Click or press → to see the output, or press ▶ Run to try it live.</p>}
+                </div>)}
+            </div>
+          </div>)}
         {fr.kind === 'quiz' && fr.mcq && (
           <div><p className="text-sm font-bold uppercase tracking-widest text-amber-300">{fr.title}</p>
             <h2 className="mt-3 mb-6 text-[clamp(1.5rem,3.4vw,2.8rem)] font-extrabold leading-snug">{fr.mcq.q}</h2>
@@ -317,6 +348,7 @@ const Slideshow = ({ ch, schoolName, onClose }: { ch: Chapter; schoolName: strin
             <ul className="mt-8 space-y-3 text-2xl text-blue-100">{fr.bullets.map((b, i) => <li key={i}>{b}</li>)}</ul><p className="mt-10 text-blue-200">{fr.sub}</p></div>)}
       </div>
 
+      {runner && <div className="absolute inset-0 z-30 overflow-auto bg-black/70 p-4" onClick={e => e.stopPropagation()}><div className="mx-auto max-w-6xl"><CompilerPanel initial={runner.code} input={runner.input || ''} examples={examples} onClose={() => setRunner(null)} /></div></div>}
       {notes && <div className="relative z-10 mx-6 mb-2 rounded-2xl bg-black/55 p-4 text-sm text-blue-50" onClick={e => e.stopPropagation()}><b className="text-amber-300">Teacher notes: </b>{fr.speaker || 'No notes for this slide.'}</div>}
       <div className="relative z-10 flex items-center gap-4 px-6 pb-4 text-xs text-blue-100" onClick={e => e.stopPropagation()}>
         <button onClick={prev} className="rounded-lg bg-white/15 px-4 py-1.5 font-semibold hover:bg-white/25">← Back</button>
@@ -339,6 +371,7 @@ export function NotesSlides({ schoolName, teacherName = '' }: { schoolName: stri
   const [loading, setLoading] = useState(false);
   const [tab, setTab] = useState<'notes' | 'quiz'>('notes');
   const [show, setShow] = useState(false);
+  const [compiler, setCompiler] = useState(false);
   const [printClass, setPrintClass] = useState(() => { try { return localStorage.getItem('sms_notes_print_class') || ''; } catch { return ''; } });
   const [printTeacher, setPrintTeacher] = useState(() => { try { return localStorage.getItem('sms_notes_print_teacher') || ''; } catch { return ''; } });
   const saveInfo = (k: string, v: string) => { try { localStorage.setItem(k, v); } catch { /* ignore */ } };
@@ -400,10 +433,12 @@ export function NotesSlides({ schoolName, teacherName = '' }: { schoolName: stri
       {chapter && (
         <div className="space-y-4">
           <div className="flex flex-wrap items-center gap-2">
+            {codeExamples(chapter).length > 0 && <button onClick={() => setCompiler(v => !v)} className="rounded-xl bg-emerald-600 px-4 py-2.5 text-sm font-bold text-white shadow hover:bg-emerald-700">💻 C Compiler</button>}
             <button onClick={() => setShow(true)} className="rounded-xl bg-indigo-600 px-5 py-2.5 text-sm font-bold text-white shadow hover:bg-indigo-700">▶ Start slideshow</button>
             <button onClick={() => printChapter(chapter, schoolName, false, printInfo())} className="rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold hover:bg-slate-50">🖨 Print notes (students)</button>
             <button onClick={() => printChapter(chapter, schoolName, true, printInfo())} className="rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold hover:bg-slate-50">🖨 Print with answers (teacher)</button>
           </div>
+          {compiler && <CompilerPanel initial={'#include <stdio.h>\n\nint main() {\n    printf("Habari, Tanzania!\\n");\n    return 0;\n}\n'} examples={codeExamples(chapter)} onClose={() => setCompiler(false)} />}
           <div className="grid gap-2 sm:grid-cols-2">
             <label className="text-xs font-semibold text-slate-600">Class on printed notes
               <input value={printClass} onChange={e => { setPrintClass(e.target.value); saveInfo('sms_notes_print_class', e.target.value); }} placeholder={formName(chapter.form) + ' (e.g. Form II A)'} className="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-normal" />
@@ -416,14 +451,14 @@ export function NotesSlides({ schoolName, teacherName = '' }: { schoolName: stri
             {(['notes', 'quiz'] as const).map(t => <button key={t} onClick={() => setTab(t)} className={`px-4 py-2 text-sm font-bold ${tab === t ? 'border-b-2 border-indigo-600 text-indigo-700' : 'text-slate-500'}`}>{t === 'notes' ? 'Notes' : 'Test yourself'}</button>)}
           </div>
           {tab === 'notes' ? (
-            <article className="space-y-6">
+            <ExamplesContext.Provider value={codeExamples(chapter)}><article className="space-y-6">
               <header><h3 className="text-xl font-extrabold text-slate-800">Chapter {chapter.topicNo}: {chapter.title}</h3></header>
               {chapter.sections.map(s => (
                 <section key={s.id} className="space-y-3">
                   <h4 className="border-b-2 border-indigo-500 pb-1 text-base font-extrabold text-indigo-800">{s.title}</h4>
                   {s.blocks.map((b, i) => <BlockView key={i} b={b} />)}
                 </section>))}
-            </article>
+            </article></ExamplesContext.Provider>
           ) : <QuizView quiz={chapter.quiz} short={chapter.shortQuestions} />}
         </div>)}
       {show && chapter && <Slideshow ch={chapter} schoolName={schoolName} onClose={() => setShow(false)} />}

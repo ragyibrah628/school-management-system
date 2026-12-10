@@ -21,6 +21,11 @@
        "no": 3,
        "title": "Introduction to Computer Programming",
        "file": "computer-science/form-2/programming.json"
+      },
+      {
+       "no": 4,
+       "title": "Computer Programming with C",
+       "file": "computer-science/form-2/c-programming.json"
       }
      ]
     }
