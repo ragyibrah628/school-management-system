@@ -25,10 +25,10 @@ export const CopyButton = ({ text, className = '' }: { text: string; className?:
   return <button type="button" onClick={async e => { e.stopPropagation(); if (await copyText(text)) { setDone(true); setTimeout(() => setDone(false), 1600); } }} className={className || 'rounded-lg bg-white/15 px-3 py-1 text-xs font-semibold text-white hover:bg-white/25'}>{done ? '✓ Copied' : '📋 Copy'}</button>;
 };
 
-const Terminal = ({ r, ran }: { r: RunResult | null; ran: boolean }) => {
-  if (!ran || !r) return <div style={{ background: '#0b1220', color: '#64748b', fontFamily: 'Consolas,monospace', fontSize: 13 }} className="rounded-lg p-3">Press ▶ Run to see the result here.</div>;
+const Terminal = ({ r, ran, fs = 13, full = false }: { r: RunResult | null; ran: boolean; fs?: number; full?: boolean }) => {
+  if (!ran || !r) return <div style={{ background: '#0b1220', color: '#64748b', fontFamily: 'Consolas,monospace', fontSize: fs }} className={'rounded-lg p-3' + (full ? ' h-full' : '')}>Press ▶ Run to see the result here.</div>;
   return (
-    <div style={{ background: '#0b1220', fontFamily: 'Consolas,"Courier New",monospace', fontSize: 13, lineHeight: 1.5 }} className="max-h-72 overflow-auto rounded-lg p-3">
+    <div style={{ background: '#0b1220', fontFamily: 'Consolas,"Courier New",monospace', fontSize: fs, lineHeight: 1.5 }} className={(full ? 'h-full' : 'max-h-72') + ' overflow-auto rounded-lg p-3'}>
       {r.warnings.map((w, i) => <div key={'w' + i} style={{ color: '#fbbf24' }}>{w}</div>)}
       {r.errors.map((w, i) => <div key={'e' + i} style={{ color: '#fb7185', fontWeight: 700 }}>{w}</div>)}
       {!r.ok && r.errors.length > 0 && !r.errors[0].startsWith('Runtime') && <div style={{ color: '#fb7185' }}>Compilation failed. Fix the error(s) above and run again.</div>}
@@ -40,7 +40,9 @@ const Terminal = ({ r, ran }: { r: RunResult | null; ran: boolean }) => {
 };
 
 // The compiler: editable code, an Input box (for scanf) and an Output screen.
-export const CompilerPanel = ({ initial, input = '', examples, onClose, compact }: { initial: string; input?: string; examples?: CodeEx[]; onClose?: () => void; compact?: boolean }) => {
+export const CompilerPanel = ({ initial, input = '', examples, onClose, compact, startFull }: { initial: string; input?: string; examples?: CodeEx[]; onClose?: () => void; compact?: boolean; startFull?: boolean }) => {
+  const [full, setFull] = useState(!!startFull);
+  const [fs, setFs] = useState(startFull ? 24 : 13);
   const [code, setCode] = useState(initial);
   const [inp, setInp] = useState(input);
   const [res, setRes] = useState<RunResult | null>(null);
@@ -60,8 +62,10 @@ export const CompilerPanel = ({ initial, input = '', examples, onClose, compact 
     }
   };
   const lines = code.split('\n').length;
+  const toggleFull = () => { const f = !full; setFull(f); setFs(f ? 24 : 13); };
+  const mono = 'Consolas,"Courier New",monospace';
   return (
-    <div className="rounded-2xl border border-slate-700 bg-slate-900 p-3 text-slate-100 shadow-xl" onClick={e => e.stopPropagation()} onKeyDown={e => e.stopPropagation()}>
+    <div className={(full ? 'fixed inset-0 z-[70] flex flex-col rounded-none ' : 'rounded-2xl ') + 'border border-slate-700 bg-slate-900 p-3 text-slate-100 shadow-xl'} onClick={e => e.stopPropagation()} onKeyDown={e => e.stopPropagation()}>
       <div className="mb-2 flex flex-wrap items-center gap-2 text-xs">
         <span className="font-bold text-amber-300">💻 C Compiler</span>
         <span className="text-slate-400">edit the code, then press Run (Ctrl+Enter)</span>
@@ -71,26 +75,32 @@ export const CompilerPanel = ({ initial, input = '', examples, onClose, compact 
               <option value="" disabled>Load an example…</option>
               {examples.map((ex, i) => <option key={i} value={i}>{ex.title}</option>)}
             </select>)}
+          <span className="flex items-center gap-1 rounded-lg bg-white/10 px-1" title="Text size">
+            <button type="button" onClick={() => setFs(v => Math.max(10, v - 2))} className="px-2 py-1 text-base font-bold hover:text-amber-300">A−</button>
+            <span className="w-8 text-center text-slate-300">{fs}</span>
+            <button type="button" onClick={() => setFs(v => Math.min(64, v + 2))} className="px-2 py-1 text-base font-bold hover:text-amber-300">A+</button>
+          </span>
+          <button type="button" onClick={toggleFull} className="rounded-lg bg-indigo-500 px-3 py-1 font-bold text-white hover:bg-indigo-600">{full ? '⤡ Exit full screen' : '⛶ Full screen'}</button>
           <CopyButton text={code} />
           <button type="button" onClick={() => { setCode(initial); setInp(input); setRes(null); setRan(false); }} className="rounded-lg bg-white/15 px-3 py-1 font-semibold hover:bg-white/25">↺ Reset</button>
           <button type="button" onClick={run} className="rounded-lg bg-emerald-500 px-4 py-1 font-bold text-white hover:bg-emerald-600">▶ Run</button>
           {onClose && <button type="button" onClick={onClose} className="rounded-lg bg-rose-500 px-3 py-1 font-bold text-white hover:bg-rose-600">✕ Close</button>}
         </span>
       </div>
-      <div className={compact ? '' : 'grid gap-3 lg:grid-cols-2'}>
-        <div>
-          <div className="flex rounded-lg bg-[#0b1220]">
-            <div aria-hidden className="select-none py-3 pl-2 pr-2 text-right text-slate-600" style={{ fontFamily: 'Consolas,monospace', fontSize: 13, lineHeight: 1.55 }}>{Array.from({ length: Math.min(lines, 200) }, (_, i) => <div key={i}>{i + 1}</div>)}</div>
-            <textarea ref={ta} value={code} onChange={e => setCode(e.target.value)} onKeyDown={onKey} spellCheck={false} autoCapitalize="off" autoCorrect="off" rows={Math.min(Math.max(lines, 6), 26)}
-              className="w-full resize-y rounded-r-lg bg-transparent py-3 pr-3 text-slate-100 outline-none" style={{ fontFamily: 'Consolas,"Courier New",monospace', fontSize: 13, lineHeight: 1.55, whiteSpace: 'pre', overflowX: 'auto', tabSize: 4 }} />
+      <div className={full ? 'grid min-h-0 flex-1 grid-cols-2 gap-3' : compact ? '' : 'grid gap-3 lg:grid-cols-2'}>
+        <div className={full ? 'flex min-h-0 flex-col' : ''}>
+          <div className={'flex rounded-lg bg-[#0b1220] ' + (full ? 'min-h-0 flex-1 overflow-auto' : '')}>
+            <div aria-hidden className="select-none py-3 pl-2 pr-2 text-right text-slate-600" style={{ fontFamily: 'Consolas,monospace', fontSize: fs, lineHeight: 1.55 }}>{Array.from({ length: Math.min(lines, 200) }, (_, i) => <div key={i}>{i + 1}</div>)}</div>
+            <textarea ref={ta} value={code} onChange={e => setCode(e.target.value)} onKeyDown={onKey} spellCheck={false} autoCapitalize="off" autoCorrect="off" rows={full ? Math.max(lines, 6) : Math.min(Math.max(lines, 6), 26)}
+              className="w-full resize-y rounded-r-lg bg-transparent py-3 pr-3 text-slate-100 outline-none" style={{ fontFamily: mono, fontSize: fs, lineHeight: 1.55, whiteSpace: 'pre', overflowX: 'auto', tabSize: 4 }} />
           </div>
           <label className="mt-2 block text-xs font-semibold text-slate-300">Input for scanf / fgets {wantsInput && <span className="text-amber-300">(this program reads input: type it here, one value per line)</span>}
-            <textarea value={inp} onChange={e => setInp(e.target.value)} onKeyDown={e => e.stopPropagation()} rows={2} placeholder={'e.g.\n25\nRajabu'} className={`mt-1 w-full rounded-lg bg-[#0b1220] p-2 text-slate-100 outline-none ${wantsInput && !inp ? 'ring-2 ring-amber-400' : ''}`} style={{ fontFamily: 'Consolas,monospace', fontSize: 13 }} />
+            <textarea value={inp} onChange={e => setInp(e.target.value)} onKeyDown={e => e.stopPropagation()} rows={2} placeholder={'e.g.\n25\nRajabu'} className={`mt-1 w-full rounded-lg bg-[#0b1220] p-2 text-slate-100 outline-none ${wantsInput && !inp ? 'ring-2 ring-amber-400' : ''}`} style={{ fontFamily: 'Consolas,monospace', fontSize: Math.max(13, Math.round(fs * 0.8)) }} />
           </label>
         </div>
-        <div>
+        <div className={full ? 'flex min-h-0 flex-col' : ''}>
           <p className="mb-1 text-xs font-semibold text-slate-300">Output</p>
-          <Terminal r={res} ran={ran} />
+          <div className={full ? 'min-h-0 flex-1' : ''}><Terminal r={res} ran={ran} fs={fs} full={full} /></div>
           <div className="mt-2 flex items-center gap-2 text-xs text-slate-400">
             <button type="button" onClick={() => setFiles(v => !v)} className="rounded-lg bg-white/10 px-2 py-1 hover:bg-white/20">📁 Files created by programs {files ? '▲' : '▼'}</button>
             <button type="button" onClick={() => { clearFiles(); setRes(res ? { ...res, files: [] } : res); }} className="rounded-lg bg-white/10 px-2 py-1 hover:bg-white/20">Delete all files</button>

@@ -348,7 +348,7 @@ const Slideshow = ({ ch, schoolName, onClose }: { ch: Chapter; schoolName: strin
             <ul className="mt-8 space-y-3 text-2xl text-blue-100">{fr.bullets.map((b, i) => <li key={i}>{b}</li>)}</ul><p className="mt-10 text-blue-200">{fr.sub}</p></div>)}
       </div>
 
-      {runner && <div className="absolute inset-0 z-30 overflow-auto bg-black/70 p-4" onClick={e => e.stopPropagation()}><div className="mx-auto max-w-6xl"><CompilerPanel initial={runner.code} input={runner.input || ''} examples={examples} onClose={() => setRunner(null)} /></div></div>}
+      {runner && <div className="absolute inset-0 z-30 bg-black/80 p-2" onClick={e => e.stopPropagation()}><div className="h-full"><CompilerPanel startFull initial={runner.code} input={runner.input || ''} examples={examples} onClose={() => setRunner(null)} /></div></div>}
       {notes && <div className="relative z-10 mx-6 mb-2 rounded-2xl bg-black/55 p-4 text-sm text-blue-50" onClick={e => e.stopPropagation()}><b className="text-amber-300">Teacher notes: </b>{fr.speaker || 'No notes for this slide.'}</div>}
       <div className="relative z-10 flex items-center gap-4 px-6 pb-4 text-xs text-blue-100" onClick={e => e.stopPropagation()}>
         <button onClick={prev} className="rounded-lg bg-white/15 px-4 py-1.5 font-semibold hover:bg-white/25">← Back</button>
