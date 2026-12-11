@@ -1324,6 +1324,277 @@ const CErrors = () => {
 };
 
 
+// ---------- Chapter 5: Python diagrams ----------
+const PyRunFlow = () => (
+  <Svg h={176} label="How Python runs a program line by line">
+    <Box x={10} y={50} w={120} h={64} text="jambo.py" sub="source code" fill="#dcfce7" stroke={GREEN} />
+    <Arrow x1={130} y1={82} x2={180} y2={82} />
+    <Box x={180} y={50} w={130} h={64} text="Interpreter" sub="reads 1 line" />
+    <Arrow x1={310} y1={82} x2={360} y2={82} />
+    <Box x={360} y={50} w={120} h={64} text="Computer" sub="does the work" fill="#fef3c7" stroke={AMBER} />
+    <Arrow x1={480} y1={82} x2={520} y2={82} />
+    <Box x={520} y={50} w={110} h={64} text="Output" sub="on the screen" fill="#e0e7ff" stroke="#6366f1" />
+    <Tx x={320} y={160} t="Next line: the interpreter repeats until the program ends" s={12} c={SLATE} />
+    <Tx x={70} y={36} t="1. Write" s={13} c={SLATE} />
+    <Tx x={245} y={36} t="2. Interpret" s={13} c={SLATE} />
+    <Tx x={420} y={36} t="3. Execute" s={13} c={SLATE} />
+    <Tx x={575} y={36} t="4. Show" s={13} c={SLATE} />
+  </Svg>
+);
+
+const PyIndent = () => {
+  const good = ['def greet():', '    print("Habari!")', '    print("Karibu!")', 'greet()'];
+  const bad = ['def greet():', 'print("Habari!")', '    print("Karibu!")', 'greet()'];
+  const Panel = ({ x, lines, ok }: { x: number; lines: string[]; ok: boolean }) => (
+    <g>
+      <rect x={x} y={44} width={300} height={150} rx={12} fill="#0f172a" stroke={ok ? GREEN : ROSE} strokeWidth={3} />
+      {lines.map((l, i) => <text key={i} x={x + 16} y={80 + i * 30} fontSize={15} fontFamily={MONO} fill={ok ? '#e2e8f0' : (i === 1 ? '#fda4af' : '#e2e8f0')} xmlSpace="preserve" style={{ whiteSpace: 'pre' }}>{l}</text>)}
+      {ok && <rect x={x + 10} y={90} width={34} height={56} rx={4} fill="none" stroke={AMBER} strokeWidth={2} strokeDasharray="4 3" />}
+      <Tx x={x + 150} y={30} t={ok ? 'Correct: 4 spaces' : 'Wrong: no indentation'} s={14} c={ok ? GREEN : ROSE} />
+    </g>
+  );
+  return (
+    <Svg h={250} label="Correct and incorrect indentation in Python">
+      <Panel x={10} lines={good} ok />
+      <Panel x={330} lines={bad} ok={false} />
+      <Tx x={160} y={222} t="Inside the function: moved right" s={12} c={SLATE} />
+      <Tx x={480} y={222} t="IndentationError" s={13} c={ROSE} />
+      <Tx x={320} y={242} t="Lines that belong together use the same indentation" s={12} c={SLATE} />
+    </Svg>
+  );
+};
+
+const PyVarLabels = () => (
+  <Svg h={230} label="Variables are names that point to values">
+    <Tile x={30} y={30} w={130} h={44} lines={['name']} fill="#dcfce7" stroke={GREEN} />
+    <Tile x={30} y={95} w={130} h={44} lines={['age']} fill="#dcfce7" stroke={GREEN} />
+    <Tile x={30} y={160} w={130} h={44} lines={['height']} fill="#dcfce7" stroke={GREEN} />
+    <Arrow x1={160} y1={52} x2={250} y2={52} />
+    <Arrow x1={160} y1={117} x2={250} y2={117} />
+    <Arrow x1={160} y1={182} x2={250} y2={182} />
+    <Tile x={250} y={30} w={170} h={44} lines={['"Mwandanji"', 'str']} />
+    <Tile x={250} y={95} w={170} h={44} lines={['17', 'int']} />
+    <Tile x={250} y={160} w={170} h={44} lines={['5.8', 'float']} />
+    <Tx x={530} y={70} t="age = 18" s={15} f={MONO} />
+    <Arrow x1={500} y1={90} x2={430} y2={112} color={AMBER} dashed />
+    <Tx x={530} y={125} t="the label moves" s={12} c={AMBER} />
+    <Tx x={530} y={141} t="to a new value" s={12} c={AMBER} />
+  </Svg>
+);
+
+const PyTypes = () => {
+  const t = [
+    ['int', 'whole numbers', '10, -3, 0', BLUE, LIGHT],
+    ['float', 'decimal numbers', '3.14, -0.5', GREEN, '#dcfce7'],
+    ['str', 'text in quotes', '"Jambo"', AMBER, '#fef3c7'],
+    ['bool', 'True or False', 'True, False', ROSE, '#ffe4e6'],
+  ];
+  return (
+    <Svg h={190} label="Basic Python data types">
+      {t.map((r, i) => (
+        <g key={i}>
+          <rect x={12 + i * 157} y={20} width={148} height={150} rx={14} fill={r[4]} stroke={r[3]} strokeWidth={2} />
+          <Tx x={86 + i * 157} y={62} t={r[0]} s={26} w={800} c={r[3]} f={MONO} />
+          <Tx x={86 + i * 157} y={96} t={r[1]} s={13} />
+          <Tx x={86 + i * 157} y={132} t={r[2]} s={14} f={MONO} c={SLATE} />
+        </g>
+      ))}
+    </Svg>
+  );
+};
+
+const PyPrecedence = () => {
+  const r = [
+    ['1', '( )', 'Brackets', BLUE],
+    ['2', '**', 'Power', GREEN],
+    ['3', '*  /  //  %', 'Multiply, divide', AMBER],
+    ['4', '+  -', 'Add, subtract', ROSE],
+    ['5', '<  >  ==  !=', 'Comparison', SLATE],
+    ['6', 'not  and  or', 'Logical', '#6366f1'],
+  ];
+  return (
+    <Svg h={260} label="Order of operations in Python">
+      {r.map((x, i) => (
+        <g key={i}>
+          <rect x={20 + i * 12} y={12 + i * 40} width={440 - i * 12} height={34} rx={8} fill="#fff" stroke={x[3]} strokeWidth={2} />
+          <circle cx={40 + i * 12} cy={29 + i * 40} r={11} fill={x[3]} />
+          <Tx x={40 + i * 12} y={34 + i * 40} t={x[0]} s={12} c="#fff" />
+          <Tx x={130 + i * 12} y={34 + i * 40} t={x[1]} s={14} f={MONO} />
+          <Tx x={330 + i * 12} y={34 + i * 40} t={x[2]} s={13} c={SLATE} />
+        </g>
+      ))}
+      <Tx x={550} y={30} t="highest" s={12} c={GREEN} />
+      <Tx x={550} y={46} t="priority" s={12} c={GREEN} />
+      <Arrow x1={550} y1={56} x2={550} y2={210} color={SLATE} />
+      <Tx x={550} y={232} t="lowest" s={12} c={ROSE} />
+      <Tx x={550} y={248} t="priority" s={12} c={ROSE} />
+    </Svg>
+  );
+};
+
+const PyRange = () => {
+  const rows = [
+    ['range(5)', [0, 1, 2, 3, 4]],
+    ['range(1, 5)', [1, 2, 3, 4]],
+    ['range(1, 10, 2)', [1, 3, 5, 7, 9]],
+    ['range(10, 0, -2)', [10, 8, 6, 4, 2]],
+  ] as [string, number[]][];
+  return (
+    <Svg h={250} label="What range() produces">
+      {rows.map((r, i) => (
+        <g key={i}>
+          <Tx x={14} y={44 + i * 52} t={r[0]} s={14} f={MONO} a="start" w={700} />
+          {r[1].map((n, j) => <Tile key={j} x={230 + j * 62} y={20 + i * 52} w={52} h={36} lines={[String(n)]} fill={i % 2 ? '#dcfce7' : LIGHT} stroke={i % 2 ? GREEN : BLUE} s={15} />)}
+        </g>
+      ))}
+      <Tx x={320} y={244} t="The stop number is never included" s={12} c={ROSE} />
+    </Svg>
+  );
+};
+
+const PyFuncFlow = () => (
+  <Svg h={210} label="Calling a function with arguments and getting a result">
+    <Box x={10} y={60} w={140} h={70} text="the call" sub="add_numbers(5, 3)" fill="#dcfce7" stroke={GREEN} />
+    <Arrow x1={150} y1={95} x2={215} y2={95} />
+    <Tx x={182} y={82} t="5, 3" s={12} c={AMBER} />
+    <rect x={215} y={30} width={210} height={130} rx={14} fill="#f8fafc" stroke={BLUE} strokeWidth={2} />
+    <Tx x={320} y={52} t="def add_numbers(a, b):" s={13} f={MONO} a="middle" />
+    <Tx x={320} y={96} t="a = 5,  b = 3" s={14} f={MONO} c={AMBER} />
+    <Tx x={320} y={132} t="return a + b" s={14} f={MONO} />
+    <Arrow x1={425} y1={95} x2={490} y2={95} />
+    <Tx x={457} y={82} t="8" s={13} c={GREEN} />
+    <Box x={490} y={60} w={140} h={70} text="result = 8" sub="stored value" fill="#fef3c7" stroke={AMBER} />
+    <Tx x={320} y={190} t="Arguments go in, the function works, return sends the answer back" s={12} c={SLATE} />
+  </Svg>
+);
+
+const PyListIndex = () => {
+  const items = ['Victoria', 'Tanganyika', 'Nyasa', 'Rukwa'];
+  return (
+    <Svg h={214} label="A Python list with positive and negative indexes">
+      <Tx x={14} y={26} t={'lakes = ["Victoria", "Tanganyika", "Nyasa", "Rukwa"]'} s={14} f={MONO} a="start" />
+      {items.map((s, i) => (
+        <g key={i}>
+          <Tile x={20 + i * 152} y={60} w={142} h={50} lines={[s]} fill={LIGHT} stroke={BLUE} s={14} />
+          <Tx x={91 + i * 152} y={132} t={String(i)} s={16} c={GREEN} w={800} />
+          <Tx x={91 + i * 152} y={166} t={String(i - 4)} s={16} c={ROSE} w={800} />
+        </g>
+      ))}
+      <Tx x={14} y={192} t="green: index from the left (starts at 0)" s={11} c={GREEN} a="start" />
+      <Tx x={626} y={192} t="red: index from the right (starts at -1)" s={11} c={ROSE} a="end" />
+    </Svg>
+  );
+};
+
+const PyStringIndex = () => {
+  const s = 'Ambon1';
+  return (
+    <Svg h={200} label="Indexes of the string Ambon1">
+      <Tx x={320} y={26} t={'text = "Ambon1"'} s={15} f={MONO} />
+      {s.split('').map((c, i) => (
+        <g key={i}>
+          <rect x={65 + i * 85} y={44} width={75} height={56} rx={10} fill={LIGHT} stroke={BLUE} strokeWidth={2} />
+          <Tx x={102 + i * 85} y={82} t={c} s={26} f={MONO} w={800} />
+          <Tx x={102 + i * 85} y={126} t={String(i)} s={16} c={GREEN} w={800} />
+          <Tx x={102 + i * 85} y={160} t={String(i - 6)} s={16} c={ROSE} w={800} />
+        </g>
+      ))}
+      <Tx x={14} y={192} t="green: index from the left (starts at 0)" s={11} c={GREEN} a="start" />
+      <Tx x={626} y={192} t="red: index from the right (starts at -1)" s={11} c={ROSE} a="end" />
+    </Svg>
+  );
+};
+
+const PyDict = () => {
+  const d = [['"name"', '"Asha"'], ['"age"', '16'], ['"form"', '2']];
+  return (
+    <Svg h={246} label="A dictionary stores key and value pairs">
+      <Tx x={320} y={26} t={'student = {"name": "Asha", "age": 16, "form": 2}'} s={14} f={MONO} />
+      <Tx x={150} y={62} t="KEY" s={13} c={GREEN} w={800} />
+      <Tx x={450} y={62} t="VALUE" s={13} c={AMBER} w={800} />
+      {d.map((r, i) => (
+        <g key={i}>
+          <Tile x={60} y={72 + i * 50} w={180} h={40} lines={[r[0]]} fill="#dcfce7" stroke={GREEN} s={15} />
+          <Arrow x1={240} y1={92 + i * 50} x2={360} y2={92 + i * 50} />
+          <Tile x={360} y={72 + i * 50} w={180} h={40} lines={[r[1]]} fill="#fef3c7" stroke={AMBER} s={15} />
+        </g>
+      ))}
+      <Tx x={320} y={238} t={'student["age"] gives 16'} s={13} f={MONO} c={SLATE} />
+    </Svg>
+  );
+};
+
+const PyFileFlow = () => (
+  <Svg h={190} label="Open, read or write, then close a file">
+    <Box x={10} y={55} w={130} h={64} text="open()" sub="choose a mode" fill="#dcfce7" stroke={GREEN} />
+    <Box x={195} y={20} w={140} h={50} text="read()" sub="mode r" />
+    <Box x={195} y={104} w={140} h={50} text="write()" sub="mode w or a" fill="#fef3c7" stroke={AMBER} />
+    <Arrow x1={140} y1={75} x2={195} y2={50} />
+    <Arrow x1={140} y1={100} x2={195} y2={128} />
+    <Arrow x1={335} y1={45} x2={400} y2={80} />
+    <Arrow x1={335} y1={129} x2={400} y2={95} />
+    <Box x={400} y={55} w={130} h={64} text="close()" sub="saves the data" fill="#e0e7ff" stroke="#6366f1" />
+    <Arrow x1={530} y1={87} x2={575} y2={87} />
+    <Tile x={575} y={63} w={58} h={48} lines={['.txt']} fill="#f1f5f9" stroke={SLATE} />
+    <Tx x={320} y={178} t="with open(...) as f: closes the file for you" s={12} c={SLATE} />
+  </Svg>
+);
+
+const PyTryFlow = () => (
+  <Svg h={250} label="try and except flow">
+    <Box x={20} y={90} w={110} h={56} text="try:" sub="risky code" fill="#dcfce7" stroke={GREEN} />
+    <Arrow x1={130} y1={118} x2={190} y2={118} />
+    <Dia x={190} y={86} w={140} h={64} text="Error?" />
+    <Arrow x1={330} y1={118} x2={400} y2={50} color={GREEN} />
+    <Tx x={385} y={92} t="No" s={13} c={GREEN} />
+    <Box x={400} y={22} w={130} h={56} text="else:" sub="all went well" fill="#dcfce7" stroke={GREEN} />
+    <Arrow x1={330} y1={118} x2={400} y2={188} color={ROSE} />
+    <Tx x={385} y={160} t="Yes" s={13} c={ROSE} />
+    <Box x={400} y={160} w={130} h={56} text="except:" sub="handle error" fill="#ffe4e6" stroke={ROSE} />
+    <Arrow x1={530} y1={50} x2={575} y2={118} />
+    <Arrow x1={530} y1={188} x2={575} y2={125} />
+    <Box x={555} y={95} w={80} h={48} text="finally" sub="always" fill="#fef3c7" stroke={AMBER} />
+    <Tx x={320} y={240} t="The program continues after finally: it does not crash" s={12} c={SLATE} />
+  </Svg>
+);
+
+const PyErrors = () => {
+  const e = [
+    ['Syntax error', 'print("Hi"', 'Python cannot start', ROSE, '#ffe4e6'],
+    ['Runtime error', '5 / 0', 'Stops while running', AMBER, '#fef3c7'],
+    ['Logic error', 'a + b / 2', 'Runs, wrong answer', BLUE, LIGHT],
+  ];
+  return (
+    <Svg h={190} label="Three kinds of errors">
+      {e.map((r, i) => (
+        <g key={i}>
+          <rect x={10 + i * 210} y={16} width={200} height={158} rx={14} fill={r[4]} stroke={r[3]} strokeWidth={2} />
+          <Tx x={110 + i * 210} y={46} t={r[0]} s={16} w={800} c={r[3]} />
+          <rect x={26 + i * 210} y={62} width={168} height={36} rx={8} fill="#0f172a" />
+          <Tx x={110 + i * 210} y={85} t={r[1]} s={14} f={MONO} c="#e2e8f0" />
+          <Tx x={110 + i * 210} y={132} t={r[2]} s={13} />
+          <Tx x={110 + i * 210} y={154} t={['Fix the grammar', 'Handle with try', 'Test and check'][i]} s={12} c={SLATE} />
+        </g>
+      ))}
+    </Svg>
+  );
+};
+
+const PyModules = () => (
+  <Svg h={220} label="Importing modules into a program">
+    <Box x={10} y={80} w={150} h={64} text="your program" sub="main.py" fill="#dcfce7" stroke={GREEN} />
+    <Tile x={300} y={14} w={150} h={52} lines={['math', 'sqrt, pi, pow']} />
+    <Tile x={300} y={84} w={150} h={52} lines={['random', 'randint, choice']} fill="#fef3c7" stroke={AMBER} />
+    <Tile x={300} y={154} w={150} h={52} lines={['time', 'sleep']} fill="#e0e7ff" stroke="#6366f1" />
+    <Arrow x1={160} y1={100} x2={300} y2={42} />
+    <Arrow x1={160} y1={112} x2={300} y2={110} />
+    <Arrow x1={160} y1={124} x2={300} y2={180} />
+    <Tx x={540} y={34} t="import math" s={11} f={MONO} c={SLATE} /><Tx x={540} y={52} t="math.sqrt(16)" s={13} f={MONO} />
+    <Tx x={540} y={104} t="import random" s={11} f={MONO} c={SLATE} /><Tx x={540} y={122} t="random.randint(1, 6)" s={13} f={MONO} />
+    <Tx x={540} y={174} t="import time" s={11} f={MONO} c={SLATE} /><Tx x={540} y={192} t="time.sleep(2)" s={13} f={MONO} />
+      </Svg>
+);
+
 export const DIAGRAMS: Record<string, React.FC> = {
   'network-of-networks': NetworkOfNetworks,
   'timeline': Timeline,
@@ -1406,6 +1677,20 @@ export const DIAGRAMS: Record<string, React.FC> = {
   'string-null': StringNull,
   'file-flow': FileFlow,
   'c-errors': CErrors,
+  'py-run-flow': PyRunFlow,
+  'py-indent': PyIndent,
+  'py-var-labels': PyVarLabels,
+  'py-types': PyTypes,
+  'py-precedence': PyPrecedence,
+  'py-range': PyRange,
+  'py-func-flow': PyFuncFlow,
+  'py-list-index': PyListIndex,
+  'py-string-index': PyStringIndex,
+  'py-dict': PyDict,
+  'py-file-flow': PyFileFlow,
+  'py-try-flow': PyTryFlow,
+  'py-errors': PyErrors,
+  'py-modules': PyModules,
 };
 
 export const Diagram = ({ id }: { id: string }) => {

@@ -1,7 +1,7 @@
 // A small C interpreter for the classroom (runs in the browser, no Internet needed).
 // It supports the C used in Form II: variables, operators, if/switch, loops, functions, arrays, strings,
 // pointers (basic), printf/scanf, string and math functions, and simple file handling (in a virtual disk).
-export interface RunResult { ok: boolean; output: string; errors: string[]; warnings: string[]; exitCode: number; needInput: boolean; files: { name: string; text: string }[] }
+export interface RunResult { ok: boolean; output: string; errors: string[]; warnings: string[]; exitCode: number; needInput: boolean; files: { name: string; text: string }[]; trace?: string }
 
 class Fp { constructor(public v: number, public f = false) {} }
 class Ptr { constructor(public arr: any[], public i: number) {} }
