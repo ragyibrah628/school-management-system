@@ -107,7 +107,7 @@ function lex(src: string): Tok[] {
       else push('NUM', BigInt(s));
       i += nm![0].length; continue;
     }
-    const idm = /^[A-Za-z_À- ][\wÀ- ]*/.exec(text.slice(i, i + 80));
+    const idm = /^[A-Za-z_\u00C0-\uFFEE][\w\u00C0-\uFFEE]*/.exec(text.slice(i, i + 80));
     if (idm) { push('NAME', idm[0]); i += idm[0].length; continue; }
     const o3 = text.substr(i, 3); const o2 = text.substr(i, 2);
     if (OPS3.includes(o3)) { push('OP', o3); i += 3; continue; }
@@ -1006,8 +1006,8 @@ class Interp {
       case 'count': return m((a) => { const sub = strArg(a); if (sub === '') return BigInt(s.length + 1); return BigInt(s.split(sub).length - 1); });
       case 'startswith': return m((a) => (a[0] instanceof Tup ? a[0].a : [a[0]]).some((p: string) => s.startsWith(p)));
       case 'endswith': return m((a) => (a[0] instanceof Tup ? a[0].a : [a[0]]).some((p: string) => s.endsWith(p)));
-      case 'isdigit': case 'isnumeric': case 'isdecimal': return m(() => /^\d+$/.test(s)); case 'isalpha': return m(() => /^[A-Za-zÀ- ]+$/.test(s));
-      case 'isalnum': return m(() => /^[A-Za-z0-9À- ]+$/.test(s)); case 'isspace': return m(() => /^\s+$/.test(s));
+      case 'isdigit': case 'isnumeric': case 'isdecimal': return m(() => /^\d+$/.test(s)); case 'isalpha': return m(() => /^[A-Za-z\u00C0-\uFFEE]+$/.test(s));
+      case 'isalnum': return m(() => /^[A-Za-z0-9\u00C0-\uFFEE]+$/.test(s)); case 'isspace': return m(() => /^\s+$/.test(s));
       case 'isupper': return m(() => /[A-Z]/.test(s) && s === s.toUpperCase()); case 'islower': return m(() => /[a-z]/.test(s) && s === s.toLowerCase());
       case 'format': return m((a, k) => strFormat(s, a, k));
       case 'center': return m((a) => { const w = Number(a[0]); const f = a.length > 1 ? a[1] : ' '; const tot = Math.max(0, w - s.length); const l = Math.floor(tot / 2) + (tot % 2 && w % 2 ? 1 : 0); return f.repeat(tot - l) .slice(0, 0) + f.repeat(l) + s + f.repeat(tot - l); });
