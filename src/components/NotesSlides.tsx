@@ -202,20 +202,21 @@ const STYLE = `
 @media (prefers-reduced-motion: reduce){.ns-t0,.ns-t1,.ns-t2,.ns-t3,.ns-pop,.ns-float{animation:none}}
 `;
 
-interface Frame { kind: 'title' | 'bullets' | 'diagram' | 'quiz' | 'end' | 'code'; code?: string; input?: string; out?: string; lang?: Lang; title: string; bullets: string[]; diagram?: string | null; speaker?: string; mcq?: Mcq; sub?: string }
+interface Frame { kind: 'title' | 'bullets' | 'diagram' | 'quiz' | 'end' | 'code'; code?: string; input?: string; out?: string; lang?: Lang; title: string; bullets: string[]; diagram?: string | null; speaker?: string; mcq?: Mcq; sub?: string; sec?: number }
 
 function buildFrames(ch: Chapter, schoolName: string): Frame[] {
   const f: Frame[] = [];
   f.push({ kind: 'title', title: ch.title, bullets: [], sub: `${ch.subject} | ${formName(ch.form)} | Chapter ${ch.topicNo}`, speaker: `${schoolName}. Greet the class and tell them what they will learn today.` });
   if (ch.intro) f.push({ kind: 'bullets', title: 'About this chapter', bullets: [ch.intro], speaker: 'Read the introduction to the class.' });
   f.push({ kind: 'bullets', title: 'What you will learn', bullets: ch.sections.map(s => s.title.replace(/^\d+\.\s*/, '')), speaker: 'Read the topics with the class; the detailed objectives come at the start of each section. Come back to them at the end of the lesson.' });
-  ch.sections.forEach(s => {
-    if (s.objectives.length) f.push({ kind: 'bullets', title: 'Objectives: ' + s.title.replace(/^\d+\.\s*/, ''), bullets: s.objectives, speaker: 'Read the objectives for this section.' });
+  ch.sections.forEach((s, si) => {
+    if (s.objectives.length) f.push({ kind: 'bullets', title: 'Objectives: ' + s.title.replace(/^\d+\.\s*/, ''), bullets: s.objectives, speaker: 'Read the objectives for this section.', sec: si });
     s.slides.forEach(sl => f.push({
-    kind: sl.layout === 'diagram' ? 'diagram' : sl.layout === 'code' ? 'code' : 'bullets', title: sl.title, bullets: sl.bullets || [], diagram: sl.diagram, speaker: sl.speaker, code: sl.code, input: sl.input, out: sl.out, lang: sl.lang }));
+    kind: sl.layout === 'diagram' ? 'diagram' : sl.layout === 'code' ? 'code' : 'bullets', title: sl.title, bullets: sl.bullets || [], diagram: sl.diagram, speaker: sl.speaker, code: sl.code, input: sl.input, out: sl.out, lang: sl.lang, sec: si }));
   });
   ch.quiz.slice(0, 6).forEach((q, i) => f.push({ kind: 'quiz', title: `Quick check ${i + 1}`, bullets: [], mcq: q, speaker: 'Let students answer first (hands up or on paper). Press the next key to reveal the answer.' }));
   f.push({ kind: 'end', title: 'Questions?', bullets: ['Revise your notes', 'Try the self-test questions'], sub: schoolName });
+  f.forEach(x => { if (x.sec === undefined) x.sec = x.kind === 'quiz' || x.kind === 'end' ? -2 : -1; });
   return f;
 }
 
@@ -234,9 +235,28 @@ const BulletLine = ({ text, i, compact }: { text: string; i: number; compact?: b
 
 const Slideshow = ({ ch, schoolName, onClose }: { ch: Chapter; schoolName: string; onClose: () => void }) => {
   const frames = useMemo(() => buildFrames(ch, schoolName), [ch, schoolName]);
+  const posKey = `sms_slides_pos_${ch.subject}_${ch.form}_${ch.topicNo}`;
+  const saved = useMemo(() => { try { const n = Number(localStorage.getItem(posKey)); return Number.isFinite(n) && n > 1 && n < frames.length - 1 ? n : 0; } catch { return 0; } }, [posKey, frames.length]);
   const [idx, setIdx] = useState(0);
   const [step, setStep] = useState(0);
   const [notes, setNotes] = useState(false);
+  const [menu, setMenu] = useState(false);
+  const [resume, setResume] = useState(saved > 0);
+  const [q, setQ] = useState('');
+  const [openSec, setOpenSec] = useState<number | null>(null);
+  useEffect(() => { if (idx > 0) setResume(false); }, [idx]);
+  useEffect(() => { try { if (idx > 0) localStorage.setItem(posKey, String(idx)); } catch { /* ignore */ } }, [idx, posKey]);
+  const groups = useMemo(() => {
+    const gs: { sec: number; label: string; items: { i: number; title: string; kind: Frame['kind'] }[] }[] = [];
+    frames.forEach((f, i) => {
+      const sec = f.sec ?? -1;
+      let g = gs[gs.length - 1];
+      if (!g || g.sec !== sec) { g = { sec, label: sec === -1 ? 'Start of the lesson' : sec === -2 ? 'Quick check and end' : ch.sections[sec].title, items: [] }; gs.push(g); }
+      g.items.push({ i, title: f.title, kind: f.kind });
+    });
+    return gs;
+  }, [frames, ch]);
+  const goTo = (i: number) => { const t = Math.max(0, Math.min(frames.length - 1, i)); setIdx(t); setStep(frames[t].kind === 'bullets' && frames[t].bullets.length > 0 ? 1 : 0); setMenu(false); setResume(false); };
   const box = useRef<HTMLDivElement>(null);
   const fr = frames[idx];
   const [runner, setRunner] = useState<CodeEx | null>(null);
@@ -255,6 +275,8 @@ const Slideshow = ({ ch, schoolName, onClose }: { ch: Chapter; schoolName: strin
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (runner) { if (e.key === 'Escape' && !(e.target instanceof HTMLTextAreaElement)) setRunner(null); return; }
+      if (menu) { if (e.key === 'Escape' || e.key === 'g' || e.key === 'G') { e.preventDefault(); setMenu(false); } return; }
+      if (e.key === 'g' || e.key === 'G') { e.preventDefault(); setMenu(true); setOpenSec(frames[idx].sec ?? null); return; }
       if (['ArrowRight', 'ArrowDown', ' ', 'PageDown', 'Enter'].includes(e.key)) { e.preventDefault(); next(); }
       else if (['ArrowLeft', 'ArrowUp', 'PageUp', 'Backspace'].includes(e.key)) { e.preventDefault(); prev(); }
       else if (e.key === 'Escape') { if (!document.fullscreenElement) onClose(); }
@@ -264,12 +286,12 @@ const Slideshow = ({ ch, schoolName, onClose }: { ch: Chapter; schoolName: strin
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [next, prev, onClose, runner]);
+  }, [next, prev, onClose, runner, menu, idx, frames]);
   // mouse wheel: scroll down = next, scroll up = back (one step per scroll, so a fast wheel does not skip slides)
   const lastWheel = useRef(0);
   useEffect(() => {
     const onWheel = (e: WheelEvent) => {
-      if (runner) return;
+      if (runner || menu) return;
       e.preventDefault();
       const now = Date.now();
       if (Math.abs(e.deltaY) < 4 || now - lastWheel.current < 380) return;
@@ -278,7 +300,7 @@ const Slideshow = ({ ch, schoolName, onClose }: { ch: Chapter; schoolName: strin
     };
     window.addEventListener('wheel', onWheel, { passive: false });
     return () => window.removeEventListener('wheel', onWheel);
-  }, [next, prev, runner]);
+  }, [next, prev, runner, menu]);
   useEffect(() => () => { if (document.fullscreenElement) document.exitFullscreen?.(); }, []);
   const tr = `ns-t${idx % 4}`;
   const pct = ((idx + (maxStep ? step / (maxStep + 1) : 0)) / (frames.length - 1)) * 100;
@@ -291,6 +313,7 @@ const Slideshow = ({ ch, schoolName, onClose }: { ch: Chapter; schoolName: strin
       <div className="relative z-10 flex items-center justify-between px-6 py-3 text-xs text-blue-100" onClick={e => e.stopPropagation()}>
         <span className="font-semibold tracking-wide">{schoolName} | {ch.subject} {formName(ch.form)}</span>
         <span className="flex items-center gap-2">
+          <button onClick={() => { setMenu(true); setOpenSec(fr.sec ?? null); }} className="rounded-lg bg-amber-400 px-3 py-1 font-bold text-slate-900 hover:bg-amber-300">☰ Contents (G)</button>
           {examples.length > 0 && <button onClick={() => setRunner({ title: langName(examples[0].lang) + ' Compiler', code: START_CODE[examples[0].lang || 'c'], lang: examples[0].lang })} className="rounded-lg bg-emerald-500 px-3 py-1 font-semibold hover:bg-emerald-600">{examples[0].lang === 'python' ? '🐍 Python Compiler' : '💻 C Compiler'}</button>}
           <button onClick={() => setNotes(v => !v)} className="rounded-lg bg-white/15 px-3 py-1 font-semibold hover:bg-white/25">Teacher notes (N)</button>
           <button onClick={fullscreen} className="rounded-lg bg-white/15 px-3 py-1 font-semibold hover:bg-white/25">Full screen (F)</button>
@@ -348,6 +371,58 @@ const Slideshow = ({ ch, schoolName, onClose }: { ch: Chapter; schoolName: strin
             <ul className="mt-8 space-y-3 text-2xl text-blue-100">{fr.bullets.map((b, i) => <li key={i}>{b}</li>)}</ul><p className="mt-10 text-blue-200">{fr.sub}</p></div>)}
       </div>
 
+      {resume && saved > 0 && !menu && (
+        <div className="absolute left-1/2 top-14 z-20 w-[min(92vw,640px)] -translate-x-1/2 rounded-2xl bg-white p-4 text-slate-800 shadow-2xl" onClick={e => e.stopPropagation()}>
+          <p className="font-bold">Welcome back! Last time you stopped at slide {saved + 1} of {frames.length}.</p>
+          <p className="mt-1 text-sm text-slate-600">{frames[saved].title}</p>
+          <div className="mt-3 flex flex-wrap gap-2">
+            <button onClick={() => goTo(saved)} className="rounded-lg bg-emerald-500 px-4 py-1.5 font-bold text-white hover:bg-emerald-600">▶ Continue from slide {saved + 1}</button>
+            <button onClick={() => { setMenu(true); setOpenSec(frames[saved].sec ?? null); setResume(false); }} className="rounded-lg bg-slate-200 px-4 py-1.5 font-semibold hover:bg-slate-300">☰ Choose a slide</button>
+            <button onClick={() => setResume(false)} className="rounded-lg bg-slate-100 px-4 py-1.5 font-semibold text-slate-600 hover:bg-slate-200">Start from the beginning</button>
+          </div>
+        </div>)}
+      {menu && (
+        <div className="absolute inset-0 z-30 flex bg-black/60" onClick={e => { e.stopPropagation(); setMenu(false); }}>
+          <div className="flex h-full w-[min(94vw,520px)] flex-col bg-white text-slate-800 shadow-2xl" onClick={e => e.stopPropagation()}>
+            <div className="flex items-center gap-2 border-b border-slate-200 bg-slate-100 px-4 py-3">
+              <b className="text-base">☰ Contents: choose where to teach</b>
+              <button onClick={() => setMenu(false)} className="ml-auto rounded-lg bg-rose-500 px-3 py-1 text-sm font-bold text-white hover:bg-rose-600">✕ Close</button>
+            </div>
+            <div className="space-y-2 border-b border-slate-200 px-4 py-3">
+              <input value={q} onChange={e => setQ(e.target.value)} onKeyDown={e => e.stopPropagation()} placeholder="Search a slide title, e.g. loops, function, range…" className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none focus:border-blue-500" />
+              <form className="flex items-center gap-2 text-sm" onSubmit={e => { e.preventDefault(); const n = Number((e.currentTarget.elements.namedItem('gn') as HTMLInputElement).value); if (n >= 1) goTo(n - 1); }}>
+                <label className="text-slate-600">Go to slide number</label>
+                <input name="gn" type="number" min={1} max={frames.length} onKeyDown={e => e.stopPropagation()} placeholder={`1-${frames.length}`} className="w-24 rounded-lg border border-slate-300 px-2 py-1 outline-none focus:border-blue-500" />
+                <button className="rounded-lg bg-blue-600 px-3 py-1 font-bold text-white hover:bg-blue-700">Go</button>
+                <span className="ml-auto text-xs text-slate-500">Now: slide {idx + 1}</span>
+              </form>
+            </div>
+            <div className="min-h-0 flex-1 overflow-y-auto px-2 py-2">
+              {groups.map((g, gi) => {
+                const ql = q.trim().toLowerCase();
+                const items = ql ? g.items.filter(it => it.title.toLowerCase().includes(ql)) : g.items;
+                if (ql && items.length === 0) return null;
+                const isOpen = ql ? true : openSec === g.sec;
+                const here = frames[idx].sec === g.sec;
+                return (
+                  <div key={gi} className="mb-1">
+                    <button onClick={() => setOpenSec(isOpen && !ql ? null : g.sec)} className={`flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-sm font-bold ${here ? 'bg-amber-100 text-amber-900' : 'bg-slate-100 hover:bg-slate-200'}`}>
+                      <span>{isOpen ? '▼' : '▶'}</span><span className="flex-1">{g.label}</span><span className="text-xs font-semibold text-slate-500">slides {g.items[0].i + 1}-{g.items[g.items.length - 1].i + 1}</span>
+                    </button>
+                    {isOpen && <div className="mt-1 space-y-0.5 pl-2">
+                      <button onClick={() => goTo(g.items[0].i)} className="w-full rounded px-3 py-1 text-left text-xs font-bold text-blue-700 hover:bg-blue-50">⏵ Start of this section (slide {g.items[0].i + 1})</button>
+                      {items.map(it => (
+                        <button key={it.i} onClick={() => goTo(it.i)} className={`flex w-full items-start gap-2 rounded px-3 py-1 text-left text-sm hover:bg-blue-50 ${it.i === idx ? 'bg-blue-100 font-bold' : ''}`}>
+                          <span className="w-9 flex-none text-right tabular-nums text-xs text-slate-500">{it.i + 1}</span>
+                          <span className="flex-none">{it.kind === 'code' ? '💻' : it.kind === 'diagram' ? '🖼' : it.kind === 'quiz' ? '❓' : '📄'}</span>
+                          <span className="flex-1">{it.title}</span>
+                        </button>))}
+                    </div>}
+                  </div>);
+              })}
+            </div>
+          </div>
+        </div>)}
       {runner && <div className="absolute inset-0 z-30 bg-black/80 p-2" onClick={e => e.stopPropagation()}><div className="h-full"><CompilerPanel startFull lang={runner.lang} initial={runner.code} input={runner.input || ''} examples={examples} onClose={() => setRunner(null)} /></div></div>}
       {notes && <div className="relative z-10 mx-6 mb-2 rounded-2xl bg-black/55 p-4 text-sm text-blue-50" onClick={e => e.stopPropagation()}><b className="text-amber-300">Teacher notes: </b>{fr.speaker || 'No notes for this slide.'}</div>}
       <div className="relative z-10 flex items-center gap-4 px-6 pb-4 text-xs text-blue-100" onClick={e => e.stopPropagation()}>
