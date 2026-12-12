@@ -1,7 +1,7 @@
 // A small C interpreter for the classroom (runs in the browser, no Internet needed).
 // It supports the C used in Form II: variables, operators, if/switch, loops, functions, arrays, strings,
 // pointers (basic), printf/scanf, string and math functions, and simple file handling (in a virtual disk).
-export interface RunResult { ok: boolean; output: string; errors: string[]; warnings: string[]; exitCode: number; needInput: boolean; files: { name: string; text: string }[]; trace?: string }
+export interface RunResult { ok: boolean; output: string; errors: string[]; warnings: string[]; exitCode: number; needInput: boolean; cut?: number; files: { name: string; text: string }[]; trace?: string }
 
 class Fp { constructor(public v: number, public f = false) {} }
 class Ptr { constructor(public arr: any[], public i: number) {} }
@@ -441,7 +441,15 @@ function analyze(p: Parser, includes: Set<string>, errors: string[], warnings: s
 // ------------------------------------------------------------------ interpreter
 class Interp {
   out = ''; steps = 0; depth = 0; start = Date.now();
-  inp: string; ipos = 0; needInput = false;
+  inp: string; ipos = 0; echoed = 0; _ni = false; needAt = -1;
+  // Like a real terminal: show the typed line when the program reads it.
+  echoTo(v: number) {
+    if (v <= this.echoed || v > this.inp.length) return;
+    const e = this.inp.indexOf('\n', v - 1); const end = e < 0 ? this.inp.length : e;
+    this.out += this.inp.slice(this.echoed, end).replace(/\r/g, '') + '\n'; this.echoed = end + 1;
+  }
+  get needInput() { return this._ni; }
+  set needInput(v: boolean) { if (v && !this._ni) this.needAt = this.out.length; this._ni = v; }
   global = new Scope(null);
   warnings: string[]; warnedU = new Set<string>();
   retVal: any = undefined;
@@ -561,7 +569,7 @@ class Interp {
     }
     return count;
   }
-  stdinSrc() { const self = this; return { text: () => self.inp, get pos() { return self.ipos; }, set pos(v: number) { self.ipos = v; }, hitEnd: () => { self.needInput = true; } }; }
+  stdinSrc() { const self = this; return { text: () => self.inp, get pos() { return self.ipos; }, set pos(v: number) { self.ipos = v; self.echoTo(v); }, hitEnd: () => { self.needInput = true; } }; }
   fileSrc(fh: FileH) { return { text: () => vfs.get(fh.name) ?? '', get pos() { return fh.pos; }, set pos(v: number) { fh.pos = v; }, hitEnd: () => { fh.eof = true; } }; }
   readLine(src: { text: () => string; pos: number; hitEnd: () => void }, max: number): string | null {
     const t = src.text();
@@ -581,7 +589,7 @@ class Interp {
       case 'puts': this.write(this.strOf(a[0]) + '\n'); return 1;
       case 'putchar': this.write(String.fromCharCode(num(0) & 255)); return num(0);
       case 'scanf': return this.scan(this.strOf(a[0]), a.slice(1), this.stdinSrc());
-      case 'getchar': case 'getch': case 'getche': { if (this.ipos >= this.inp.length) { this.needInput = true; return -1; } return this.inp.charCodeAt(this.ipos++); }
+      case 'getchar': case 'getch': case 'getche': { if (this.ipos >= this.inp.length) { this.needInput = true; return -1; } { const ch = this.inp.charCodeAt(this.ipos++); this.echoTo(this.ipos); return ch; } }
       case 'gets': { const l = this.readLine(this.stdinSrc(), 0); if (l === null) return 0; this.putStr(a[0], l.replace(/\r?\n$/, '')); return a[0]; }
       case 'fgets': {
         const h = this.fh(a[2]); const src = h.std === 'stdin' ? this.stdinSrc() : this.fileSrc(h);
@@ -611,7 +619,7 @@ class Interp {
         return name === 'fputc' || name === 'putc' ? num(1) : s.length;
       }
       case 'fscanf': { const h = this.fh(a[0]); return this.scan(this.strOf(a[1]), a.slice(2), h.std === 'stdin' ? this.stdinSrc() : this.fileSrc(h)); }
-      case 'fgetc': case 'getc': { const h = this.fh(a[0]); if (h.std === 'stdin') { if (this.ipos >= this.inp.length) { this.needInput = true; return -1; } return this.inp.charCodeAt(this.ipos++); } const t = vfs.get(h.name) ?? ''; if (h.pos >= t.length) { h.eof = true; return -1; } return t.charCodeAt(h.pos++); }
+      case 'fgetc': case 'getc': { const h = this.fh(a[0]); if (h.std === 'stdin') { if (this.ipos >= this.inp.length) { this.needInput = true; return -1; } { const ch = this.inp.charCodeAt(this.ipos++); this.echoTo(this.ipos); return ch; } } const t = vfs.get(h.name) ?? ''; if (h.pos >= t.length) { h.eof = true; return -1; } return t.charCodeAt(h.pos++); }
       case 'feof': return this.fh(a[0]).eof ? 1 : 0;
       case 'rewind': { const h = this.fh(a[0]); h.pos = 0; h.eof = false; return 0; }
       case 'fseek': { const h = this.fh(a[0]); const o = num(1), w = num(2); h.pos = w === 0 ? o : w === 2 ? (vfs.get(h.name) ?? '').length + o : h.pos + o; h.eof = false; return 0; }
@@ -861,7 +869,8 @@ class CompileError2 extends CompileError {}
 // ------------------------------------------------------------------ public API
 export function runC(code: string, stdin = ''): RunResult {
   const errors: string[] = [], warnings: string[] = [];
-  const res = (ok: boolean, output = '', exitCode = 0, needInput = false): RunResult => ({ ok, output, errors, warnings, exitCode, needInput, files: [...vfs.entries()].map(([name, text]) => ({ name, text })) });
+  let cutAt: number | undefined;
+  const res = (ok: boolean, output = '', exitCode = 0, needInput = false): RunResult => ({ ok, output, errors, warnings, exitCode, needInput, cut: needInput ? cutAt : undefined, files: [...vfs.entries()].map(([name, text]) => ({ name, text })) });
   let parser: Parser, includes = new Set<string>();
   try {
     const toks = lex(code, includes);
@@ -882,12 +891,12 @@ export function runC(code: string, stdin = ''): RunResult {
     exit = typeof r === 'number' ? r : 0;
   } catch (e) {
     if (e instanceof ExitSignal) exit = e.code;
-    else if (e instanceof RuntimeErr) { errors.push('Runtime error: ' + e.msg); return res(false, it.out, 1, it.needInput); }
+    else if (e instanceof RuntimeErr) { errors.push('Runtime error: ' + e.msg); cutAt = it.needAt; return res(false, it.out, 1, it.needInput); }
     else if (e instanceof CompileError) { errors.push(`main.c:${e.line}: error: ${e.msg}`); return res(false, it.out); }
     else if (e instanceof RangeError) { errors.push('Runtime error: Segmentation fault: stack overflow (a function keeps calling itself without stopping)'); return res(false, it.out, 1); }
     else throw e;
   }
-  return res(true, it.out, exit, it.needInput);
+  cutAt = it.needAt; return res(true, it.out, exit, it.needInput);
 }
 
 // ------------------------------------------------------------------ simple syntax colours (for showing code)

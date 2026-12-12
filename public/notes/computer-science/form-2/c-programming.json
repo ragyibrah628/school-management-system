@@ -843,7 +843,7 @@
      "code": "#include <stdio.h>\nint main() {\n    int height;\n    printf(\"Enter your height in cm: \");\n    scanf(\"%d\", &height);   // takes an integer and stores it in 'height'\n    printf(\"Your height is %d cm\\n\", height);\n    return 0;\n}\n",
      "input": "165",
      "note": "Type the input 165 in the Input box before pressing Run. The & sign gives scanf() the address of the variable.",
-     "out": "Enter your height in cm: Your height is 165 cm"
+     "out": "Enter your height in cm: 165\nYour height is 165 cm"
     },
     {
      "t": "p",
@@ -900,21 +900,21 @@
      "code": "#include <stdio.h>\nint main() {\n    // This code declares a variable to store the user's name\n    char name[20];\n    // This code asks a user to type a name\n    printf(\"Enter your name: \");\n    // Get the user's name using scanf\n    scanf(\"%s\", name);\n    // Greet the user\n    printf(\"Hello, %s!\\n\", name);  // Use of newline escape sequence\n    return 0;\n}\n",
      "input": "Amina",
      "note": "Note that: (a) #include <stdio.h> adds the standard input/output library. (b) main() is the starting point. (c) printf() prints output while scanf() takes input. (d) // and /* */ add comments. (e) \\n moves the output to a new line.",
-     "out": "Enter your name: Hello, Amina!"
+     "out": "Enter your name: Amina\nHello, Amina!"
     },
     {
      "t": "code",
      "title": "Level 2: add two numbers entered by the user",
      "code": "#include <stdio.h>\nint main() {\n    int a, b, sum;\n    printf(\"Enter two numbers: \");\n    scanf(\"%d %d\", &a, &b);\n    sum = a + b;\n    printf(\"The sum of %d and %d is %d\\n\", a, b, sum);\n    return 0;\n}\n",
      "input": "12 30",
-     "out": "Enter two numbers: The sum of 12 and 30 is 42"
+     "out": "Enter two numbers: 12 30\nThe sum of 12 and 30 is 42"
     },
     {
      "t": "code",
      "title": "Level 3: your name and age (Revision question 1)",
      "code": "#include <stdio.h>\nint main() {\n    char name[30];\n    int age;\n    printf(\"What is your name? \");\n    scanf(\"%s\", name);\n    printf(\"How old are you? \");\n    scanf(\"%d\", &age);\n    printf(\"Your name is %s and you are %d years old.\\n\", name, age);\n    return 0;\n}\n",
      "input": "Neema\n16",
-     "out": "What is your name? How old are you? Your name is Neema and you are 16 years old."
+     "out": "What is your name? Neema\nHow old are you? 16\nYour name is Neema and you are 16 years old."
     }
    ],
    "slides": [
@@ -1064,7 +1064,7 @@
      "speaker": "Run the program live with the C Compiler button. Ask students to predict the output first, then press Next to reveal it.",
      "code": "#include <stdio.h>\nint main() {\n    int height;\n    printf(\"Enter your height in cm: \");\n    scanf(\"%d\", &height);   // takes an integer and stores it in 'height'\n    printf(\"Your height is %d cm\\n\", height);\n    return 0;\n}\n",
      "input": "165",
-     "out": "Enter your height in cm: Your height is 165 cm"
+     "out": "Enter your height in cm: 165\nYour height is 165 cm"
     },
     {
      "layout": "bullets",
@@ -1124,7 +1124,7 @@
      "speaker": "Run the program live with the C Compiler button. Ask students to predict the output first, then press Next to reveal it.",
      "code": "#include <stdio.h>\nint main() {\n    // This code declares a variable to store the user's name\n    char name[20];\n    // This code asks a user to type a name\n    printf(\"Enter your name: \");\n    // Get the user's name using scanf\n    scanf(\"%s\", name);\n    // Greet the user\n    printf(\"Hello, %s!\\n\", name);  // Use of newline escape sequence\n    return 0;\n}\n",
      "input": "Amina",
-     "out": "Enter your name: Hello, Amina!"
+     "out": "Enter your name: Amina\nHello, Amina!"
     },
     {
      "layout": "bullets",
@@ -1143,7 +1143,7 @@
      "speaker": "Run the program live with the C Compiler button. Ask students to predict the output first, then press Next to reveal it.",
      "code": "#include <stdio.h>\nint main() {\n    int a, b, sum;\n    printf(\"Enter two numbers: \");\n    scanf(\"%d %d\", &a, &b);\n    sum = a + b;\n    printf(\"The sum of %d and %d is %d\\n\", a, b, sum);\n    return 0;\n}\n",
      "input": "12 30",
-     "out": "Enter two numbers: The sum of 12 and 30 is 42"
+     "out": "Enter two numbers: 12 30\nThe sum of 12 and 30 is 42"
     },
     {
      "layout": "code",
@@ -1153,7 +1153,7 @@
      "speaker": "Run the program live with the C Compiler button. Ask students to predict the output first, then press Next to reveal it.",
      "code": "#include <stdio.h>\nint main() {\n    char name[30];\n    int age;\n    printf(\"What is your name? \");\n    scanf(\"%s\", name);\n    printf(\"How old are you? \");\n    scanf(\"%d\", &age);\n    printf(\"Your name is %s and you are %d years old.\\n\", name, age);\n    return 0;\n}\n",
      "input": "Neema\n16",
-     "out": "What is your name? How old are you? Your name is Neema and you are 16 years old."
+     "out": "What is your name? Neema\nHow old are you? 16\nYour name is Neema and you are 16 years old."
     }
    ]
   },
@@ -1406,7 +1406,7 @@
      "title": "Level 3: temperature converter with input",
      "code": "#include <stdio.h>\nint main() {\n    float celsius, fahrenheit;\n    printf(\"Enter temperature in Celsius: \");\n    scanf(\"%f\", &celsius);\n    fahrenheit = celsius * 9 / 5 + 32;\n    printf(\"%.1f C = %.1f F\\n\", celsius, fahrenheit);\n    return 0;\n}\n",
      "input": "37",
-     "out": "Enter temperature in Celsius: 37.0 C = 98.6 F"
+     "out": "Enter temperature in Celsius: 37\n37.0 C = 98.6 F"
     },
     {
      "t": "code",
@@ -1723,7 +1723,7 @@
      "speaker": "Run the program live with the C Compiler button. Ask students to predict the output first, then press Next to reveal it.",
      "code": "#include <stdio.h>\nint main() {\n    float celsius, fahrenheit;\n    printf(\"Enter temperature in Celsius: \");\n    scanf(\"%f\", &celsius);\n    fahrenheit = celsius * 9 / 5 + 32;\n    printf(\"%.1f C = %.1f F\\n\", celsius, fahrenheit);\n    return 0;\n}\n",
      "input": "37",
-     "out": "Enter temperature in Celsius: 37.0 C = 98.6 F"
+     "out": "Enter temperature in Celsius: 37\n37.0 C = 98.6 F"
     },
     {
      "layout": "code",
@@ -2163,7 +2163,7 @@
      "title": "Level 3: a simple calculator for two numbers (Exercise 4.4 no. 2)",
      "code": "#include <stdio.h>\nint main() {\n    float x, y;\n    printf(\"Enter two numbers: \");\n    scanf(\"%f %f\", &x, &y);\n    printf(\"Sum        = %.2f\\n\", x + y);\n    printf(\"Difference = %.2f\\n\", x - y);\n    printf(\"Product    = %.2f\\n\", x * y);\n    printf(\"Quotient   = %.2f\\n\", x / y);\n    return 0;\n}\n",
      "input": "12 5",
-     "out": "Enter two numbers: Sum        = 17.00\nDifference = 7.00\nProduct    = 60.00\nQuotient   = 2.40"
+     "out": "Enter two numbers: 12 5\nSum        = 17.00\nDifference = 7.00\nProduct    = 60.00\nQuotient   = 2.40"
     },
     {
      "t": "code",
@@ -2533,7 +2533,7 @@
      "speaker": "Run the program live with the C Compiler button. Ask students to predict the output first, then press Next to reveal it.",
      "code": "#include <stdio.h>\nint main() {\n    float x, y;\n    printf(\"Enter two numbers: \");\n    scanf(\"%f %f\", &x, &y);\n    printf(\"Sum        = %.2f\\n\", x + y);\n    printf(\"Difference = %.2f\\n\", x - y);\n    printf(\"Product    = %.2f\\n\", x * y);\n    printf(\"Quotient   = %.2f\\n\", x / y);\n    return 0;\n}\n",
      "input": "12 5",
-     "out": "Enter two numbers: Sum        = 17.00\nDifference = 7.00\nProduct    = 60.00\nQuotient   = 2.40"
+     "out": "Enter two numbers: 12 5\nSum        = 17.00\nDifference = 7.00\nProduct    = 60.00\nQuotient   = 2.40"
     },
     {
      "layout": "code",
@@ -2635,14 +2635,14 @@
      "title": "Level 2: voting age with input",
      "code": "#include <stdio.h>\nint main() {\n    int age;\n    printf(\"Enter your age: \");\n    scanf(\"%d\", &age);\n    if (age >= 18) {\n        printf(\"You are eligible to vote.\\n\");\n    } else {\n        printf(\"You are not eligible to vote yet.\\n\");\n    }\n    return 0;\n}\n",
      "input": "17",
-     "out": "Enter your age: You are not eligible to vote yet."
+     "out": "Enter your age: 17\nYou are not eligible to vote yet."
     },
     {
      "t": "code",
      "title": "Level 2: even or odd (Exercise 4.5 no. 2)",
      "code": "#include <stdio.h>\nint main() {\n    int n;\n    printf(\"Enter a number: \");\n    scanf(\"%d\", &n);\n    if (n % 2 == 0) {\n        printf(\"%d is even\\n\", n);\n    } else {\n        printf(\"%d is odd\\n\", n);\n    }\n    return 0;\n}\n",
      "input": "7",
-     "out": "Enter a number: 7 is odd"
+     "out": "Enter a number: 7\n7 is odd"
     },
     {
      "t": "code",
@@ -2650,7 +2650,7 @@
      "code": "#include <stdio.h>\nint main() {\n    int number;\n    printf(\"Enter a number: \");\n    scanf(\"%d\", &number);\n    if (number >= 10 && number <= 20) {\n        printf(\"In range\\n\");\n    } else {\n        printf(\"Out of range\\n\");\n    }\n    return 0;\n}\n",
      "input": "15",
      "note": "&& means AND: both conditions must be true. Try 5 and 25 as input.",
-     "out": "Enter a number: In range"
+     "out": "Enter a number: 15\nIn range"
     },
     {
      "t": "p",
@@ -2677,7 +2677,7 @@
      "code": "#include <stdio.h>\nint main() {\n    int score;\n    printf(\"Enter your score (0-100): \");\n    scanf(\"%d\", &score);\n    if (score >= 90) {\n        printf(\"Grade: A (Excellent)\\n\");\n    } else if (score >= 80) {\n        printf(\"Grade: B (Very Good)\\n\");\n    } else if (score >= 70) {\n        printf(\"Grade: C (Good)\\n\");\n    } else if (score >= 60) {\n        printf(\"Grade: D (Satisfactory)\\n\");\n    } else {\n        printf(\"Grade: F (Fail)\\n\");\n    }\n    return 0;\n}\n",
      "input": "84",
      "note": "This is the same problem as the grade example at the start of this book. Try the inputs 95, 72, 60 and 40.",
-     "out": "Enter your score (0-100): Grade: B (Very Good)"
+     "out": "Enter your score (0-100): 84\nGrade: B (Very Good)"
     },
     {
      "t": "code",
@@ -2685,28 +2685,28 @@
      "code": "#include <stdio.h>\nint main() {\n    int marks;\n    printf(\"Enter marks: \");\n    scanf(\"%d\", &marks);\n    if (marks >= 85) printf(\"Grade A\\n\");\n    else if (marks >= 70) printf(\"Grade B\\n\");\n    else if (marks >= 50) printf(\"Grade C\\n\");\n    else printf(\"Grade D\\n\");\n    return 0;\n}\n",
      "input": "76",
      "note": "If an if or else has only one statement, the curly braces are optional. Beginners are advised to always use braces.",
-     "out": "Enter marks: Grade B"
+     "out": "Enter marks: 76\nGrade B"
     },
     {
      "t": "code",
      "title": "Level 3: positive, negative or zero (book task)",
      "code": "#include <stdio.h>\nint main() {\n    int n;\n    printf(\"Enter a number: \");\n    scanf(\"%d\", &n);\n    if (n > 0) {\n        printf(\"Positive\\n\");\n    } else if (n < 0) {\n        printf(\"Negative\\n\");\n    } else {\n        printf(\"Zero\\n\");\n    }\n    return 0;\n}\n",
      "input": "-8",
-     "out": "Enter a number: Negative"
+     "out": "Enter a number: -8\nNegative"
     },
     {
      "t": "code",
      "title": "Level 3: the largest of three numbers",
      "code": "#include <stdio.h>\nint main() {\n    int a, b, c, max;\n    printf(\"Enter three numbers: \");\n    scanf(\"%d %d %d\", &a, &b, &c);\n    max = a;\n    if (b > max) max = b;\n    if (c > max) max = c;\n    printf(\"The largest number is %d\\n\", max);\n    return 0;\n}\n",
      "input": "14 52 38",
-     "out": "Enter three numbers: The largest number is 52"
+     "out": "Enter three numbers: 14 52 38\nThe largest number is 52"
     },
     {
      "t": "code",
      "title": "Level 4: leap year (nested conditions)",
      "code": "#include <stdio.h>\nint main() {\n    int year;\n    printf(\"Enter a year: \");\n    scanf(\"%d\", &year);\n    if ((year % 4 == 0 && year % 100 != 0) || (year % 400 == 0)) {\n        printf(\"%d is a leap year\\n\", year);\n    } else {\n        printf(\"%d is not a leap year\\n\", year);\n    }\n    return 0;\n}\n",
      "input": "2024",
-     "out": "Enter a year: 2024 is a leap year"
+     "out": "Enter a year: 2024\n2024 is a leap year"
     },
     {
      "t": "p",
@@ -2735,7 +2735,7 @@
      "title": "Level 4: a menu-driven calculator with switch",
      "code": "#include <stdio.h>\nint main() {\n    float a, b;\n    char op;\n    printf(\"Enter number, operator (+ - * /), number: \");\n    scanf(\"%f %c %f\", &a, &op, &b);\n    switch (op) {\n        case '+': printf(\"%.2f\\n\", a + b); break;\n        case '-': printf(\"%.2f\\n\", a - b); break;\n        case '*': printf(\"%.2f\\n\", a * b); break;\n        case '/':\n            if (b != 0) printf(\"%.2f\\n\", a / b);\n            else printf(\"Error: division by zero!\\n\");\n            break;\n        default: printf(\"Unknown operator\\n\");\n    }\n    return 0;\n}\n",
      "input": "8 * 2.5",
-     "out": "Enter number, operator (+ - * /), number: 20.00"
+     "out": "Enter number, operator (+ - * /), number: 8 * 2.5\n20.00"
     },
     {
      "t": "code",
@@ -2856,7 +2856,7 @@
      "speaker": "Run the program live with the C Compiler button. Ask students to predict the output first, then press Next to reveal it.",
      "code": "#include <stdio.h>\nint main() {\n    int age;\n    printf(\"Enter your age: \");\n    scanf(\"%d\", &age);\n    if (age >= 18) {\n        printf(\"You are eligible to vote.\\n\");\n    } else {\n        printf(\"You are not eligible to vote yet.\\n\");\n    }\n    return 0;\n}\n",
      "input": "17",
-     "out": "Enter your age: You are not eligible to vote yet."
+     "out": "Enter your age: 17\nYou are not eligible to vote yet."
     },
     {
      "layout": "code",
@@ -2866,7 +2866,7 @@
      "speaker": "Run the program live with the C Compiler button. Ask students to predict the output first, then press Next to reveal it.",
      "code": "#include <stdio.h>\nint main() {\n    int n;\n    printf(\"Enter a number: \");\n    scanf(\"%d\", &n);\n    if (n % 2 == 0) {\n        printf(\"%d is even\\n\", n);\n    } else {\n        printf(\"%d is odd\\n\", n);\n    }\n    return 0;\n}\n",
      "input": "7",
-     "out": "Enter a number: 7 is odd"
+     "out": "Enter a number: 7\n7 is odd"
     },
     {
      "layout": "code",
@@ -2876,7 +2876,7 @@
      "speaker": "Run the program live with the C Compiler button. Ask students to predict the output first, then press Next to reveal it.",
      "code": "#include <stdio.h>\nint main() {\n    int number;\n    printf(\"Enter a number: \");\n    scanf(\"%d\", &number);\n    if (number >= 10 && number <= 20) {\n        printf(\"In range\\n\");\n    } else {\n        printf(\"Out of range\\n\");\n    }\n    return 0;\n}\n",
      "input": "15",
-     "out": "Enter a number: In range"
+     "out": "Enter a number: 15\nIn range"
     },
     {
      "layout": "bullets",
@@ -2923,7 +2923,7 @@
      "speaker": "Run the program live with the C Compiler button. Ask students to predict the output first, then press Next to reveal it.",
      "code": "#include <stdio.h>\nint main() {\n    int score;\n    printf(\"Enter your score (0-100): \");\n    scanf(\"%d\", &score);\n    if (score >= 90) {\n        printf(\"Grade: A (Excellent)\\n\");\n    } else if (score >= 80) {\n        printf(\"Grade: B (Very Good)\\n\");\n    } else if (score >= 70) {\n        printf(\"Grade: C (Good)\\n\");\n    } else if (score >= 60) {\n        printf(\"Grade: D (Satisfactory)\\n\");\n    } else {\n        printf(\"Grade: F (Fail)\\n\");\n    }\n    return 0;\n}\n",
      "input": "84",
-     "out": "Enter your score (0-100): Grade: B (Very Good)"
+     "out": "Enter your score (0-100): 84\nGrade: B (Very Good)"
     },
     {
      "layout": "bullets",
@@ -2943,7 +2943,7 @@
      "speaker": "Run the program live with the C Compiler button. Ask students to predict the output first, then press Next to reveal it.",
      "code": "#include <stdio.h>\nint main() {\n    int marks;\n    printf(\"Enter marks: \");\n    scanf(\"%d\", &marks);\n    if (marks >= 85) printf(\"Grade A\\n\");\n    else if (marks >= 70) printf(\"Grade B\\n\");\n    else if (marks >= 50) printf(\"Grade C\\n\");\n    else printf(\"Grade D\\n\");\n    return 0;\n}\n",
      "input": "76",
-     "out": "Enter marks: Grade B"
+     "out": "Enter marks: 76\nGrade B"
     },
     {
      "layout": "bullets",
@@ -2963,7 +2963,7 @@
      "speaker": "Run the program live with the C Compiler button. Ask students to predict the output first, then press Next to reveal it.",
      "code": "#include <stdio.h>\nint main() {\n    int n;\n    printf(\"Enter a number: \");\n    scanf(\"%d\", &n);\n    if (n > 0) {\n        printf(\"Positive\\n\");\n    } else if (n < 0) {\n        printf(\"Negative\\n\");\n    } else {\n        printf(\"Zero\\n\");\n    }\n    return 0;\n}\n",
      "input": "-8",
-     "out": "Enter a number: Negative"
+     "out": "Enter a number: -8\nNegative"
     },
     {
      "layout": "code",
@@ -2973,7 +2973,7 @@
      "speaker": "Run the program live with the C Compiler button. Ask students to predict the output first, then press Next to reveal it.",
      "code": "#include <stdio.h>\nint main() {\n    int a, b, c, max;\n    printf(\"Enter three numbers: \");\n    scanf(\"%d %d %d\", &a, &b, &c);\n    max = a;\n    if (b > max) max = b;\n    if (c > max) max = c;\n    printf(\"The largest number is %d\\n\", max);\n    return 0;\n}\n",
      "input": "14 52 38",
-     "out": "Enter three numbers: The largest number is 52"
+     "out": "Enter three numbers: 14 52 38\nThe largest number is 52"
     },
     {
      "layout": "code",
@@ -2983,7 +2983,7 @@
      "speaker": "Run the program live with the C Compiler button. Ask students to predict the output first, then press Next to reveal it.",
      "code": "#include <stdio.h>\nint main() {\n    int year;\n    printf(\"Enter a year: \");\n    scanf(\"%d\", &year);\n    if ((year % 4 == 0 && year % 100 != 0) || (year % 400 == 0)) {\n        printf(\"%d is a leap year\\n\", year);\n    } else {\n        printf(\"%d is not a leap year\\n\", year);\n    }\n    return 0;\n}\n",
      "input": "2024",
-     "out": "Enter a year: 2024 is a leap year"
+     "out": "Enter a year: 2024\n2024 is a leap year"
     },
     {
      "layout": "bullets",
@@ -3023,7 +3023,7 @@
      "speaker": "Run the program live with the C Compiler button. Ask students to predict the output first, then press Next to reveal it.",
      "code": "#include <stdio.h>\nint main() {\n    float a, b;\n    char op;\n    printf(\"Enter number, operator (+ - * /), number: \");\n    scanf(\"%f %c %f\", &a, &op, &b);\n    switch (op) {\n        case '+': printf(\"%.2f\\n\", a + b); break;\n        case '-': printf(\"%.2f\\n\", a - b); break;\n        case '*': printf(\"%.2f\\n\", a * b); break;\n        case '/':\n            if (b != 0) printf(\"%.2f\\n\", a / b);\n            else printf(\"Error: division by zero!\\n\");\n            break;\n        default: printf(\"Unknown operator\\n\");\n    }\n    return 0;\n}\n",
      "input": "8 * 2.5",
-     "out": "Enter number, operator (+ - * /), number: 20.00"
+     "out": "Enter number, operator (+ - * /), number: 8 * 2.5\n20.00"
     },
     {
      "layout": "code",
@@ -3163,7 +3163,7 @@
      "code": "#include <stdio.h>\nint main() {\n    int n;\n    printf(\"Enter a number: \");\n    scanf(\"%d\", &n);\n    for (int i = 1; i <= 12; i++) {\n        printf(\"%d x %2d = %3d\\n\", n, i, n * i);\n    }\n    return 0;\n}\n",
      "input": "7",
      "note": "%2d and %3d print numbers in a fixed width, so the columns are neat.",
-     "out": "Enter a number: 7 x  1 =   7\n7 x  2 =  14\n7 x  3 =  21\n7 x  4 =  28\n7 x  5 =  35\n7 x  6 =  42\n7 x  7 =  49\n7 x  8 =  56\n7 x  9 =  63\n7 x 10 =  70\n7 x 11 =  77\n7 x 12 =  84"
+     "out": "Enter a number: 7\n7 x  1 =   7\n7 x  2 =  14\n7 x  3 =  21\n7 x  4 =  28\n7 x  5 =  35\n7 x  6 =  42\n7 x  7 =  49\n7 x  8 =  56\n7 x  9 =  63\n7 x 10 =  70\n7 x 11 =  77\n7 x 12 =  84"
     },
     {
      "t": "code",
@@ -3261,14 +3261,14 @@
      "code": "#include <stdio.h>\nint main() {\n    int n;\n    long factorial = 1;\n    printf(\"Enter a number: \");\n    scanf(\"%d\", &n);\n    for (int i = 1; i <= n; i++) {\n        factorial = factorial * i;\n    }\n    printf(\"%d! = %ld\\n\", n, factorial);\n    return 0;\n}\n",
      "input": "6",
      "note": "5! = 5 x 4 x 3 x 2 x 1 = 120. Try 6 and 10.",
-     "out": "Enter a number: 6! = 720"
+     "out": "Enter a number: 6\n6! = 720"
     },
     {
      "t": "code",
      "title": "Level 4: is the number prime?",
      "code": "#include <stdio.h>\nint main() {\n    int n, isPrime = 1;\n    printf(\"Enter a number: \");\n    scanf(\"%d\", &n);\n    if (n < 2) isPrime = 0;\n    for (int i = 2; i * i <= n; i++) {\n        if (n % i == 0) {\n            isPrime = 0;\n            break;\n        }\n    }\n    if (isPrime) printf(\"%d is a prime number\\n\", n);\n    else printf(\"%d is not a prime number\\n\", n);\n    return 0;\n}\n",
      "input": "29",
-     "out": "Enter a number: 29 is a prime number"
+     "out": "Enter a number: 29\n29 is a prime number"
     },
     {
      "t": "code",
@@ -3287,7 +3287,7 @@
      "title": "Level 4: a repeating menu with do...while",
      "code": "#include <stdio.h>\nint main() {\n    int choice;\n    do {\n        printf(\"\\n1. Say Jambo\\n2. Say Asante\\n0. Exit\\nChoose: \");\n        scanf(\"%d\", &choice);\n        if (choice == 1) printf(\"Jambo!\\n\");\n        else if (choice == 2) printf(\"Asante sana!\\n\");\n        else if (choice != 0) printf(\"Invalid choice\\n\");\n    } while (choice != 0);\n    printf(\"Kwaheri!\\n\");\n    return 0;\n}\n",
      "input": "1\n2\n7\n0",
-     "out": "\n1. Say Jambo\n2. Say Asante\n0. Exit\nChoose: Jambo!\n\n1. Say Jambo\n2. Say Asante\n0. Exit\nChoose: Asante sana!\n\n1. Say Jambo\n2. Say Asante\n0. Exit\nChoose: Invalid choice\n\n1. Say Jambo\n2. Say Asante\n0. Exit\nChoose: Kwaheri!"
+     "out": "\n1. Say Jambo\n2. Say Asante\n0. Exit\nChoose: 1\nJambo!\n\n1. Say Jambo\n2. Say Asante\n0. Exit\nChoose: 2\nAsante sana!\n\n1. Say Jambo\n2. Say Asante\n0. Exit\nChoose: 7\nInvalid choice\n\n1. Say Jambo\n2. Say Asante\n0. Exit\nChoose: 0\nKwaheri!"
     }
    ],
    "slides": [
@@ -3413,7 +3413,7 @@
      "speaker": "Run the program live with the C Compiler button. Ask students to predict the output first, then press Next to reveal it.",
      "code": "#include <stdio.h>\nint main() {\n    int n;\n    printf(\"Enter a number: \");\n    scanf(\"%d\", &n);\n    for (int i = 1; i <= 12; i++) {\n        printf(\"%d x %2d = %3d\\n\", n, i, n * i);\n    }\n    return 0;\n}\n",
      "input": "7",
-     "out": "Enter a number: 7 x  1 =   7\n7 x  2 =  14\n7 x  3 =  21\n7 x  4 =  28\n7 x  5 =  35\n7 x  6 =  42\n7 x  7 =  49\n7 x  8 =  56\n7 x  9 =  63\n7 x 10 =  70\n7 x 11 =  77\n7 x 12 =  84"
+     "out": "Enter a number: 7\n7 x  1 =   7\n7 x  2 =  14\n7 x  3 =  21\n7 x  4 =  28\n7 x  5 =  35\n7 x  6 =  42\n7 x  7 =  49\n7 x  8 =  56\n7 x  9 =  63\n7 x 10 =  70\n7 x 11 =  77\n7 x 12 =  84"
     },
     {
      "layout": "bullets",
@@ -3562,7 +3562,7 @@
      "speaker": "Run the program live with the C Compiler button. Ask students to predict the output first, then press Next to reveal it.",
      "code": "#include <stdio.h>\nint main() {\n    int n;\n    long factorial = 1;\n    printf(\"Enter a number: \");\n    scanf(\"%d\", &n);\n    for (int i = 1; i <= n; i++) {\n        factorial = factorial * i;\n    }\n    printf(\"%d! = %ld\\n\", n, factorial);\n    return 0;\n}\n",
      "input": "6",
-     "out": "Enter a number: 6! = 720"
+     "out": "Enter a number: 6\n6! = 720"
     },
     {
      "layout": "bullets",
@@ -3582,7 +3582,7 @@
      "speaker": "Run the program live with the C Compiler button. Ask students to predict the output first, then press Next to reveal it.",
      "code": "#include <stdio.h>\nint main() {\n    int n, isPrime = 1;\n    printf(\"Enter a number: \");\n    scanf(\"%d\", &n);\n    if (n < 2) isPrime = 0;\n    for (int i = 2; i * i <= n; i++) {\n        if (n % i == 0) {\n            isPrime = 0;\n            break;\n        }\n    }\n    if (isPrime) printf(\"%d is a prime number\\n\", n);\n    else printf(\"%d is not a prime number\\n\", n);\n    return 0;\n}\n",
      "input": "29",
-     "out": "Enter a number: 29 is a prime number"
+     "out": "Enter a number: 29\n29 is a prime number"
     },
     {
      "layout": "code",
@@ -3610,7 +3610,7 @@
      "speaker": "Run the program live with the C Compiler button. Ask students to predict the output first, then press Next to reveal it.",
      "code": "#include <stdio.h>\nint main() {\n    int choice;\n    do {\n        printf(\"\\n1. Say Jambo\\n2. Say Asante\\n0. Exit\\nChoose: \");\n        scanf(\"%d\", &choice);\n        if (choice == 1) printf(\"Jambo!\\n\");\n        else if (choice == 2) printf(\"Asante sana!\\n\");\n        else if (choice != 0) printf(\"Invalid choice\\n\");\n    } while (choice != 0);\n    printf(\"Kwaheri!\\n\");\n    return 0;\n}\n",
      "input": "1\n2\n7\n0",
-     "out": "\n1. Say Jambo\n2. Say Asante\n0. Exit\nChoose: Jambo!\n\n1. Say Jambo\n2. Say Asante\n0. Exit\nChoose: Asante sana!\n\n1. Say Jambo\n2. Say Asante\n0. Exit\nChoose: Invalid choice\n\n1. Say Jambo\n2. Say Asante\n0. Exit\nChoose: Kwaheri!"
+     "out": "\n1. Say Jambo\n2. Say Asante\n0. Exit\nChoose: 1\nJambo!\n\n1. Say Jambo\n2. Say Asante\n0. Exit\nChoose: 2\nAsante sana!\n\n1. Say Jambo\n2. Say Asante\n0. Exit\nChoose: 7\nInvalid choice\n\n1. Say Jambo\n2. Say Asante\n0. Exit\nChoose: 0\nKwaheri!"
     }
    ]
   },
@@ -3817,7 +3817,7 @@
      "title": "Level 4: functions that calculate the area and perimeter of a rectangle",
      "code": "#include <stdio.h>\nfloat area(float length, float width)      { return length * width; }\nfloat perimeter(float length, float width) { return 2 * (length + width); }\nint main() {\n    float l, w;\n    printf(\"Enter length and width: \");\n    scanf(\"%f %f\", &l, &w);\n    printf(\"Area      = %.2f\\n\", area(l, w));\n    printf(\"Perimeter = %.2f\\n\", perimeter(l, w));\n    return 0;\n}\n",
      "input": "8 5",
-     "out": "Enter length and width: Area      = 40.00\nPerimeter = 26.00"
+     "out": "Enter length and width: 8 5\nArea      = 40.00\nPerimeter = 26.00"
     }
    ],
    "slides": [
@@ -4097,7 +4097,7 @@
      "speaker": "Run the program live with the C Compiler button. Ask students to predict the output first, then press Next to reveal it.",
      "code": "#include <stdio.h>\nfloat area(float length, float width)      { return length * width; }\nfloat perimeter(float length, float width) { return 2 * (length + width); }\nint main() {\n    float l, w;\n    printf(\"Enter length and width: \");\n    scanf(\"%f %f\", &l, &w);\n    printf(\"Area      = %.2f\\n\", area(l, w));\n    printf(\"Perimeter = %.2f\\n\", perimeter(l, w));\n    return 0;\n}\n",
      "input": "8 5",
-     "out": "Enter length and width: Area      = 40.00\nPerimeter = 26.00"
+     "out": "Enter length and width: 8 5\nArea      = 40.00\nPerimeter = 26.00"
     }
    ]
   },
@@ -4150,7 +4150,7 @@
      "title": "Level 2: store five numbers and find the sum (Exercise 4.8 no. 2)",
      "code": "#include <stdio.h>\nint main() {\n    int n[5];\n    int sum = 0;\n    printf(\"Enter five numbers: \");\n    for (int i = 0; i < 5; i++) {\n        scanf(\"%d\", &n[i]);\n        sum = sum + n[i];\n    }\n    printf(\"Sum = %d\\n\", sum);\n    printf(\"Average = %.2f\\n\", sum / 5.0);\n    return 0;\n}\n",
      "input": "10 20 30 40 50",
-     "out": "Enter five numbers: Sum = 150\nAverage = 30.00"
+     "out": "Enter five numbers: 10 20 30 40 50\nSum = 150\nAverage = 30.00"
     },
     {
      "t": "code",
@@ -4169,7 +4169,7 @@
      "title": "Level 3: search for a value in an array",
      "code": "#include <stdio.h>\nint main() {\n    int a[6] = {12, 7, 25, 3, 18, 9};\n    int target, found = -1;\n    printf(\"Search for: \");\n    scanf(\"%d\", &target);\n    for (int i = 0; i < 6; i++) {\n        if (a[i] == target) { found = i; break; }\n    }\n    if (found >= 0) printf(\"%d found at index %d\\n\", target, found);\n    else printf(\"%d is not in the array\\n\", target);\n    return 0;\n}\n",
      "input": "25",
-     "out": "Search for: 25 found at index 2"
+     "out": "Search for: 25\n25 found at index 2"
     },
     {
      "t": "code",
@@ -4285,7 +4285,7 @@
      "code": "#include <stdio.h>\nint main() {\n    char name[20];   // Declare a string with a maximum size of 19 characters\n    // Use fgets to read a string from user input\n    printf(\"Enter your name: \");\n    fgets(name, sizeof(name), stdin);   // Read up to 19 characters\n    printf(\"Your name is: %s\\n\", name);\n    return 0;\n}\n",
      "input": "Masurufu Juma",
      "note": "fgets keeps the spaces, so the full name Masurufu Juma is read. scanf(\"%s\") would read only Masurufu (Exercise 4.8 no. 4).",
-     "out": "Enter your name: Your name is: Masurufu Juma"
+     "out": "Enter your name: Masurufu Juma\nYour name is: Masurufu Juma"
     },
     {
      "t": "code",
@@ -4304,21 +4304,21 @@
      "title": "Level 3: count the characters without strlen() (Exercise 4.8 no. 5)",
      "code": "#include <stdio.h>\nint main() {\n    char word[30];\n    int count = 0;\n    printf(\"Enter a word: \");\n    scanf(\"%s\", word);\n    while (word[count] != '\\0') {     // stop at the null terminator\n        count++;\n    }\n    printf(\"The word has %d characters\\n\", count);\n    return 0;\n}\n",
      "input": "programming",
-     "out": "Enter a word: The word has 11 characters"
+     "out": "Enter a word: programming\nThe word has 11 characters"
     },
     {
      "t": "code",
      "title": "Level 3: count the vowels in a word",
      "code": "#include <stdio.h>\n#include <ctype.h>\nint main() {\n    char text[50];\n    int vowels = 0;\n    printf(\"Enter a word: \");\n    scanf(\"%s\", text);\n    for (int i = 0; text[i] != '\\0'; i++) {\n        char c = tolower(text[i]);\n        if (c == 'a' || c == 'e' || c == 'i' || c == 'o' || c == 'u') vowels++;\n    }\n    printf(\"Vowels: %d\\n\", vowels);\n    return 0;\n}\n",
      "input": "Education",
-     "out": "Enter a word: Vowels: 5"
+     "out": "Enter a word: Education\nVowels: 5"
     },
     {
      "t": "code",
      "title": "Level 4: reverse a string and check for a palindrome",
      "code": "#include <stdio.h>\n#include <string.h>\nint main() {\n    char word[30], rev[30];\n    printf(\"Enter a word: \");\n    scanf(\"%s\", word);\n    int n = strlen(word);\n    for (int i = 0; i < n; i++) {\n        rev[i] = word[n - 1 - i];\n    }\n    rev[n] = '\\0';                 // do not forget the null terminator\n    printf(\"Reversed: %s\\n\", rev);\n    if (strcmp(word, rev) == 0) printf(\"%s is a palindrome\\n\", word);\n    else printf(\"%s is not a palindrome\\n\", word);\n    return 0;\n}\n",
      "input": "level",
-     "out": "Enter a word: Reversed: level\nlevel is a palindrome"
+     "out": "Enter a word: level\nReversed: level\nlevel is a palindrome"
     },
     {
      "t": "code",
@@ -4408,7 +4408,7 @@
      "speaker": "Run the program live with the C Compiler button. Ask students to predict the output first, then press Next to reveal it.",
      "code": "#include <stdio.h>\nint main() {\n    int n[5];\n    int sum = 0;\n    printf(\"Enter five numbers: \");\n    for (int i = 0; i < 5; i++) {\n        scanf(\"%d\", &n[i]);\n        sum = sum + n[i];\n    }\n    printf(\"Sum = %d\\n\", sum);\n    printf(\"Average = %.2f\\n\", sum / 5.0);\n    return 0;\n}\n",
      "input": "10 20 30 40 50",
-     "out": "Enter five numbers: Sum = 150\nAverage = 30.00"
+     "out": "Enter five numbers: 10 20 30 40 50\nSum = 150\nAverage = 30.00"
     },
     {
      "layout": "code",
@@ -4436,7 +4436,7 @@
      "speaker": "Run the program live with the C Compiler button. Ask students to predict the output first, then press Next to reveal it.",
      "code": "#include <stdio.h>\nint main() {\n    int a[6] = {12, 7, 25, 3, 18, 9};\n    int target, found = -1;\n    printf(\"Search for: \");\n    scanf(\"%d\", &target);\n    for (int i = 0; i < 6; i++) {\n        if (a[i] == target) { found = i; break; }\n    }\n    if (found >= 0) printf(\"%d found at index %d\\n\", target, found);\n    else printf(\"%d is not in the array\\n\", target);\n    return 0;\n}\n",
      "input": "25",
-     "out": "Search for: 25 found at index 2"
+     "out": "Search for: 25\n25 found at index 2"
     },
     {
      "layout": "code",
@@ -4581,7 +4581,7 @@
      "speaker": "Run the program live with the C Compiler button. Ask students to predict the output first, then press Next to reveal it.",
      "code": "#include <stdio.h>\nint main() {\n    char name[20];   // Declare a string with a maximum size of 19 characters\n    // Use fgets to read a string from user input\n    printf(\"Enter your name: \");\n    fgets(name, sizeof(name), stdin);   // Read up to 19 characters\n    printf(\"Your name is: %s\\n\", name);\n    return 0;\n}\n",
      "input": "Masurufu Juma",
-     "out": "Enter your name: Your name is: Masurufu Juma"
+     "out": "Enter your name: Masurufu Juma\nYour name is: Masurufu Juma"
     },
     {
      "layout": "bullets",
@@ -4619,7 +4619,7 @@
      "speaker": "Run the program live with the C Compiler button. Ask students to predict the output first, then press Next to reveal it.",
      "code": "#include <stdio.h>\nint main() {\n    char word[30];\n    int count = 0;\n    printf(\"Enter a word: \");\n    scanf(\"%s\", word);\n    while (word[count] != '\\0') {     // stop at the null terminator\n        count++;\n    }\n    printf(\"The word has %d characters\\n\", count);\n    return 0;\n}\n",
      "input": "programming",
-     "out": "Enter a word: The word has 11 characters"
+     "out": "Enter a word: programming\nThe word has 11 characters"
     },
     {
      "layout": "code",
@@ -4629,7 +4629,7 @@
      "speaker": "Run the program live with the C Compiler button. Ask students to predict the output first, then press Next to reveal it.",
      "code": "#include <stdio.h>\n#include <ctype.h>\nint main() {\n    char text[50];\n    int vowels = 0;\n    printf(\"Enter a word: \");\n    scanf(\"%s\", text);\n    for (int i = 0; text[i] != '\\0'; i++) {\n        char c = tolower(text[i]);\n        if (c == 'a' || c == 'e' || c == 'i' || c == 'o' || c == 'u') vowels++;\n    }\n    printf(\"Vowels: %d\\n\", vowels);\n    return 0;\n}\n",
      "input": "Education",
-     "out": "Enter a word: Vowels: 5"
+     "out": "Enter a word: Education\nVowels: 5"
     },
     {
      "layout": "code",
@@ -4639,7 +4639,7 @@
      "speaker": "Run the program live with the C Compiler button. Ask students to predict the output first, then press Next to reveal it.",
      "code": "#include <stdio.h>\n#include <string.h>\nint main() {\n    char word[30], rev[30];\n    printf(\"Enter a word: \");\n    scanf(\"%s\", word);\n    int n = strlen(word);\n    for (int i = 0; i < n; i++) {\n        rev[i] = word[n - 1 - i];\n    }\n    rev[n] = '\\0';                 // do not forget the null terminator\n    printf(\"Reversed: %s\\n\", rev);\n    if (strcmp(word, rev) == 0) printf(\"%s is a palindrome\\n\", word);\n    else printf(\"%s is not a palindrome\\n\", word);\n    return 0;\n}\n",
      "input": "level",
-     "out": "Enter a word: Reversed: level\nlevel is a palindrome"
+     "out": "Enter a word: level\nReversed: level\nlevel is a palindrome"
     },
     {
      "layout": "code",
@@ -5609,14 +5609,14 @@
      "code": "#include <stdio.h>\nint main() {\n    float num1, num2, result;\n    char op;\n    printf(\"=== SIMPLE CALCULATOR ===\\n\");\n    printf(\"Enter the first number: \");\n    scanf(\"%f\", &num1);\n    printf(\"Enter the second number: \");\n    scanf(\"%f\", &num2);\n    printf(\"Choose an operation (+, -, *, /): \");\n    scanf(\" %c\", &op);          // the space before %c skips the Enter key\n    switch (op) {\n        case '+': result = num1 + num2; printf(\"%.2f + %.2f = %.2f\\n\", num1, num2, result); break;\n        case '-': result = num1 - num2; printf(\"%.2f - %.2f = %.2f\\n\", num1, num2, result); break;\n        case '*': result = num1 * num2; printf(\"%.2f * %.2f = %.2f\\n\", num1, num2, result); break;\n        case '/':\n            if (num2 == 0) printf(\"Error: division by zero is not allowed!\\n\");\n            else { result = num1 / num2; printf(\"%.2f / %.2f = %.2f\\n\", num1, num2, result); }\n            break;\n        default: printf(\"Error: unknown operation\\n\");\n    }\n    return 0;\n}\n",
      "input": "24\n6\n/",
      "note": "Run it again with 10, 0 and / to test the division by zero check.",
-     "out": "=== SIMPLE CALCULATOR ===\nEnter the first number: Enter the second number: Choose an operation (+, -, *, /): 24.00 / 6.00 = 4.00"
+     "out": "=== SIMPLE CALCULATOR ===\nEnter the first number: 24\nEnter the second number: 6\nChoose an operation (+, -, *, /): /\n24.00 / 6.00 = 4.00"
     },
     {
      "t": "code",
      "title": "Project 2: student result calculator with grades",
      "code": "#include <stdio.h>\nchar getGrade(int average) {\n    if (average >= 90) return 'A';\n    else if (average >= 80) return 'B';\n    else if (average >= 70) return 'C';\n    else if (average >= 60) return 'D';\n    else return 'F';\n}\nint main() {\n    int marks[5];\n    int total = 0;\n    char name[30];\n    printf(\"Student name: \");\n    scanf(\"%s\", name);\n    printf(\"Enter marks for 5 subjects: \");\n    for (int i = 0; i < 5; i++) {\n        scanf(\"%d\", &marks[i]);\n        total += marks[i];\n    }\n    int average = total / 5;\n    printf(\"\\n--- REPORT ---\\n\");\n    printf(\"Name    : %s\\n\", name);\n    printf(\"Total   : %d\\n\", total);\n    printf(\"Average : %d\\n\", average);\n    printf(\"Grade   : %c\\n\", getGrade(average));\n    return 0;\n}\n",
      "input": "Amina\n85 78 92 66 74",
-     "out": "Student name: Enter marks for 5 subjects: \n--- REPORT ---\nName    : Amina\nTotal   : 395\nAverage : 79\nGrade   : C"
+     "out": "Student name: Amina\nEnter marks for 5 subjects: 85 78 92 66 74\n\n--- REPORT ---\nName    : Amina\nTotal   : 395\nAverage : 79\nGrade   : C"
     },
     {
      "t": "code",
@@ -5624,7 +5624,7 @@
      "code": "#include <stdio.h>\nint main() {\n    int balance = 100000;\n    int pin = 1234, entered, choice, amount;\n    printf(\"WELCOME TO TANZANIA ATM\\nEnter your PIN: \");\n    scanf(\"%d\", &entered);\n    if (entered != pin) {\n        printf(\"Wrong PIN. Card blocked.\\n\");\n        return 0;\n    }\n    do {\n        printf(\"\\n1. Check balance\\n2. Withdraw\\n3. Deposit\\n0. Exit\\nChoose: \");\n        scanf(\"%d\", &choice);\n        switch (choice) {\n            case 1: printf(\"Your balance is TZS %d\\n\", balance); break;\n            case 2:\n                printf(\"Amount to withdraw: \");\n                scanf(\"%d\", &amount);\n                if (amount > balance) printf(\"Insufficient funds!\\n\");\n                else { balance -= amount; printf(\"Take your cash. New balance: TZS %d\\n\", balance); }\n                break;\n            case 3:\n                printf(\"Amount to deposit: \");\n                scanf(\"%d\", &amount);\n                balance += amount;\n                printf(\"Deposit successful. New balance: TZS %d\\n\", balance);\n                break;\n            case 0: printf(\"Thank you. Goodbye!\\n\"); break;\n            default: printf(\"Invalid choice\\n\");\n        }\n    } while (choice != 0);\n    return 0;\n}\n",
      "input": "1234\n1\n2\n30000\n3\n5000\n0",
      "note": "The Think question at the start of this chapter asked what happens when a parent withdraws money at an ATM. Here you see the same steps as a program: check the PIN, show a menu, change the balance, repeat until Exit.",
-     "out": "WELCOME TO TANZANIA ATM\nEnter your PIN: \n1. Check balance\n2. Withdraw\n3. Deposit\n0. Exit\nChoose: Your balance is TZS 100000\n\n1. Check balance\n2. Withdraw\n3. Deposit\n0. Exit\nChoose: Amount to withdraw: Take your cash. New balance: TZS 70000\n\n1. Check balance\n2. Withdraw\n3. Deposit\n0. Exit\nChoose: Amount to deposit: Deposit successful. New balance: TZS 75000\n\n1. Check balance\n2. Withdraw\n3. Deposit\n0. Exit\nChoose: Thank you. Goodbye!"
+     "out": "WELCOME TO TANZANIA ATM\nEnter your PIN: 1234\n\n1. Check balance\n2. Withdraw\n3. Deposit\n0. Exit\nChoose: 1\nYour balance is TZS 100000\n\n1. Check balance\n2. Withdraw\n3. Deposit\n0. Exit\nChoose: 2\nAmount to withdraw: 30000\nTake your cash. New balance: TZS 70000\n\n1. Check balance\n2. Withdraw\n3. Deposit\n0. Exit\nChoose: 3\nAmount to deposit: 5000\nDeposit successful. New balance: TZS 75000\n\n1. Check balance\n2. Withdraw\n3. Deposit\n0. Exit\nChoose: 0\nThank you. Goodbye!"
     },
     {
      "t": "code",
@@ -5632,7 +5632,7 @@
      "code": "#include <stdio.h>\nint main() {\n    // the bell schedule stored in an array (hour*100 + minute)\n    int bellTime[6]    = {800, 840, 920, 1000, 1030, 1110};\n    char *lesson[6]    = {\"Lesson 1\", \"Lesson 2\", \"Lesson 3\", \"Break\", \"Lesson 4\", \"Lesson 5\"};\n    int now;\n    printf(\"Enter the current time (e.g. 840 for 8:40): \");\n    scanf(\"%d\", &now);\n    int rang = 0;\n    for (int i = 0; i < 6; i++) {\n        if (now == bellTime[i]) {\n            printf(\"RING! RING! It is time for: %s\\n\", lesson[i]);\n            rang = 1;\n        }\n    }\n    if (!rang) printf(\"No bell at this time.\\n\");\n    return 0;\n}\n",
      "input": "920",
      "note": "A real bell system would also read the clock again and again in a loop. Try adding a loop that reads many times.",
-     "out": "Enter the current time (e.g. 840 for 8:40): RING! RING! It is time for: Lesson 3"
+     "out": "Enter the current time (e.g. 840 for 8:40): 920\nRING! RING! It is time for: Lesson 3"
     },
     {
      "t": "code",
@@ -5640,14 +5640,14 @@
      "code": "#include <stdio.h>\n#include <stdlib.h>\nint main() {\n    srand(7);\n    int secret = rand() % 20 + 1;      // a number from 1 to 20\n    int guess, tries = 0;\n    do {\n        printf(\"Guess the number (1-20): \");\n        scanf(\"%d\", &guess);\n        tries++;\n        if (guess < secret) printf(\"Too low!\\n\");\n        else if (guess > secret) printf(\"Too high!\\n\");\n    } while (guess != secret);\n    printf(\"Correct! You needed %d tries.\\n\", tries);\n    return 0;\n}\n",
      "input": "10\n5\n15\n12\n8\n3\n18\n1\n2\n4\n6\n7\n9\n11\n13\n14\n16\n17\n19\n20",
      "note": "Here the program uses rand() to choose a secret number. Change the Input numbers until you find it.",
-     "out": "Guess the number (1-20): Too high!\nGuess the number (1-20): Correct! You needed 2 tries."
+     "out": "Guess the number (1-20): 10\nToo high!\nGuess the number (1-20): 5\nCorrect! You needed 2 tries."
     },
     {
      "t": "code",
      "title": "Project 6: a class register saved in a file",
      "code": "#include <stdio.h>\nint main() {\n    int n;\n    char name[20];\n    int mark;\n    printf(\"How many students? \");\n    scanf(\"%d\", &n);\n    FILE *f = fopen(\"register.txt\", \"w\");\n    for (int i = 1; i <= n; i++) {\n        printf(\"Name and mark of student %d: \", i);\n        scanf(\"%s %d\", name, &mark);\n        fprintf(f, \"%s %d\\n\", name, mark);\n    }\n    fclose(f);\n    printf(\"\\nSaved. Reading the file back:\\n\");\n    f = fopen(\"register.txt\", \"r\");\n    while (fscanf(f, \"%s %d\", name, &mark) == 2) {\n        printf(\"%-10s %3d %s\\n\", name, mark, mark >= 50 ? \"Pass\" : \"Fail\");\n    }\n    fclose(f);\n    return 0;\n}\n",
      "input": "3\nAmina 78\nJuma 45\nNeema 91",
-     "out": "How many students? Name and mark of student 1: Name and mark of student 2: Name and mark of student 3: \nSaved. Reading the file back:\nAmina       78 Pass\nJuma        45 Fail\nNeema       91 Pass"
+     "out": "How many students? 3\nName and mark of student 1: Amina 78\nName and mark of student 2: Juma 45\nName and mark of student 3: Neema 91\n\nSaved. Reading the file back:\nAmina       78 Pass\nJuma        45 Fail\nNeema       91 Pass"
     },
     {
      "t": "tip",
@@ -5685,7 +5685,7 @@
      "speaker": "Run the program live with the C Compiler button. Ask students to predict the output first, then press Next to reveal it.",
      "code": "#include <stdio.h>\nint main() {\n    float num1, num2, result;\n    char op;\n    printf(\"=== SIMPLE CALCULATOR ===\\n\");\n    printf(\"Enter the first number: \");\n    scanf(\"%f\", &num1);\n    printf(\"Enter the second number: \");\n    scanf(\"%f\", &num2);\n    printf(\"Choose an operation (+, -, *, /): \");\n    scanf(\" %c\", &op);          // the space before %c skips the Enter key\n    switch (op) {\n        case '+': result = num1 + num2; printf(\"%.2f + %.2f = %.2f\\n\", num1, num2, result); break;\n        case '-': result = num1 - num2; printf(\"%.2f - %.2f = %.2f\\n\", num1, num2, result); break;\n        case '*': result = num1 * num2; printf(\"%.2f * %.2f = %.2f\\n\", num1, num2, result); break;\n        case '/':\n            if (num2 == 0) printf(\"Error: division by zero is not allowed!\\n\");\n            else { result = num1 / num2; printf(\"%.2f / %.2f = %.2f\\n\", num1, num2, result); }\n            break;\n        default: printf(\"Error: unknown operation\\n\");\n    }\n    return 0;\n}\n",
      "input": "24\n6\n/",
-     "out": "=== SIMPLE CALCULATOR ===\nEnter the first number: Enter the second number: Choose an operation (+, -, *, /): 24.00 / 6.00 = 4.00"
+     "out": "=== SIMPLE CALCULATOR ===\nEnter the first number: 24\nEnter the second number: 6\nChoose an operation (+, -, *, /): /\n24.00 / 6.00 = 4.00"
     },
     {
      "layout": "bullets",
@@ -5704,7 +5704,7 @@
      "speaker": "Run the program live with the C Compiler button. Ask students to predict the output first, then press Next to reveal it.",
      "code": "#include <stdio.h>\nchar getGrade(int average) {\n    if (average >= 90) return 'A';\n    else if (average >= 80) return 'B';\n    else if (average >= 70) return 'C';\n    else if (average >= 60) return 'D';\n    else return 'F';\n}\nint main() {\n    int marks[5];\n    int total = 0;\n    char name[30];\n    printf(\"Student name: \");\n    scanf(\"%s\", name);\n    printf(\"Enter marks for 5 subjects: \");\n    for (int i = 0; i < 5; i++) {\n        scanf(\"%d\", &marks[i]);\n        total += marks[i];\n    }\n    int average = total / 5;\n    printf(\"\\n--- REPORT ---\\n\");\n    printf(\"Name    : %s\\n\", name);\n    printf(\"Total   : %d\\n\", total);\n    printf(\"Average : %d\\n\", average);\n    printf(\"Grade   : %c\\n\", getGrade(average));\n    return 0;\n}\n",
      "input": "Amina\n85 78 92 66 74",
-     "out": "Student name: Enter marks for 5 subjects: \n--- REPORT ---\nName    : Amina\nTotal   : 395\nAverage : 79\nGrade   : C"
+     "out": "Student name: Amina\nEnter marks for 5 subjects: 85 78 92 66 74\n\n--- REPORT ---\nName    : Amina\nTotal   : 395\nAverage : 79\nGrade   : C"
     },
     {
      "layout": "code",
@@ -5714,7 +5714,7 @@
      "speaker": "Run the program live with the C Compiler button. Ask students to predict the output first, then press Next to reveal it.",
      "code": "#include <stdio.h>\nint main() {\n    int balance = 100000;\n    int pin = 1234, entered, choice, amount;\n    printf(\"WELCOME TO TANZANIA ATM\\nEnter your PIN: \");\n    scanf(\"%d\", &entered);\n    if (entered != pin) {\n        printf(\"Wrong PIN. Card blocked.\\n\");\n        return 0;\n    }\n    do {\n        printf(\"\\n1. Check balance\\n2. Withdraw\\n3. Deposit\\n0. Exit\\nChoose: \");\n        scanf(\"%d\", &choice);\n        switch (choice) {\n            case 1: printf(\"Your balance is TZS %d\\n\", balance); break;\n            case 2:\n                printf(\"Amount to withdraw: \");\n                scanf(\"%d\", &amount);\n                if (amount > balance) printf(\"Insufficient funds!\\n\");\n                else { balance -= amount; printf(\"Take your cash. New balance: TZS %d\\n\", balance); }\n                break;\n            case 3:\n                printf(\"Amount to deposit: \");\n                scanf(\"%d\", &amount);\n                balance += amount;\n                printf(\"Deposit successful. New balance: TZS %d\\n\", balance);\n                break;\n            case 0: printf(\"Thank you. Goodbye!\\n\"); break;\n            default: printf(\"Invalid choice\\n\");\n        }\n    } while (choice != 0);\n    return 0;\n}\n",
      "input": "1234\n1\n2\n30000\n3\n5000\n0",
-     "out": "WELCOME TO TANZANIA ATM\nEnter your PIN: \n1. Check balance\n2. Withdraw\n3. Deposit\n0. Exit\nChoose: Your balance is TZS 100000\n\n1. Check balance\n2. Withdraw\n3. Deposit\n0. Exit\nChoose: Amount to withdraw: Take your cash. New balance: TZS 70000\n\n1. Check balance\n2. Withdraw\n3. Deposit\n0. Exit\nChoose: Amount to deposit: Deposit successful. New balance: TZS 75000\n\n1. Check balance\n2. Withdraw\n3. Deposit\n0. Exit\nChoose: Thank you. Goodbye!"
+     "out": "WELCOME TO TANZANIA ATM\nEnter your PIN: 1234\n\n1. Check balance\n2. Withdraw\n3. Deposit\n0. Exit\nChoose: 1\nYour balance is TZS 100000\n\n1. Check balance\n2. Withdraw\n3. Deposit\n0. Exit\nChoose: 2\nAmount to withdraw: 30000\nTake your cash. New balance: TZS 70000\n\n1. Check balance\n2. Withdraw\n3. Deposit\n0. Exit\nChoose: 3\nAmount to deposit: 5000\nDeposit successful. New balance: TZS 75000\n\n1. Check balance\n2. Withdraw\n3. Deposit\n0. Exit\nChoose: 0\nThank you. Goodbye!"
     },
     {
      "layout": "bullets",
@@ -5734,7 +5734,7 @@
      "speaker": "Run the program live with the C Compiler button. Ask students to predict the output first, then press Next to reveal it.",
      "code": "#include <stdio.h>\nint main() {\n    // the bell schedule stored in an array (hour*100 + minute)\n    int bellTime[6]    = {800, 840, 920, 1000, 1030, 1110};\n    char *lesson[6]    = {\"Lesson 1\", \"Lesson 2\", \"Lesson 3\", \"Break\", \"Lesson 4\", \"Lesson 5\"};\n    int now;\n    printf(\"Enter the current time (e.g. 840 for 8:40): \");\n    scanf(\"%d\", &now);\n    int rang = 0;\n    for (int i = 0; i < 6; i++) {\n        if (now == bellTime[i]) {\n            printf(\"RING! RING! It is time for: %s\\n\", lesson[i]);\n            rang = 1;\n        }\n    }\n    if (!rang) printf(\"No bell at this time.\\n\");\n    return 0;\n}\n",
      "input": "920",
-     "out": "Enter the current time (e.g. 840 for 8:40): RING! RING! It is time for: Lesson 3"
+     "out": "Enter the current time (e.g. 840 for 8:40): 920\nRING! RING! It is time for: Lesson 3"
     },
     {
      "layout": "bullets",
@@ -5754,7 +5754,7 @@
      "speaker": "Run the program live with the C Compiler button. Ask students to predict the output first, then press Next to reveal it.",
      "code": "#include <stdio.h>\n#include <stdlib.h>\nint main() {\n    srand(7);\n    int secret = rand() % 20 + 1;      // a number from 1 to 20\n    int guess, tries = 0;\n    do {\n        printf(\"Guess the number (1-20): \");\n        scanf(\"%d\", &guess);\n        tries++;\n        if (guess < secret) printf(\"Too low!\\n\");\n        else if (guess > secret) printf(\"Too high!\\n\");\n    } while (guess != secret);\n    printf(\"Correct! You needed %d tries.\\n\", tries);\n    return 0;\n}\n",
      "input": "10\n5\n15\n12\n8\n3\n18\n1\n2\n4\n6\n7\n9\n11\n13\n14\n16\n17\n19\n20",
-     "out": "Guess the number (1-20): Too high!\nGuess the number (1-20): Correct! You needed 2 tries."
+     "out": "Guess the number (1-20): 10\nToo high!\nGuess the number (1-20): 5\nCorrect! You needed 2 tries."
     },
     {
      "layout": "bullets",
@@ -5774,7 +5774,7 @@
      "speaker": "Run the program live with the C Compiler button. Ask students to predict the output first, then press Next to reveal it.",
      "code": "#include <stdio.h>\nint main() {\n    int n;\n    char name[20];\n    int mark;\n    printf(\"How many students? \");\n    scanf(\"%d\", &n);\n    FILE *f = fopen(\"register.txt\", \"w\");\n    for (int i = 1; i <= n; i++) {\n        printf(\"Name and mark of student %d: \", i);\n        scanf(\"%s %d\", name, &mark);\n        fprintf(f, \"%s %d\\n\", name, mark);\n    }\n    fclose(f);\n    printf(\"\\nSaved. Reading the file back:\\n\");\n    f = fopen(\"register.txt\", \"r\");\n    while (fscanf(f, \"%s %d\", name, &mark) == 2) {\n        printf(\"%-10s %3d %s\\n\", name, mark, mark >= 50 ? \"Pass\" : \"Fail\");\n    }\n    fclose(f);\n    return 0;\n}\n",
      "input": "3\nAmina 78\nJuma 45\nNeema 91",
-     "out": "How many students? Name and mark of student 1: Name and mark of student 2: Name and mark of student 3: \nSaved. Reading the file back:\nAmina       78 Pass\nJuma        45 Fail\nNeema       91 Pass"
+     "out": "How many students? 3\nName and mark of student 1: Amina 78\nName and mark of student 2: Juma 45\nName and mark of student 3: Neema 91\n\nSaved. Reading the file back:\nAmina       78 Pass\nJuma        45 Fail\nNeema       91 Pass"
     },
     {
      "layout": "bullets",
