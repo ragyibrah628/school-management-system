@@ -27,6 +27,8 @@ const TimetableSubsystem = lazy(() => import('./components/TimetableSubsystem').
 const LessonPlan = lazy(() => import('./components/LessonPlan').then(m => ({ default: m.LessonPlan })));
 const NotesSlides = lazy(() => import('./components/NotesSlides').then(m => ({ default: m.NotesSlides })));
 const LogBook = lazy(() => import('./components/LogBook').then(m => ({ default: m.LogBook })));
+// Weka true kuirudisha Notes & Slides kwa admin na walimu.
+const SHOW_NOTES_SLIDES = false;
 const PageLoading = () => <div className="p-10 text-center text-sm text-slate-500">Loading…</div>;
 import { PromoteStudents } from './components/PromoteStudents';
 import { ClassManager } from './components/ClassManager';
@@ -1983,7 +1985,7 @@ function AppInner() {
     { id: 'registered', label: 'Registered Students', icon: UserRoundPlus },
     { id: 'exams', label: 'Exam Management', icon: FilePlus2 },
     { id: 'results', label: 'Results & Approval', icon: ChartNoAxesCombined },
-    { id: 'notes_slides', label: 'Notes & Slides', icon: Presentation },
+    ...(SHOW_NOTES_SLIDES ? [{ id: 'notes_slides', label: 'Notes & Slides', icon: Presentation }] : []),
     { id: 'duty', label: 'Duty Reports', icon: ClipboardCheck },
     { id: 'timetable', label: 'Timetable Schedule', icon: CalendarRange },
     { id: 'settings', label: 'School Settings', icon: Settings },
@@ -1995,7 +1997,7 @@ function AppInner() {
     { id: 'my_timetable', label: 'My Timetable', icon: CalendarDays },
     { id: 'lesson_plan', label: 'Lesson Plan', icon: NotebookPen },
     { id: 'logbook', label: 'Log Book', icon: BookOpen },
-    { id: 'notes_slides', label: 'Notes & Slides', icon: Presentation },
+    ...(SHOW_NOTES_SLIDES ? [{ id: 'notes_slides', label: 'Notes & Slides', icon: Presentation }] : []),
     ...(classTeacherClasses.length > 0 ? [{ id: 'students', label: myClass ? `Register Students (${displayClass(myClass)})` : 'Register Students', icon: UserRoundPlus }] : []),
     ...(classTeacherClasses.length > 0 ? [{ id: 'behavior', label: 'Behavior Assessment', icon: ClipboardCheck }] : []),
     { id: 'exams', label: 'Exams & Scores', icon: ChartNoAxesCombined },
@@ -2087,7 +2089,7 @@ function AppInner() {
           )}
 
           {/* SETTINGS */}
-          {activeMenu === 'notes_slides' && (
+          {SHOW_NOTES_SLIDES && activeMenu === 'notes_slides' && (
             <Suspense fallback={<PageLoading />}><NotesSlides schoolName={schoolNameSetting} teacherName={user?.name || ""} /></Suspense>
           )}
 
@@ -3183,7 +3185,7 @@ function AppInner() {
             /></Suspense>
           )}
 
-          {activeMenu === 'notes_slides' && user?.role === 'teacher' && (
+          {SHOW_NOTES_SLIDES && activeMenu === 'notes_slides' && user?.role === 'teacher' && (
             <Suspense fallback={<PageLoading />}><NotesSlides schoolName={schoolNameSetting} teacherName={user?.name || ""} /></Suspense>
           )}
 
