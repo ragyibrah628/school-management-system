@@ -183,7 +183,7 @@ export function LogBook({ teacherId, teacherName, assignments, schoolName, distr
 
   const removeSaved = () => {
     if (!book || !saved) return;
-    if (!window.confirm('Delete the saved log book of this class and year? Your dates and holidays stay.')) return;
+    if (!window.confirm('Delete the saved log book of this class and year? Your holidays stay and the first lesson date can be changed again.')) return;
     persist({ ...store, books: { ...store.books, [recordKey]: { startDate } } });
     setMessage('Saved log book deleted.');
   };
@@ -255,17 +255,19 @@ export function LogBook({ teacherId, teacherName, assignments, schoolName, distr
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
           <div>
             <label className={label}>Date of your first lesson of {year}</label>
-            <input type="date" className={field} value={startDate} min={`${year}-01-01`} max={`${year}-12-31`} onChange={e => setStart(e.target.value)} />
+            <input type="date" className={field + (saved ? ' bg-slate-100 text-slate-500' : '')} value={startDate} min={`${year}-01-01`} max={`${year}-12-31`} disabled={saved} onChange={e => setStart(e.target.value)} />
+            {saved && <p className="text-[11px] text-slate-500 mt-1">Locked: the first lesson date does not change once the log book is saved. To correct it, delete the saved log book first.</p>}
           </div>
           <div>
-            <label className={label}>Date of your last lesson of the year</label>
+            <label className={label}>Date of your last lesson of the year (can be changed any time)</label>
             <input type="date" className={field} value={calendar.endDate} min={`${year}-01-01`} max={`${year}-12-31`}
               onChange={e => updateCalendar({ endDate: e.target.value })} />
           </div>
         </div>
         <p className="text-xs text-slate-500 mt-2">
-          The syllabus gives {book?.sub} {perWeek} periods per week for {book?.cls}. The last lesson date is used to spread all subtopics over the whole year
-          (it starts as 22 November; change it if your school closes on another date).
+          The syllabus gives {book?.sub} {perWeek} periods per week for {book?.cls}. The system spreads ALL subtopics between your first and last lesson date,
+          so that the whole syllabus is finished on the last lesson date (it starts as 22 November). If you change the last lesson date, the coverage is recalculated.
+          The log book only shows what you should have covered up to the date you choose below.
         </p>
       </div>
 
@@ -349,6 +351,16 @@ export function LogBook({ teacherId, teacherName, assignments, schoolName, distr
                 {plan.totalSlots} teaching periods in the year ({perWeek} per week, after removing weekends and holidays) &bull; {plan.usedSlots} used up to {formatDisplayDate(plan.until)}
                 &bull; {plan.unitsStarted} of {plan.unitsTotal} subtopics reached ({plan.coveredPercent}% of the syllabus)
               </div>
+              {plan.rows.length > 0 && (() => {
+                const topics = [...new Set(plan.rows.map((r: LogRow) => r.topic))];
+                const lastRow = plan.rows[plan.rows.length - 1];
+                return (
+                  <div className="rounded-lg bg-indigo-50 border border-indigo-200 text-indigo-900 px-3 py-2">
+                    Up to <b>{formatDisplayDate(plan.until)}</b> you should have covered {topics.length === 1 ? 'topic' : 'topics'}: <b>{topics.join(', ')}</b>
+                    {' '}(last subtopic: {lastRow.subtopic}{lastRow.partial ? ', still in progress' : ''}). The whole syllabus is finished on <b>{formatDisplayDate(calendar.endDate)}</b>.
+                  </div>
+                );
+              })()}
               {saved && record?.upTo && <div>Saved log book is up to {formatDisplayDate(record.upTo)}{record.upTo < todayIso ? '. Press "Update Log Book to today" to bring it forward.' : '.'}</div>}
               {plan.warnings.map((w: string) => <div key={w} className="text-amber-700">{w}</div>)}
             </div>

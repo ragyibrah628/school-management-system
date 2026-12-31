@@ -1,0 +1,40 @@
+{
+ "version": 1,
+ "subjects": [
+  {
+   "subject": "Computer Science",
+   "forms": [
+    {
+     "form": 2,
+     "chapters": [
+      {
+       "no": 1,
+       "title": "The Internet",
+       "file": "computer-science/form-2/internet.json"
+      },
+      {
+       "no": 2,
+       "title": "Cybersecurity",
+       "file": "computer-science/form-2/cybersecurity.json"
+      },
+      {
+       "no": 3,
+       "title": "Introduction to Computer Programming",
+       "file": "computer-science/form-2/programming.json"
+      },
+      {
+       "no": 4,
+       "title": "Computer Programming with C",
+       "file": "computer-science/form-2/c-programming.json"
+      },
+      {
+       "no": 5,
+       "title": "Programming with Python",
+       "file": "computer-science/form-2/python-programming.json"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
