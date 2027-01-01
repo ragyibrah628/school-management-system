@@ -64,7 +64,7 @@ export function defaultPeriodsPerWeek(subjectName: string, level: number): numbe
   if (name.includes('history') || name.includes('historia')) return upper ? 3 : 2;
   if (name.includes('civics') || name.includes('uraia')) return 3;
   if (name.includes('business') || name.includes('biashara')) return upper ? 4 : 2;
-  if (name.includes('computer') || name.includes('tehama')) return 2;
+  if (name.includes('computer') || name.includes('tehama')) return 4;
   if (name.includes('agricult') || name.includes('kilimo')) return 3;
   return 2;
 }
